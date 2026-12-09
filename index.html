@@ -150,6 +150,20 @@
     .modal small { display: block; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
     .modal strong { font-size: 15px; font-weight: 500; }
 
+    /* MORE WORK, secondary list */
+    .more { margin-top: 72px; }
+    .more-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .more-title { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; }
+    .more-item { display: grid; grid-template-columns: 120px 1fr auto; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .more-thumb { aspect-ratio: 4 / 3; background: var(--ink); border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .more-thumb img { width: 34%; border-radius: 6px; border: 2px solid #2a2a2a; }
+    .more-meta { font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .more-name { font-size: 20px; font-weight: 500; letter-spacing: -0.03em; }
+    .more-desc { font-size: 14px; color: #2b2b2b; margin-top: 4px; max-width: 520px; line-height: 1.45; }
+    .more-item .link { font-size: 13px; }
+    .more-item:hover .link span { transform: translate(3px, -3px); }
+    @media (max-width: 900px) { .more-item { grid-template-columns: 88px 1fr; gap: 16px; } .more-item .link { display: none; } .more-name { font-size: 17px; } }
+
     /* SIGNATURE STAR */
     .star { display: inline-block; width: 0.62em; height: 0.62em; background: currentColor; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 0 C53 34 66 47 100 50 C66 53 53 66 50 100 C47 66 34 53 0 50 C34 47 47 34 50 0Z'/></svg>") center/contain no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 0 C53 34 66 47 100 50 C66 53 53 66 50 100 C47 66 34 53 0 50 C34 47 47 34 50 0Z'/></svg>") center/contain no-repeat; vertical-align: 0.02em; }
     .hero-name .star { width: 0.7em; height: 0.7em; margin-right: 0.08em; vertical-align: 0.04em; animation: spin 14s linear infinite; }
@@ -398,6 +412,18 @@
       </div>
     </div>
   </a>
+  <div class="more reveal">
+    <div class="more-head"><h3 class="more-title">More work</h3></div>
+    <a class="more-item" href="project-zubale-wallet.html">
+      <div class="more-thumb"><img src="wallet-phone-co.jpg" alt="" loading="lazy"><img src="wallet-phone-mx.jpg" alt="" loading="lazy"></div>
+      <div>
+        <div class="more-meta">Zubale · 2022</div>
+        <div class="more-name">Wallet Redesign</div>
+        <p class="more-desc">Helping gig workers understand what they were paid and trace it back to their work.</p>
+      </div>
+      <span class="link">View case study <span>↗</span></span>
+    </a>
+  </div>
 </section>
 
 <section class="about" id="about">
