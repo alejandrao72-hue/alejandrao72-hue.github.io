@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Messaging Insights & Intelligent Alerts · Twilio · Alejandra Osorio</title>
-  <meta name="description" content="Dashboards, alerts and data visualization that help engineers catch messaging anomalies before customers do. Six dashboards on one interaction model and a core filtering task cut from six steps to two."/>
+  <title>Messaging Insights · Twilio · Alejandra Osorio</title>
+  <meta name="description" content="A flexible observability platform used by 35K+ Twilio accounts every quarter. Isolating an error went from six interactions to two, and average troubleshooting time dropped by 30 minutes."/>
   <meta name="author" content="Alejandra Osorio"/>
   <link rel="canonical" href="https://alejandrao72-hue.github.io/project-twilio-insights.html"/>
   <meta property="og:type" content="article"/>
-  <meta property="og:title" content="Messaging Insights & Intelligent Alerts · Twilio · Alejandra Osorio"/>
-  <meta property="og:description" content="Dashboards, alerts and data visualization that help engineers catch messaging anomalies before customers do. Six dashboards on one interaction model and a core filtering task cut from six steps to two."/>
+  <meta property="og:title" content="Messaging Insights · Twilio · Alejandra Osorio"/>
+  <meta property="og:description" content="A flexible observability platform used by 35K+ Twilio accounts every quarter. Isolating an error went from six interactions to two, and average troubleshooting time dropped by 30 minutes."/>
   <meta property="og:url" content="https://alejandrao72-hue.github.io/project-twilio-insights.html"/>
-  <meta property="og:image" content="https://alejandrao72-hue.github.io/insights-intelligent-alerts.png"/>
+  <meta property="og:image" content="https://alejandrao72-hue.github.io/IDA.png"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Messaging Insights & Intelligent Alerts · Twilio · Alejandra Osorio"/>
-  <meta name="twitter:description" content="Dashboards, alerts and data visualization that help engineers catch messaging anomalies before customers do. Six dashboards on one interaction model and a core filtering task cut from six steps to two."/>
-  <meta name="twitter:image" content="https://alejandrao72-hue.github.io/insights-intelligent-alerts.png"/>
+  <meta name="twitter:title" content="Messaging Insights · Twilio · Alejandra Osorio"/>
+  <meta name="twitter:description" content="A flexible observability platform used by 35K+ Twilio accounts every quarter. Isolating an error went from six interactions to two, and average troubleshooting time dropped by 30 minutes."/>
+  <meta name="twitter:image" content="https://alejandrao72-hue.github.io/IDA.png"/>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,12 +196,88 @@
     .zoom-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
     .zoom-pair .zoom-fig{margin-bottom:0;display:flex;flex-direction:column;}
     @media (max-width:860px){ .zoom{width:auto;margin-left:0;} .zoom-pair{grid-template-columns:1fr;} .zoom-img{padding:12px;} .zoom-fig figcaption{padding:14px 16px;font-size:14px;} }
+    .insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0;}
+    .insight-card{padding:28px;background:var(--white);border-radius:14px;border:1px solid rgba(0,0,0,0.07);display:flex;flex-direction:column;gap:10px;}
+    .insight-card blockquote{font-family:var(--serif);font-size:15px;font-style:italic;line-height:1.6;color:var(--dark);}
+    .insight-card cite{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+    .insight-tag{font-size:12px;background:rgba(139,132,39,0.1);color:var(--gold-dark);padding:3px 10px;border-radius:100px;display:inline-block;align-self:flex-start;}
+    /* IDA SECTION */
+    .ida-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:16px;overflow:hidden;margin-top:40px;
+      --idaw:min(1180px, calc(100vw - 96px));
+      width:var(--idaw);margin-left:calc((100% - var(--idaw)) / 2);}
+    .ida-card{background:var(--white);border:1px solid rgba(0,0,0,0.07);overflow:hidden;display:flex;flex-direction:column;}
+    .ida-card-text{margin-top:auto;}
+    .ida-card-img{overflow:hidden;background:var(--white);}
+    .ida-card-img img{width:100%;height:auto;display:block;}
+    
+    .ida-card-text{padding:20px 24px 24px;}
+    .ida-card-label{font-size:12px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+    .ida-card-desc{font-size:13px;color:var(--mid);line-height:1.65;margin:0;}
+    .ida-principle{margin-top:20px;padding:24px 28px;background:#1a1a0d;border-radius:12px;display:flex;gap:16px;align-items:flex-start;}
+    .ida-principle-dot{width:6px;height:6px;border-radius:50%;background:var(--coral);flex-shrink:0;margin-top:6px;}
+    .ida-principle-title{font-size:13px;font-weight:500;color:rgba(255,255,255,0.85);margin-bottom:5px;}
+    .ida-principle-desc{font-size:13px;color:rgba(255,255,255,0.62);line-height:1.65;margin:0;}
+
+    /* EL MAPA DEL SISTEMA, nativo. Antes era una lamina del deck con el
+       branding de Twilio y tipografia de 9px. Misma informacion, legible. */
+    .ls{border:1px solid rgba(14,14,14,.12);border-radius:4px;background:var(--white);
+      padding:30px 28px 26px;margin:40px 0;
+      --lsw:min(1180px, calc(100vw - 96px));
+      width:var(--lsw);margin-left:calc((100% - var(--lsw)) / 2);}
+    .ls-top{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:22px;}
+    .ls-k{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+    .ls-h{font-family:var(--serif);font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.5px;margin-top:6px;}
+    .ls-legend{display:flex;gap:22px;font-size:12px;color:var(--mid);flex-wrap:wrap;}
+    .ls-legend span{display:inline-flex;align-items:center;gap:7px;}
+    .ls-legend i{width:8px;height:8px;border-radius:50%;background:#C8384B;display:inline-block;font-style:normal;}
+    .ls-legend i.ai{border-radius:2px;transform:rotate(45deg);background:var(--dark);}
+
+    .ls-grid{display:grid;grid-template-columns:104px 146px 1.2fr 1fr;gap:1px;background:rgba(14,14,14,.12);
+      border:1px solid rgba(14,14,14,.12);}
+    .ls-grid > *{background:var(--white);padding:14px 14px;}
+    .ls-head{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+    .ls-ch{font-size:14px;font-weight:600;display:flex;align-items:center;white-space:nowrap;}
+    .ls-detect{grid-row:span 3;display:flex;flex-direction:column;gap:8px;justify-content:center;}
+    .ls-cell{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;}
+    .chip{font-size:12px;line-height:1;padding:6px 9px;border:1px solid rgba(14,14,14,.16);border-radius:100px;
+      display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+    .chip.solid{background:var(--dark);color:var(--white);border-color:var(--dark);}
+    .chip .gap{width:7px;height:7px;border-radius:50%;background:#C8384B;flex:none;}
+    .chip .ai{width:7px;height:7px;background:currentColor;transform:rotate(45deg);flex:none;}
+    .ls-note{margin-top:20px;font-size:13.5px;line-height:1.55;color:var(--mid);max-width:620px;}
+    .ls-note b{color:var(--dark);font-weight:600;}
+    @media (max-width:860px){
+      .ls{padding:22px 16px;width:auto;margin-left:0;}
+      .ls-grid{grid-template-columns:1fr;}
+      .ls-detect{grid-row:auto;}
+      .ls-head{display:none;}
+      .ls-cell::before,.ls-detect::before{content:attr(data-h);font-size:12px;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--muted);width:100%;margin-bottom:4px;}
+    }
+    .results-box .results-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+    .results-box .result-text h4{font-size:16px;font-weight:600;margin-bottom:4px;}
+    .results-box .result-text p{font-size:14px;color:var(--mid);line-height:1.5;}
+    @media(max-width:900px){.results-box .results-grid{grid-template-columns:1fr;}}
+    /* STORY RESTRUCTURE */
+    .decisions{margin:36px 0 0;border-top:1px solid rgba(14,14,14,0.14);}
+    .decision{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:32px 0;border-bottom:1px solid rgba(14,14,14,0.14);}
+    .decision-n{font-size:14px;color:var(--muted);padding-top:6px;}
+    .decision h3{font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.6px;line-height:1.15;margin-bottom:12px;}
+    .decision p{font-size:16px;line-height:1.7;color:var(--mid);margin-bottom:10px;}
+    .decision .tradeoff{font-size:14px;line-height:1.6;color:var(--dark);background:var(--pink-soft,#FDE4F7);padding:12px 16px;border-radius:8px;margin-top:6px;}
+    .decision .tradeoff b{font-weight:600;}
+    .role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px;}
+    .role-card{background:var(--white);border:1px solid rgba(14,14,14,0.08);border-radius:14px;padding:26px;}
+    .role-k{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+    .role-card ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+    .role-card li{font-size:14px;line-height:1.5;color:var(--dark);}
+    @media(max-width:900px){.role-grid{grid-template-columns:1fr;}.decision{grid-template-columns:1fr;gap:6px;}}
   </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
-  "name": "Messaging Insights and Intelligent Alerts",
+  "name": "Messaging Insights",
   "url": "https://alejandrao72-hue.github.io/project-twilio-insights.html",
   "author": {
     "@type": "Person",
@@ -254,99 +330,182 @@
     <div class="badge-sep"></div>
     <span class="badge-year">2024 – 2026</span>
   </div>
-  <h1 class="hero-title">Messaging <em>Insights</em><br>& Intelligent Alerts</h1>
-  <p class="hero-summary">Two products at different points of the same journey. I designed both: one spots anomalies before users notice, the other explains what happened.</p>
+  <h1 class="hero-title">Messaging <em>Insights</em></h1>
+  <p class="hero-summary">Helping technical and non-technical customers understand their messaging traffic and fix what is failing, with one platform that adapts to what each business needs to watch.</p>
   <div class="meta-grid">
-    <div class="meta-item"><span class="meta-label">My role</span><span class="meta-value">Senior Product Designer. I designed both products end to end</span></div>
-    <div class="meta-item"><span class="meta-label">Business problem</span><span class="meta-value">A core troubleshooting task took 6 steps. Engineers were leaving the product to piece answers together from logs and tickets</span></div>
-    <div class="meta-item"><span class="meta-label">What I had to move</span><span class="meta-value">Steps to diagnose, and time to resolution</span></div>
-    <div class="meta-item"><span class="meta-label">Outcome</span><span class="meta-value">6 steps down to 2. Average troubleshooting time down 30 minutes. My chart pattern adopted across Twilio's design system</span></div>
+    <div class="meta-item"><span class="meta-label">The problem</span><span class="meta-value">Customers found out about failures from their own users, and piecing together why took logs, exports and support tickets</span></div>
+    <div class="meta-item"><span class="meta-label">My role</span><span class="meta-value">Senior Product Designer. I redesigned Insights on top of a first version I inherited, and co-created the journey that framed it</span></div>
+    <div class="meta-item"><span class="meta-label">Constraint</span><span class="meta-value">Under three months, inside the One Twilio platform migration, with data limited to the last 7 days</span></div>
+    <div class="meta-item"><span class="meta-label">Outcome</span><span class="meta-value">Isolating an error went from 6 interactions to 2. Average troubleshooting time down 30 minutes</span></div>
   </div>
 </section>
 
-<!-- JOURNEY POSITION -->
 <div class="journey-strip">
-  <span class="js-label">Journey context</span>
+  <span class="js-label">Journey</span>
   <div class="js-steps">
-    <div class="js-step active"><div class="js-dot"></div><span class="js-text">01 · Detect: Intelligent Alerts</span></div>
+    <div class="js-step done"><div class="js-dot"></div><span class="js-text"><a href="project-twilio-alerts.html" style="color:inherit;text-decoration:underline">01 · Detect: Intelligent Alerts</a></span></div>
     <div class="js-step active"><div class="js-dot"></div><span class="js-text">02 · Monitor: Messaging Insights</span></div>
-    <div class="js-step done"><div class="js-dot"></div><span class="js-text">03 · Investigate: AI Assistant</span></div>
-    <div class="js-step done"><div class="js-dot"></div><span class="js-text">04 · Diagnose: Health Score</span></div>
-    <div class="js-step done"><div class="js-dot"></div><span class="js-text">05 · Fix: Recommendations</span></div>
+    <div class="js-step active"><div class="js-dot"></div><span class="js-text">03 · Investigate: AI Assistant</span></div>
+    <div class="js-step active"><div class="js-dot"></div><span class="js-text">04 · Diagnose: Health Score</span></div>
+    <div class="js-step active"><div class="js-dot"></div><span class="js-text">05 · Fix: Recommendations</span></div>
   </div>
 </div>
 
-<!-- FRAMING -->
-<div class="content reveal">
-  <span class="section-tag is-method">How these two products fit together</span>
-  <h2>Different moments,<br><em>one continuous journey</em></h2>
-  <p class="body">Intelligent Alerts runs in real time. ML models watch traffic and flag anomalies as they happen. It is the product that tells you there is a fire.</p>
-  <p class="body">Messaging Insights is where you understand that fire: six dashboards over the last seven days, across delivery, engagement, OTP conversion, risk and fraud.</p>
-  <p class="body">My job was to design them as two products with their own logic, and make the handoff between them obvious.</p>
+<!-- 1. PROBLEM -->
+<div class="content">
+  <div class="reveal">
+    <span class="section-tag is-problem">01 · The problem</span>
+    <h2>Twilio customers were<br><em>flying blind</em></h2>
+    <p class="body">Twilio carries billions of messages across SMS, email and WhatsApp. When a carrier starts filtering, every minute without visibility means failed OTPs and lost revenue for the customer.</p>
+    <p class="body">The people trying to answer "what happened?" were very different: on-call engineers, engineering managers, marketing leads, ISV platform owners. Some read error codes all day, others just needed to know if their campaign was healthy.</p>
+  </div>
+  <div class="insight-grid reveal">
+    <div class="insight-card">
+      <span class="insight-tag">On-call Engineer</span>
+      <blockquote>"If the AI bot said it seems like all T-Mobile messages are failing for this reason. That would have saved us 20–30 minutes."</blockquote>
+    </div>
+    <div class="insight-card">
+      <span class="insight-tag">Engineering Manager</span>
+      <blockquote>"Determining where that problem started is a big challenge… Maybe it's AT&T, maybe it was our partner. It's really hard to isolate."</blockquote>
+    </div>
+    <div class="insight-card">
+      <span class="insight-tag">High-volume sender</span>
+      <blockquote>"We're always every day looking at carrier filtering, opening tickets to understand why it was filtered and if we can appeal it."</blockquote>
+    </div>
+    <div class="insight-card">
+      <span class="insight-tag">ISV Platform Owner</span>
+      <blockquote>"She must check each market's sub-account individually, which is complex and time-consuming across their numerous markets."</blockquote>
+    </div>
+  </div>
+
+
 </div>
 
-<!-- ======================== -->
-<!-- PART 1: INTELLIGENT ALERTS -->
-<!-- ======================== -->
+<!-- 2. INSIGHT -->
+<div class="content">
+  <div class="reveal">
+    <span class="section-tag is-method">02 · What research showed</span>
+    <h2>Different customers,<br><em>different metrics</em></h2>
+    <p class="body">Together with another designer, I mapped the journeys of six persona types across Messaging, Email and Voice. They all shared the same first question, <strong>what is happening with my traffic, and why?</strong>, but each one watched different metrics to answer it.</p>
+    <p class="body">That changed the brief. Rather than building one universal dashboard, we needed a flexible platform that could adapt to different business needs. The journey we defined gave every product its place: Intelligent Alerts detects in real time, and Insights is where customers monitor, investigate, diagnose and improve.</p>
+  </div>
+  <div class="ls reveal">
+    <div class="ls-top">
+      <div>
+        <div class="ls-k">The landscape</div>
+        <div class="ls-h">Three layers, six products, three channels</div>
+      </div>
+      <div class="ls-legend">
+        <span><i></i>Parity gap between channels</span>
+        <span><i class="ai"></i>Intelligent Discovery AI assistant</span>
+      </div>
+    </div>
 
-<div class="product-header">
-  <span class="ph-tag">Product 01 · Real-time anomaly detection</span>
-  <div class="ph-title">Intelligent <em>Alerts</em></div>
-  <p class="ph-desc">I set thresholds from each account's own traffic history, so an anomaly is anomalous for that customer, not in general.</p>
-  <div class="ph-pills">
-    <span class="ph-pill">Real-time</span>
-    <span class="ph-pill">Machine learning</span>
-    <span class="ph-pill">Proactive · Not reactive</span>
-    <span class="ph-pill">Email + in-console</span>
+    <div class="ls-grid">
+      <div class="ls-head"></div>
+      <div class="ls-head">01 &middot; Detect</div>
+      <div class="ls-head">02 &middot; Monitor</div>
+      <div class="ls-head">03 &middot; Investigate</div>
+
+      <div class="ls-ch">Messaging</div>
+      <div class="ls-detect" data-h="01 · Detect across all channels">
+        <span class="chip solid">Intelligent Alerts</span>
+        <span class="chip">Alarms</span>
+      </div>
+      <div class="ls-cell" data-h="02 · Monitor">
+        <span class="chip"><span class="gap"></span>Health Score</span>
+        <span class="chip">Delivery errors</span>
+        <span class="chip">Engagement</span>
+        <span class="chip">Trust &amp; Compliance</span>
+        <span class="chip">Risk &amp; Fraud</span>
+        <span class="chip">Latency &amp; Scale</span>
+        <span class="chip"><span class="gap"></span>Recommendations</span>
+        <span class="chip"><span class="gap"></span>Add-ons</span>
+        <span class="chip solid"><span class="ai"></span>AI assistant</span>
+      </div>
+      <div class="ls-cell" data-h="03 · Investigate">
+        <span class="chip">Message Logs</span>
+        <span class="chip">Message Details</span>
+        <span class="chip solid"><span class="ai"></span>AI assistant</span>
+      </div>
+
+      <div class="ls-ch">Email</div>
+      <div class="ls-cell" data-h="02 · Monitor">
+        <span class="chip"><span class="gap"></span>Health Score</span>
+        <span class="chip">Delivery errors</span>
+        <span class="chip">Audience Health</span>
+        <span class="chip">Content</span>
+        <span class="chip"><span class="gap"></span>Custom Report</span>
+      </div>
+      <div class="ls-cell" data-h="03 · Investigate">
+        <span class="chip">Email Logs</span>
+        <span class="chip">Email Details</span>
+      </div>
+
+      <div class="ls-ch">Voice</div>
+      <div class="ls-cell" data-h="02 · Monitor">
+        <span class="chip">Call Insights</span>
+        <span class="chip">Conference Insights</span>
+        <span class="chip">Subaccount Insights</span>
+        <span class="chip">Trust and Engagement</span>
+        <span class="chip"><span class="gap"></span>Conversational Replay</span>
+        <span class="chip solid"><span class="ai"></span>AI assistant</span>
+      </div>
+      <div class="ls-cell" data-h="03 · Investigate">
+        <span class="chip">Calls</span>
+        <span class="chip"><span class="gap"></span>Conversational Relay</span>
+        <span class="chip">Conference</span>
+        <span class="chip">Transcriptions</span>
+        <span class="chip">Recording</span>
+      </div>
+    </div>
+
+    <p class="ls-note">The red dots are where a capability existed on one channel and not the others. Mapping it this way is what turned <b>"we need better observability"</b> into a product-by-product decision: what to build, what to port across channels, and what each one does on the journey.</p>
+  </div>
+
+</div>
+
+<!-- 3. DECISIONS -->
+<div class="content">
+  <div class="reveal">
+    <span class="section-tag is-decision">03 · Key decisions</span>
+    <h2>The calls that<br><em>shaped the redesign</em></h2>
+  </div>
+  <div class="decisions reveal d1">
+    <div class="decision"><span class="decision-n">01</span><div>
+      <h3>A flexible platform, not a universal dashboard</h3>
+      <p>One shared structure for everyone, with filters that let each account build the view that matters to its use case. The journey sets the context; the customer decides what to focus on.</p>
+    </div></div>
+    <div class="decision"><span class="decision-n">02</span><div>
+      <h3>Organize by journey, not by product</h3>
+      <p>Organizing the suite by product would have mirrored our org chart. Organizing it by journey mirrored what the customer is actually doing, so even the tab order follows how people investigate: Overview, Delivery, Engagement, Risk.</p>
+    </div></div>
+    <div class="decision"><span class="decision-n">03</span><div>
+      <h3>Ship quick wins inside the migration</h3>
+      <p>One Twilio was the company priority, and Insights had to move into the new platform in under three months. I prioritized what could ship with the migration and moved the heavier pieces to later milestones.</p>
+      <div class="tradeoff"><b>Trade-off:</b> the first release was not the full vision, but the suite improved release after release instead of waiting for a perfect version.</div>
+    </div></div>
+    <div class="decision"><span class="decision-n">04</span><div>
+      <h3>Put the fix where the problem shows up</h3>
+      <p>Customers kept describing problems that a Twilio add-on already solved, without knowing it existed. I placed tailored recommendations next to the score that exposes the need, so the need and the fix appear together instead of waiting on a sales call.</p>
+    </div></div>
   </div>
 </div>
 
-<div class="video-block">
-  <span class="video-label">Prototype · Intelligent Alerts, end to end</span>
-  <div class="video-wrap">
-    <video autoplay muted loop playsinline controls preload="auto">
-      <source src="alerts-prototype.mp4" type="video/mp4">
-    </video>
+<!-- 4. WHAT I DESIGNED -->
+<div class="content">
+  <div class="reveal">
+    <span class="section-tag is-decision">04 · What I designed</span>
+    <h2>Six dashboards,<br><em>one interaction model</em></h2>
+    <p class="body">I redesigned the filtering system across six dashboards, introduced tailored recommendations, and simplified access to alerts. I also worked with several teams to bring the Health Score and alerts directly to Twilio's homepage, so customers see their status the moment they log in.</p>
   </div>
 </div>
-
-<div class="content wide reveal">
-  <div class="full-img">
-    <img src="insights-intelligent-alerts.png" alt="Intelligent Alerts dashboard: 329 total anomalies categorized by urgency, top impacted accounts, and ML-powered recommendations"/>
-  </div>
-  <p class="img-caption">Intelligent Alerts overview: anomalies categorized by impact level, with recommended reviews surfaced by the ML model</p>
-</div>
-
-<div class="split reveal">
-  <div class="split-img">
-    <img src="img-alert-email.png" alt="Intelligent Alert email notification: fully contextual, direct link to console"/>
-  </div>
-  <div class="split-text">
-    <span class="cap-badge">Notification design · Email</span>
-    <h3>The alert that<br><em>starts the investigation</em></h3>
-    <p>I made the email step zero. It works without opening the console: error code, severity, carrier, threshold breach, timestamp.</p>
-    <p>By the time users click into the console they already know what they are dealing with. The click is to investigate, not to find out.</p>
-  </div>
-</div>
-
-<div class="split reverse reveal">
-  <div class="split-img">
-    <img src="img-alert-details.png" alt="Alert detail: anomaly timeline, threshold model, possible causes, resolution steps"/>
-  </div>
-  <div class="split-text">
-    <span class="cap-badge">In-console · Alert detail view</span>
-    <h3>From anomaly<br>to <em>root cause in one screen</em></h3>
-    <p>The console view picks up where the email stopped: anomaly timeline, the threshold that triggered it, ranked causes, resolution steps.</p>
-    <p>The hierarchy was my decision: what happened, why it matters, what to do.</p>
-  </div>
-</div>
-
 <!-- ======================== -->
 <!-- PART 2: MESSAGING INSIGHTS -->
 <!-- ======================== -->
 
 <div class="product-header" style="margin-top:2px;">
-  <span class="ph-tag">Product 02 · 7-day retrospective investigation</span>
+  <span class="ph-tag">7-day retrospective investigation</span>
   <div class="ph-title">Messaging <em>Insights</em></div>
   <p class="ph-desc">I redesigned six dashboards for monitoring and investigating, whether an alert fired or not.</p>
   <div class="ph-pills">
@@ -451,24 +610,60 @@
   </div>
 </div>
 
-<div class="pull-quote reveal d1">
+
+<div class="content wide">
+  <div class="reveal">
+    <h2 style="max-width:620px">AI as a layer,<br><em>not a destination</em></h2>
+    <p class="body" style="max-width:680px;">The AI assistant was defined as a team. My part was the surfaces it lives on: it opens next to the data the customer is already looking at, explains the error, and points to the product that fixes it.</p>
+  </div>
+  <div class="ida-grid reveal d1">
+    <div class="ida-card">
+      <div class="ida-card-img"><img src="IDA.png" alt="Messaging Insights dashboard with the AI assistant panel open"/></div>
+      <div class="ida-card-text"><div class="ida-card-label">Messaging Insights · AI panel open</div><p class="ida-card-desc">It identifies the impacted number, carrier and error pattern without the customer typing a query.</p></div>
+    </div>
+    <div class="ida-card">
+      <div class="ida-card-img"><img src="Message Details2.png" alt="Message Details with the AI assistant explaining error 30007"/></div>
+      <div class="ida-card-text"><div class="ida-card-label">Message Details · AI panel open</div><p class="ida-card-desc">It explains the error, here 30007 carrier filtered, with its sources and the product that solves it.</p></div>
+    </div>
+  </div>
+  <div class="ida-principle reveal d1">
+    <div class="ida-principle-dot"></div>
+    <div>
+      <div class="ida-principle-title">Design principle: AI as a layer, not a destination</div>
+      <p class="ida-principle-desc">I made every entry point contextual: it already knows which message, which error, which account. Less a chatbot, more a colleague who read the logs before you walked over.</p>
+    </div>
+  </div>
+
+
+</div>
+
+<!-- 5. OUTCOMES -->
+<div class="content">
+  <div class="results-box reveal">
+    <span class="section-tag is-outcome">05 · Outcomes</span>
+    <h2>Less digging,<br><em>faster answers</em></h2>
+    <div class="results-row" style="margin:28px 0 28px;">
+      <div class="result-card"><span class="result-num">6 → 2</span><span class="result-label">Interactions to isolate an error</span></div>
+      <div class="result-card"><span class="result-num">−30m</span><span class="result-label">Average troubleshooting time, as reported by our PM</span></div>
+      <div class="result-card"><span class="result-num"><span class="confidential-wrap"><span class="confidential">35K+</span></span></span><span class="result-label">Accounts every quarter on Messaging Insights</span></div>
+    </div>
+    <div class="results-grid">
+      <div class="result-item"><div class="result-text"><h4>A shared journey</h4><p>Messaging, Email, Voice and Workbench used the same steps to plan what to build next.</p></div></div>
+      <div class="result-item"><div class="result-text"><h4>A chart pattern for the org</h4><p>The chart interaction pattern I defined was adopted across Twilio's design system.</p></div></div>
+    </div>
+  </div>
+  <div class="pull-quote reveal">
     <p>"Every week once we get the Score email, I forward it to leadership as a KPI. The simplicity of the score makes it easy, our goal is to be above 80%."</p>
     <cite>Enterprise customer · Media company</cite>
   </div>
+</div>
 
-  <div class="results-row reveal d2">
-    <div class="result-card">
-      <span class="result-num"><span class="confidential-wrap"><span class="confidential">35K+</span></span></span>
-      <span class="result-label">Accounts every quarter on the redesigned Insights suite</span>
-    </div>
-    <div class="result-card">
-      <span class="result-num">6</span>
-      <span class="result-label">Dashboards redesigned with a consistent interaction model</span>
-    </div>
-    <div class="result-card">
-      <span class="result-num">1</span>
-      <span class="result-label">Chart pattern adopted across Twilio's design org</span>
-    </div>
+<!-- 6. LEARNING -->
+<div class="content">
+  <div class="reveal">
+    <span class="section-tag is-constraint">06 · What I learned</span>
+    <h2>Set the patterns<br><em>early</em></h2>
+    <p class="body">This project taught me the importance of establishing reusable design patterns early. Six dashboards built on one filter model and one chart pattern meant less design debt, less rework and lower implementation cost, and the pattern kept paying off after it left Insights and was adopted across the design org.</p>
   </div>
 </div>
 
@@ -476,9 +671,9 @@
 <div class="next reveal">
   <div>
     <div class="next-label">Next project</div>
-    <h3 class="next-title">Zubale <em>Onboarding</em></h3>
+    <h3 class="next-title">Intelligent <em>Alerts</em></h3>
   </div>
-  <a href="project-zubale-onboarding.html" class="next-link">View case study →</a>
+  <a href="project-twilio-alerts.html" class="next-link">View case study →</a>
 </div>
 
 <script>

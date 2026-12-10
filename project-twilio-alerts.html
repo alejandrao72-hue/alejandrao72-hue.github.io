@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Intelligent Alerts · Twilio · Alejandra Osorio</title>
+  <meta name="description" content="Real-time anomaly detection for Twilio messaging: alerts tuned to each account traffic, an email that works on its own, and a console view that goes from anomaly to root cause on one screen."/>
+  <meta name="author" content="Alejandra Osorio"/>
+  <link rel="canonical" href="https://alejandrao72-hue.github.io/project-twilio-alerts.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="Intelligent Alerts · Twilio · Alejandra Osorio"/>
+  <meta property="og:description" content="Real-time anomaly detection for Twilio messaging: alerts tuned to each account traffic, an email that works on its own, and a console view that goes from anomaly to root cause on one screen."/>
+  <meta property="og:url" content="https://alejandrao72-hue.github.io/project-twilio-alerts.html"/>
+  <meta property="og:image" content="https://alejandrao72-hue.github.io/insights-intelligent-alerts.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Intelligent Alerts · Twilio · Alejandra Osorio"/>
+  <meta name="twitter:description" content="Real-time anomaly detection for Twilio messaging: alerts tuned to each account traffic, an email that works on its own, and a console view that goes from anomaly to root cause on one screen."/>
+  <meta name="twitter:image" content="https://alejandrao72-hue.github.io/insights-intelligent-alerts.png"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold:#0E0E0E; --gold-dark:#000000; --gold-light:#E7E7E2;
+      --dark:#0E0E0E; --mid:#3A3A3A; --muted:#6B6B6B;
+      --bg:#F2F2EF; --white:#FBF9F1;
+      /* risograph accents, each one means something */
+      --coral:#FFB3B4;  --coral-soft:#FFE9E9;   /* problem  */
+      --pink:#FEB3EA;   --pink-soft:#FDE4F7;    /* decision, trade-off */
+      --green:#B6FBB8;  --green-soft:#EFFBEF;   /* measured outcome */
+      --blue:#B6D6FC;   --blue-soft:#E3EFFD;    /* method, context */
+      --yellow:#FCF1B5; --yellow-soft:#FDF8DC;  /* constraint, caution */
+      --twilio:#F22F46;
+      --serif:'Inter Tight','Inter','Helvetica Neue',Arial,sans-serif;
+      --sans:'Inter Tight','Inter','Helvetica Neue',Arial,sans-serif;
+      --ease:cubic-bezier(0.16,1,0.3,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--dark);font-family:var(--sans);font-weight:300;overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:22px 56px;background:rgba(242,242,239,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,0.06);}
+    .nav-logo{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--dark);text-decoration:none;}
+    .nav-back{display:flex;align-items:center;gap:8px;font-size:16px;padding:10px 0;color:var(--mid);text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--dark);}
+
+    /* HERO */
+    .hero{padding:130px 56px 64px;border-bottom:1px solid rgba(0,0,0,0.08);}
+    .company-badge{display:inline-flex;align-items:center;gap:10px;background:var(--dark);border-radius:100px;padding:7px 16px 7px 10px;margin-bottom:24px;opacity:0;animation:fadeUp .6s var(--ease) .1s forwards;}
+    .twilio-icon{width:22px;height:22px;background:var(--twilio);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .twilio-name{font-size:12px;font-weight:500;color:rgba(255,255,255,0.9);letter-spacing:.04em;}
+    .badge-sep{width:1px;height:14px;background:rgba(255,255,255,0.15);}
+    .badge-year{font-size:13px;color:rgba(255,255,255,0.92);letter-spacing:.08em;}
+    .hero-title{font-family:var(--serif);font-size:clamp(36px,5.5vw,82px);font-weight:600;line-height:.92;letter-spacing:-2px;margin-bottom:24px;opacity:0;animation:fadeUp .8s var(--ease) .2s forwards;}
+    .hero-title em{font-style:italic;color:var(--gold);}
+    .hero-summary{font-size:16px;line-height:1.7;color:var(--mid);max-width:600px;margin-bottom:40px;font-weight:300;opacity:0;animation:fadeUp .8s var(--ease) .3s forwards;}
+    .meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;padding-top:40px;border-top:1px solid rgba(0,0,0,0.08);opacity:0;animation:fadeUp .8s var(--ease) .4s forwards;}
+    .meta-item{display:flex;flex-direction:column;gap:5px;}
+    .meta-label{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+    .meta-value{font-size:14px;color:var(--dark);line-height:1.45;}
+
+    /* JOURNEY POSITION STRIP */
+    .journey-strip{background:var(--dark);padding:20px 56px;display:flex;align-items:center;gap:0;border-bottom:1px solid rgba(255,255,255,0.04);}
+    .js-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,0.62);margin-right:32px;white-space:nowrap;flex-shrink:0;}
+    .js-steps{display:flex;align-items:center;gap:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+    .js-steps::-webkit-scrollbar{display:none;}
+    .js-step{display:flex;align-items:center;gap:10px;padding:0 20px;border-left:1px solid rgba(255,255,255,0.06);}
+    .js-step:first-child{border-left:none;padding-left:0;}
+    .js-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.1);flex-shrink:0;}
+    .js-text{font-size:13px;color:rgba(255,255,255,0.62);white-space:nowrap;}
+    .js-step.active .js-dot{background:var(--twilio);}
+    .js-step.active .js-text{color:rgba(255,255,255,0.85);font-weight:500;}
+    .js-step.done .js-dot{background:rgba(255,255,255,0.3);}
+    .js-step.done .js-text{color:rgba(255,255,255,0.62);}
+
+    /* PRODUCT HEADER */
+    .product-header{background:var(--dark);padding:56px 56px 48px;border-top:1px solid rgba(255,255,255,0.04);}
+    .ph-tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F22F46;margin-bottom:12px;display:block;}
+    .ph-title{font-family:var(--serif);font-size:clamp(28px,4vw,52px);font-weight:600;color:white;line-height:1;letter-spacing:-1px;margin-bottom:14px;}
+    .ph-title em{font-style:italic;color:var(--gold);}
+    .ph-desc{font-size:15px;color:rgba(255,255,255,0.62);line-height:1.65;max-width:600px;}
+    .ph-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;}
+    .ph-pill{font-size:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.62);padding:4px 14px;border-radius:100px;}
+
+    /* VIDEO */
+    .video-block{background:#08080a;padding:48px 56px;}
+    .video-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F22F46;margin-bottom:12px;display:block;}
+    .video-wrap{border-radius:14px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.7);max-width:1000px;}
+    video{width:100%;display:block;}
+
+    /* CONTENT */
+    .content{max-width:780px;margin:0 auto;padding:80px 56px;}
+    .content.wide{max-width:none;padding:64px 56px;}
+    .section-tag{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--dark);margin-bottom:14px;display:inline-block;padding:6px 12px;border-radius:100px;background:var(--blue);}
+    .section-tag.is-problem{background:var(--coral);}
+    .section-tag.is-method{background:var(--blue);}
+    .section-tag.is-decision{background:var(--pink);}
+    .section-tag.is-outcome{background:var(--green);}
+    .section-tag.is-constraint{background:var(--yellow);}
+    h2{font-family:var(--serif);font-size:clamp(26px,3.5vw,44px);font-weight:700;line-height:1.06;letter-spacing:-.8px;margin-bottom:20px;}
+    h2 em{font-style:italic;color:var(--gold);}
+    p.body{font-size:16px;line-height:1.8;color:var(--mid);margin-bottom:16px;font-weight:300;}
+    p.body strong{color:var(--dark);font-weight:500;}
+    hr{border:none;border-top:1px solid rgba(0,0,0,0.07);margin:48px 0;}
+
+    /* SPLIT */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:64px 56px;border-bottom:1px solid rgba(0,0,0,0.06);}
+    .split.reverse{direction:rtl;}
+    .split.reverse>*{direction:ltr;}
+    .split-img{border-radius:14px;overflow:hidden;box-shadow:0 16px 56px rgba(0,0,0,0.1);background:#f8f8f4;}
+    .split-img img{width:100%;display:block;max-height:480px;object-fit:cover;object-position:top;}
+    .split-text{display:flex;flex-direction:column;gap:14px;}
+    .cap-badge{display:inline-block;font-size:12px;background:rgba(254,179,234,0.35);color:var(--dark);padding:4px 12px;border-radius:100px;align-self:flex-start;letter-spacing:.04em;}
+    .split-text h3{font-family:var(--serif);font-size:clamp(20px,2.3vw,30px);font-weight:700;letter-spacing:-.4px;line-height:1.1;}
+    .split-text h3 em{font-style:italic;color:var(--gold);}
+    .split-text p{font-size:14px;line-height:1.75;color:var(--mid);}
+
+    /* FULL IMAGE */
+    .full-img{margin:32px 0;border-radius:14px;overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,0.1);}
+    .full-img img{width:100%;display:block;}
+    .img-caption{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:10px;}
+
+    /* DESIGN DECISIONS */
+    .decisions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:32px 0;border-radius:16px;overflow:hidden;}
+    .decision-card{background:var(--white);border:1px solid rgba(0,0,0,0.07);padding:28px;display:flex;flex-direction:column;gap:8px;}
+    .decision-num{font-family:var(--serif);font-size:36px;font-weight:600;color:rgba(14,14,14,0.55);letter-spacing:-1.5px;line-height:1;}
+    .decision-card h4{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--dark);letter-spacing:-.3px;}
+    .decision-card p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+    /* CONFIDENTIAL */
+    .confidential{filter:none;user-select:text;cursor:default;}
+    .confidential-wrap{position:relative;display:inline-block;}
+    .confidential-wrap .conf-label{display:none;}
+    .confidential-wrap:hover .conf-label{opacity:0;}
+    .confidential-wrap:hover .confidential{filter:blur(0);}
+
+    /* QUOTE */
+    .pull-quote{padding:40px 48px;background:var(--white);border-left:3px solid var(--blue);margin:40px 0;border-radius:0 16px 16px 0;}
+    .pull-quote p{font-family:var(--serif);font-size:clamp(16px,2vw,22px);font-style:italic;line-height:1.55;color:var(--dark);margin-bottom:12px;}
+    .pull-quote cite{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-style:normal;}
+
+    /* RESULTS */
+    .results-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:32px 0;border-radius:16px;overflow:hidden;}
+    .result-card{background:var(--dark);padding:32px 28px;display:flex;flex-direction:column;gap:6px;}
+    .result-num{font-family:var(--serif);font-size:36px;font-weight:600;color:var(--gold);letter-spacing:-1.5px;line-height:1;}
+    .result-label{font-size:12px;color:rgba(255,255,255,0.62);line-height:1.5;}
+
+    /* NEXT */
+    .next{padding:72px 56px;border-top:1px solid rgba(0,0,0,0.08);display:flex;justify-content:space-between;align-items:center;}
+    .next-label{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+    .next-title{font-family:var(--serif);font-size:clamp(24px,3.5vw,44px);font-weight:700;letter-spacing:-.8px;}
+    .next-title em{font-style:italic;color:var(--gold);}
+    .next-link{display:inline-flex;align-items:center;gap:10px;background:var(--dark);color:var(--white);text-decoration:none;font-size:13px;font-weight:500;padding:14px 28px;border-radius:100px;transition:background .2s,transform .2s;}
+    .next-link:hover{background:var(--gold);transform:translateY(-2px);}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    .d1{transition-delay:.1s;} .d2{transition-delay:.2s;}
+
+    @media(max-width:900px){
+      .hero{padding:90px 24px 48px;}
+      nav{padding:18px 24px;}
+      .meta-grid{grid-template-columns:1fr 1fr;gap:20px;}
+      .content{padding:56px 24px;}
+      .content.wide{padding:48px 24px;}
+      .journey-strip{padding:16px 24px;flex-direction:column;align-items:flex-start;gap:12px;}
+      .product-header{padding:40px 24px 36px;}
+      .video-block{padding:36px 24px;}
+      .split{grid-template-columns:1fr;padding:48px 24px;gap:32px;}
+      .split.reverse{direction:ltr;}
+      .decisions-grid,.results-row{grid-template-columns:1fr;}
+      .next{flex-direction:column;gap:24px;align-items:flex-start;padding:56px 24px;}
+    }
+
+    /* acentos sobre superficies oscuras: la tinta negra desaparece */
+    .cover-hero em,.cover-hero .cover-stat-num,.stat-block .stat-num,.stat-block .confidential,
+    .workshop-visual em,.journey-viz em,.journey-viz .step-product,.opp-card em,.ida-principle em,
+    .journey-strip em,.product-header em,.product-header .confidential,.result-card .result-num,
+    .result-card .confidential,.feature-block em,.feature-block h2 em,.mvp-title em,
+    .hero-dark em,.cover-title em{color:var(--coral);}
+    .cover-hero .cover-stat-label,.workshop-visual .wt-name{color:rgba(255,255,255,0.72);}
+    .ba-card.after .ba-num{color:var(--green);}
+    @media (max-width:760px){ .journey-strip{flex-wrap:wrap;row-gap:12px;} .js-label{width:100%;margin-right:0;} .js-step:first-child{padding-left:0;border-left:none;} .js-steps{align-self:stretch;width:100%;max-width:100%;flex:none;} }
+
+    /* acercamientos a filtros y graficas, sobre las capturas originales de 5760px */
+    .zoom{--zw:min(1180px, calc(100vw - 96px));width:var(--zw);margin:64px 0 56px calc((100% - var(--zw)) / 2);}
+    .zoom-head{margin-bottom:24px;}
+    .zoom-k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+    .zoom-h{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.5px;margin-top:6px;}
+    .zoom-fig{margin:0 0 28px;background:var(--white);border:1px solid rgba(14,14,14,.1);border-radius:12px;overflow:hidden;}
+    .zoom-img{background:#fff;border-bottom:1px solid rgba(14,14,14,.08);padding:20px 22px;}
+    .zoom-img img{display:block;width:100%;height:auto;}
+    .zoom-fig figcaption{padding:16px 22px 18px;font-size:15px;line-height:1.6;color:var(--mid);max-width:860px;}
+    .zoom-fig figcaption b{color:var(--dark);font-weight:600;}
+    .zoom-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+    .zoom-pair .zoom-fig{margin-bottom:0;display:flex;flex-direction:column;}
+    @media (max-width:860px){ .zoom{width:auto;margin-left:0;} .zoom-pair{grid-template-columns:1fr;} .zoom-img{padding:12px;} .zoom-fig figcaption{padding:14px 16px;font-size:14px;} }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Intelligent Alerts",
+  "url": "https://alejandrao72-hue.github.io/project-twilio-alerts.html",
+  "author": {
+    "@type": "Person",
+    "name": "Alejandra Osorio",
+    "jobTitle": "Senior Product Designer",
+    "sameAs": [
+      "https://www.linkedin.com/in/aleosoriodesign/"
+    ]
+  },
+  "about": [
+    "Interaction design",
+    "Data visualization",
+    "Design systems",
+    "B2B SaaS"
+  ],
+  "sourceOrganization": {
+    "@type": "Organization",
+    "name": "Twilio"
+  },
+  "temporalCoverage": "2024/2026",
+  "abstract": "Six dashboards unified on one interaction model; a core filtering task cut from six steps to two; a reusable chart pattern adopted org-wide.",
+  "inLanguage": "en"
+}
+  </script>
+</head>
+<body>
+
+
+<nav>
+  <a href="index.html" class="nav-logo">AO.</a>
+  <a href="index.html" class="nav-back">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back to work
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="company-badge">
+    <div class="twilio-icon">
+      <svg viewBox="0 0 24 24" fill="none" width="14" height="14">
+        <circle cx="12" cy="12" r="9" stroke="white" stroke-width="2"/>
+        <circle cx="8.5" cy="8.5" r="1.8" fill="white"/>
+        <circle cx="15.5" cy="8.5" r="1.8" fill="white"/>
+        <circle cx="8.5" cy="15.5" r="1.8" fill="white"/>
+        <circle cx="15.5" cy="15.5" r="1.8" fill="white"/>
+      </svg>
+    </div>
+    <span class="twilio-name">Twilio</span>
+    <div class="badge-sep"></div>
+    <span class="badge-year">2024 – 2026</span>
+  </div>
+  <h1 class="hero-title">Intelligent <em>Alerts</em></h1>
+  <p class="hero-summary">Real-time anomaly detection that tells customers something is wrong before their own users notice.</p>
+  <div class="meta-grid">
+    <div class="meta-item"><span class="meta-label">The problem</span><span class="meta-value">Troubleshooting was reactive. Customers learned about failures after they had already happened</span></div>
+    <div class="meta-item"><span class="meta-label">My role</span><span class="meta-value">Senior Product Designer. The alert experience, from the email to the console detail</span></div>
+    <div class="meta-item"><span class="meta-label">Where it sits</span><span class="meta-value">Detect, the first step of the troubleshooting journey</span></div>
+    <div class="meta-item"><span class="meta-label">How it works</span><span class="meta-value">ML models watch traffic in real time and flag anomalies per account</span></div>
+  </div>
+</section>
+
+<div class="journey-strip">
+  <span class="js-label">Journey</span>
+  <div class="js-steps">
+    <div class="js-step active"><div class="js-dot"></div><span class="js-text">01 · Detect: Intelligent Alerts</span></div>
+    <div class="js-step done"><div class="js-dot"></div><span class="js-text">02 · Monitor: Messaging Insights</span></div>
+    <div class="js-step done"><div class="js-dot"></div><span class="js-text">03 · Investigate: AI Assistant</span></div>
+    <div class="js-step done"><div class="js-dot"></div><span class="js-text">04 · Diagnose: Health Score</span></div>
+    <div class="js-step done"><div class="js-dot"></div><span class="js-text">05 · Fix: Recommendations</span></div>
+  </div>
+</div>
+
+<div class="content reveal">
+  <span class="section-tag is-method">The idea</span>
+  <h2>The product that tells you<br><em>there is a fire</em></h2>
+  <p class="body">Intelligent Alerts runs in real time. It is a different moment from <a href="project-twilio-insights.html" style="text-decoration:underline">Messaging Insights</a>, which looks back over the last seven days to understand what happened and what to improve.</p>
+  <p class="body">My job was to make an anomaly understandable fast, wherever the customer first sees it, and to make the handoff into Insights obvious when they need to dig deeper.</p>
+</div>
+
+<!-- ======================== -->
+<!-- PART 1: INTELLIGENT ALERTS -->
+<!-- ======================== -->
+
+<div class="product-header">
+  <span class="ph-tag">Real-time anomaly detection</span>
+  <div class="ph-title">Intelligent <em>Alerts</em></div>
+  <p class="ph-desc">I set thresholds from each account's own traffic history, so an anomaly is anomalous for that customer, not in general.</p>
+  <div class="ph-pills">
+    <span class="ph-pill">Real-time</span>
+    <span class="ph-pill">Machine learning</span>
+    <span class="ph-pill">Proactive · Not reactive</span>
+    <span class="ph-pill">Email + in-console</span>
+  </div>
+</div>
+
+<div class="video-block">
+  <span class="video-label">Prototype · Intelligent Alerts, end to end</span>
+  <div class="video-wrap">
+    <video autoplay muted loop playsinline controls preload="auto">
+      <source src="alerts-prototype.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<div class="content wide reveal">
+  <div class="full-img">
+    <img src="insights-intelligent-alerts.png" alt="Intelligent Alerts dashboard: 329 total anomalies categorized by urgency, top impacted accounts, and ML-powered recommendations"/>
+  </div>
+  <p class="img-caption">Intelligent Alerts overview: anomalies categorized by impact level, with recommended reviews surfaced by the ML model</p>
+</div>
+
+<div class="split reveal">
+  <div class="split-img">
+    <img src="img-alert-email.png" alt="Intelligent Alert email notification: fully contextual, direct link to console"/>
+  </div>
+  <div class="split-text">
+    <span class="cap-badge">Notification design · Email</span>
+    <h3>The alert that<br><em>starts the investigation</em></h3>
+    <p>I made the email step zero. It works without opening the console: error code, severity, carrier, threshold breach, timestamp.</p>
+    <p>By the time users click into the console they already know what they are dealing with. The click is to investigate, not to find out.</p>
+  </div>
+</div>
+
+<div class="split reverse reveal">
+  <div class="split-img">
+    <img src="img-alert-details.png" alt="Alert detail: anomaly timeline, threshold model, possible causes, resolution steps"/>
+  </div>
+  <div class="split-text">
+    <span class="cap-badge">In-console · Alert detail view</span>
+    <h3>From anomaly<br>to <em>root cause in one screen</em></h3>
+    <p>The console view picks up where the email stopped: anomaly timeline, the threshold that triggered it, ranked causes, resolution steps.</p>
+    <p>The hierarchy was my decision: what happened, why it matters, what to do.</p>
+  </div>
+</div>
+
+
+<!-- NEXT -->
+<div class="next reveal">
+  <div>
+    <div class="next-label">Next project</div>
+    <h3 class="next-title">Zubale <em>Onboarding</em></h3>
+  </div>
+  <a href="project-zubale-onboarding.html" class="next-link">View case study →</a>
+</div>
+
+<script>
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  document.querySelectorAll('a,button').forEach(el=>{
+  });
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
