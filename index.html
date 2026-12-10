@@ -552,6 +552,28 @@
   document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
   document.querySelectorAll('.cover img').forEach(img => img.addEventListener('error', () => { img.closest('.shot, .phone, .fill').style.visibility='hidden'; }));
 
+<<<<<<< HEAD
+
+  // El nombre llena el ancho exacto de su caja. Se mide con la fuente ya
+  // cargada, porque si Inter Tight no carga la metrica cambia y se desborda.
+  (function () {
+    var el = document.querySelector('.hero-name');
+    if (!el) return;
+    function fit() {
+      var box = el.parentElement.getBoundingClientRect().width;
+      if (!box) return;
+      el.style.fontSize = '100px';
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      var w = r.getBoundingClientRect().width;
+      if (w > 0) el.style.fontSize = (100 * box / w * 0.995).toFixed(2) + 'px';
+    }
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 120); });
+  })();
+=======
+>>>>>>> origin/main
 </script>
 </body>
 </html>
