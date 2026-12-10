@@ -214,6 +214,23 @@
     .finish-note{font-size:15px;line-height:1.6;color:var(--mid);margin:20px 0 0;}
     .finish-note b{color:var(--dark);font-weight:600;}
     @media (max-width:760px){ .finish{padding:22px 18px;} .finish-grid{grid-template-columns:1fr;} }
+
+    /* recorrido de Zubale: seis pantallas reales, todas a 576x1248 */
+    .zf{--zfw:min(1040px, calc(100vw - 96px));width:var(--zfw);margin:8px auto 72px;
+      display:grid;grid-template-columns:repeat(6,1fr);gap:56px 48px;}
+    .zf-card{grid-column:span 2;}
+    .zf-card:nth-child(4){grid-column:2 / span 2;}
+    .zf-card{display:flex;flex-direction:column;gap:10px;min-width:0;}
+    .zf-shot{border-radius:22px;overflow:hidden;background:#fff;padding:5px;
+      box-shadow:0 2px 4px rgba(0,0,0,.04),0 22px 48px -20px rgba(0,0,0,.22),0 0 0 1px rgba(14,14,14,.08);margin-bottom:8px;}
+    .zf-shot img{display:block;width:100%;height:auto;border-radius:17px;}
+    .zf-meta{display:flex;align-items:baseline;gap:10px;}
+    .zf-n{font-size:13px;font-weight:500;letter-spacing:.1em;color:var(--muted);}
+    .zf-name{font-size:17px;font-weight:600;letter-spacing:-.2px;color:var(--dark);}
+    .zf-tag{align-self:flex-start;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--green-soft);color:var(--dark);}
+    .zf-note{font-size:14px;line-height:1.55;color:var(--mid);margin:0;}
+    @media (max-width:900px){ .zf{grid-template-columns:repeat(2,1fr);gap:44px 28px;} .zf-card,.zf-card:nth-child(4){grid-column:auto;} }
+    @media (max-width:560px){ .zf{width:auto;margin:8px 24px 56px;gap:36px 16px;} .zf-shot{border-radius:16px;padding:4px;} .zf-shot img{border-radius:12px;} .zf-name{font-size:15px;} .zf-note{font-size:13px;} }
   </style>
   <script type="application/ld+json">
 {
@@ -278,7 +295,7 @@
   <div class="cover-left">
     <div class="cover-tag">Zubale · E-commerce ecosystem · LATAM</div>
     <div class="cover-title">Time to first task,<br><em>13.1 days to 3.7</em></div>
-    <p class="cover-desc">A cross-functional hackathon that built the first self-serve onboarding for 500+ weekly leads to register, train, and activate as Zubaleros, the gig workforce behind Walmart, OXXO, and Cencosud operations.</p>
+    <p class="cover-desc">A cross-functional hackathon that built the first self-serve onboarding for the 500 leads a week in Mexico to register, train, and activate as Zubaleros, the gig workforce behind Walmart, OXXO, and Cencosud operations.</p>
   </div>
   <div class="cover-right">
     <div class="cover-stat-card">
@@ -364,17 +381,43 @@
   </div>
 </div>
 
-<!-- SOLUTION, real app screenshots -->
-<div class="split reveal">
-  <div class="split-img">
-    <img src="zubale-solution.png" alt="Zubale app onboarding screens: registration and dummy task"/>
+<!-- SOLUTION: el recorrido completo, pantalla por pantalla -->
+<div class="content">
+  <div class="reveal">
+    <span class="section-tag is-decision">Solution · Self-serve, inside the app</span>
+    <h2>One flow,<br><em>start to first task</em></h2>
+    <p class="body">I built registration inside the app, end to end, and replaced in-store training with a guided practice task. A WhatsApp bot answers questions live, and the dashboard I specified finally showed the team where every lead was sitting.</p>
   </div>
-  <div class="split-text">
-    <span class="cap-badge">Solution · App-first onboarding</span>
-    <h3>One flow,<br><em>zero friction</em></h3>
-    <p>I consolidated registration inside the app and replaced in-store training with a guided dummy task.</p>
-    <p>A WhatsApp bot answers questions live, and the dashboard I specified finally showed the team where every lead was sitting.</p>
-  </div>
+</div>
+<div class="zf reveal d1">
+    <div class="zf-card">
+      <div class="zf-shot"><img src="zubale-flow-1.jpg" alt="Zubale onboarding, verify your number" loading="lazy"/></div>
+      <div class="zf-meta"><span class="zf-n">01</span><span class="zf-name">Verify your number</span></div>
+      <span class="zf-tag">Validation</span>
+      <p class="zf-note">One-time code before anything else. The first step of a flow that used to start in a WhatsApp chat.</p>
+    </div>
+    <div class="zf-card">
+      <div class="zf-shot"><img src="zubale-flow-2.jpg" alt="Zubale onboarding, your profile" loading="lazy"/></div>
+      <div class="zf-meta"><span class="zf-n">02</span><span class="zf-name">Your profile</span></div>
+      <p class="zf-note">Date of birth, vehicle and referral code. The vehicle answer is what lets the app suggest the right operation.</p>
+    </div>
+    <div class="zf-card">
+      <div class="zf-shot"><img src="zubale-flow-3.jpg" alt="Zubale onboarding, documents" loading="lazy"/></div>
+      <div class="zf-meta"><span class="zf-n">03</span><span class="zf-name">Documents</span></div>
+      <p class="zf-note">Fields change by country. In Mexico it asks for CURP and RFC, other countries get their own set.</p>
+    </div>
+    <div class="zf-card">
+      <div class="zf-shot"><img src="zubale-flow-4.jpg" alt="Zubale onboarding, id and selfie" loading="lazy"/></div>
+      <div class="zf-meta"><span class="zf-n">04</span><span class="zf-name">ID and selfie</span></div>
+      <span class="zf-tag">Retake on every photo</span>
+      <p class="zf-note">Front, back and a selfie, each one replaceable in place. The same documents people used to send again and again over WhatsApp.</p>
+    </div>
+    <div class="zf-card">
+      <div class="zf-shot"><img src="zubale-flow-5.jpg" alt="Zubale onboarding, training complete" loading="lazy"/></div>
+      <div class="zf-meta"><span class="zf-n">05</span><span class="zf-name">Training complete</span></div>
+      <span class="zf-tag">Success state</span>
+      <p class="zf-note">A guided practice task replaced in-store training. Four activities inside the app, and the person is ready for a real task.</p>
+    </div>
 </div>
 
 <!-- TESTING, field photos -->
@@ -386,7 +429,7 @@
     <span class="cap-badge">Testing · In the field</span>
     <h3>Testing where<br>users <em>actually are</em></h3>
     <p>One step was shedding half the users. I ran the testing inside the Walmart stores where leads were recruited and found out why: people were finishing onboarding to collect the bonus, with no intention of working.</p>
-    <p>So I moved the reward behind two completed tasks. <strong>2 out of 3 users now finish the whole thing.</strong></p>
+    <p>So I moved the reward behind two completed tasks. <strong>2 out of 3 users now complete onboarding.</strong></p>
   </div>
 </div>
 
@@ -396,10 +439,6 @@
     <span class="section-tag is-decision">The self-serve flow</span>
     <h2 style="max-width:520px">Standardized,<br><em>configurable</em> per country</h2>
     <p class="body" style="max-width:640px">I designed one flow, configurable per country, operation and brand client, with no engineering in the loop.</p>
-  </div>
-  <div class="full-img reveal d1">
-    <img src="zubale-screens.png" alt="Final onboarding flow: registration, documents, profiling and store matching"/>
-    <p class="img-caption">Final app flow: registration · document upload · user profiling · operation matching</p>
   </div>
 </div>
 
@@ -454,7 +493,7 @@
         <p>The worker actually showed up and finished a task. This is the conversion on this page, measured from signup.</p>
       </div>
     </div>
-    <p class="finish-note"><b>Why the difference mattered.</b> Testing showed people finishing onboarding only to claim the signup bonus, then never taking a task. I moved the reward behind two completed tasks. We gave up some immediate volume, and what we got back was workers who stayed.</p>
+    <p class="finish-note"><b>Why the difference matters.</b> Testing showed people completing onboarding only to claim the bonus, with no plan to work. Finishing onboarding said nothing about whether someone would show up, so the reward moved behind two completed tasks.</p>
   </div>
 
   <div class="full-img reveal">
@@ -466,7 +505,7 @@
     <span class="section-tag is-outcome">Impact summary</span>
     <h2>What we<br><em>achieved</em></h2>
     <div class="results-grid">
-      <div class="result-item"><div class="result-text"><h4>2.5x conversion increase</h4><p>5.13% to 12.75%, in weeks rather than quarters.</p></div></div>
+      <div class="result-item"><div class="result-text"><h4>2.5x conversion increase</h4><p>5.13% to 12.75%, from user registered to first task.</p></div></div>
       <div class="result-item"><div class="result-text"><h4>72% faster time to convert</h4><p>13.1 days down to 3.7. Workers reach their first task 3.5x faster.</p></div></div>
       <div class="result-item"><div class="result-text"><h4>Self-serve, from zero</h4><p>I designed the first onboarding inside the app. Before it there was none, only a back and forth across WhatsApp and forms.</p></div></div>
       <div class="result-item"><div class="result-text"><h4>Configurable per operation</h4><p>Operations configure 100+ clients themselves, across 6 countries.</p></div></div>
@@ -474,8 +513,8 @@
   </div>
 
   <div class="pull-quote reveal">
-    <p>"2 out of 3 users now completing the full onboarding, up from less than 1 in 20 before the revamp."</p>
-    <cite>Post-launch testing results · Zubale · 2022</cite>
+    <p>"2 out of 3 users are now completing the onboarding."</p>
+    <cite>Testing on release · interviews, phone calls and in-store testing with leads</cite>
   </div>
 </div>
 
