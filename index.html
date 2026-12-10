@@ -551,7 +551,6 @@
   document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
   document.querySelectorAll('.cover img').forEach(img => img.addEventListener('error', () => { img.closest('.shot, .phone, .fill').style.visibility='hidden'; }));
 
-<<<<<<< HEAD
 
   // El nombre llena el ancho exacto de su caja. Se mide con la fuente ya
   // cargada, porque si Inter Tight no carga la metrica cambia y se desborda.
@@ -571,8 +570,6 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 120); });
   })();
-=======
->>>>>>> origin/main
 </script>
 </body>
 </html>
