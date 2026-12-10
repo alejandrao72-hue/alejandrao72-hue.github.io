@@ -182,6 +182,20 @@
     .cover-hero .cover-stat-label,.workshop-visual .wt-name{color:rgba(255,255,255,0.72);}
     .ba-card.after .ba-num{color:var(--green);}
     @media (max-width:760px){ .journey-strip{flex-wrap:wrap;row-gap:12px;} .js-label{width:100%;margin-right:0;} .js-step:first-child{padding-left:0;border-left:none;} .js-steps{align-self:stretch;width:100%;max-width:100%;flex:none;} }
+
+    /* acercamientos a filtros y graficas, sobre las capturas originales de 5760px */
+    .zoom{--zw:min(1180px, calc(100vw - 96px));width:var(--zw);margin:64px 0 56px calc((100% - var(--zw)) / 2);}
+    .zoom-head{margin-bottom:24px;}
+    .zoom-k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+    .zoom-h{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.5px;margin-top:6px;}
+    .zoom-fig{margin:0 0 28px;background:var(--white);border:1px solid rgba(14,14,14,.1);border-radius:12px;overflow:hidden;}
+    .zoom-img{background:#fff;border-bottom:1px solid rgba(14,14,14,.08);padding:20px 22px;}
+    .zoom-img img{display:block;width:100%;height:auto;}
+    .zoom-fig figcaption{padding:16px 22px 18px;font-size:15px;line-height:1.6;color:var(--mid);max-width:860px;}
+    .zoom-fig figcaption b{color:var(--dark);font-weight:600;}
+    .zoom-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+    .zoom-pair .zoom-fig{margin-bottom:0;display:flex;flex-direction:column;}
+    @media (max-width:860px){ .zoom{width:auto;margin-left:0;} .zoom-pair{grid-template-columns:1fr;} .zoom-img{padding:12px;} .zoom-fig figcaption{padding:14px 16px;font-size:14px;} }
   </style>
   <script type="application/ld+json">
 {
@@ -412,7 +426,32 @@
     </div>
   </div>
 
-  <div class="pull-quote reveal d1">
+  <div class="zoom reveal">
+  <div class="zoom-head">
+    <span class="zoom-k">Up close</span>
+    <h3 class="zoom-h">How the filters and charts behave</h3>
+  </div>
+  <figure class="zoom-fig">
+    <div class="zoom-img"><img src="zoom-filters.png" alt="Insights filter row: applied Date Range chip with a clear button, then Error code, Messaging service, Delivery Status, To Country, Carrier and More filters with a count of 6" loading="lazy"/></div>
+    <figcaption><b>Filters.</b> An applied filter becomes a dark chip with its value and an &times; to clear it. Every other filter sits one click away in the same row, and the rest collapse into More filters, with a count. This row is what took isolating an error from six interactions to two, and the selection carries over when you switch tabs.</figcaption>
+  </figure>
+  <figure class="zoom-fig">
+    <div class="zoom-img"><img src="zoom-alert-chart.png" alt="Error code chart with a dashed dynamic threshold line, a tooltip reading Dynamic Threshold 51 errors, and legend checkboxes for Show all, Number of errors and Dynamic threshold" loading="lazy"/></div>
+    <figcaption><b>Series you can switch off.</b> Every series in the legend is a checkbox, with Show all on top. Hovering the chart opens the tooltip, here on the dynamic threshold at 51 errors.</figcaption>
+  </figure>
+  <div class="zoom-pair">
+    <figure class="zoom-fig">
+      <div class="zoom-img"><img src="zoom-otp-chart.png" alt="OTP Message Volume chart: legend with totals for messages attempted, status OK and conversions, chart and table view switch, and Export" loading="lazy"/></div>
+      <figcaption><b>The legend carries the totals.</b> Each series shows its total and a rate, so the key and the summary are one element. Totals are links that drill down to the messages behind them. The chart can switch to a table and export.</figcaption>
+    </figure>
+    <figure class="zoom-fig">
+      <div class="zoom-img"><img src="zoom-health-trend.png" alt="Health Score Trend chart with segmented controls for Last 7, 30 and 90 days and for Overall score or Subscore" loading="lazy"/></div>
+      <figcaption><b>Same pattern, another question.</b> Time range and score type sit on the card as two segmented controls, and only change this chart.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="pull-quote reveal d1">
     <p>"Every week once we get the Score email, I forward it to leadership as a KPI. The simplicity of the score makes it easy, our goal is to be above 80%."</p>
     <cite>Enterprise customer · Media company</cite>
   </div>
