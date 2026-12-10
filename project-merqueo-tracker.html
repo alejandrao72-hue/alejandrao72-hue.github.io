@@ -38,10 +38,7 @@
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     html{scroll-behavior:smooth;}
-    body{background:var(--bg);color:var(--dark);font-family:var(--sans);font-weight:300;overflow-x:hidden;cursor:none;}
-
-    .cursor{width:10px;height:10px;background:var(--dark);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s var(--ease),height .25s var(--ease);}
-    .cursor-ring{width:38px;height:38px;border:1.5px solid var(--dark);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5;}
+    body{background:var(--bg);color:var(--dark);font-family:var(--sans);font-weight:300;overflow-x:hidden;}
 
     nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:22px 56px;background:rgba(242,242,239,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,0.06);}
     .nav-logo{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--dark);text-decoration:none;}
@@ -151,6 +148,27 @@
 
     /* SCREENS GALLERY */
     .screens-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px;}
+
+    /* FLOW, end to end journey */
+    .flow{margin:48px 0 8px;}
+    .flow-rail{display:flex;align-items:center;gap:0;margin-bottom:28px;padding:0 2px;}
+    .flow-step{flex:1;display:flex;flex-direction:column;gap:9px;position:relative;}
+    .flow-step::before{content:"";position:absolute;top:5px;left:0;right:0;height:1px;background:rgba(14,14,14,.16);}
+    .flow-step:first-child::before{left:50%;}
+    .flow-step:last-child::before{right:50%;}
+    .flow-dot{width:11px;height:11px;border-radius:50%;background:var(--bg,#F2F2EF);border:1.5px solid #0E0E0E;position:relative;z-index:1;margin:0 auto;}
+    .flow-step.is-edge .flow-dot{background:#FFB3B4;}
+    .flow-cap{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted,#6B6B6B);text-align:center;line-height:1.3;}
+    .flow-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;}
+    .flow-card{display:flex;flex-direction:column;gap:11px;min-width:0;}
+    .flow-shot{border-radius:14px;overflow:hidden;background:#fff;border:1px solid rgba(14,14,14,.1);box-shadow:0 10px 30px rgba(0,0,0,.07);}
+    .flow-shot img{width:100%;display:block;}
+    .flow-n{font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--muted,#6B6B6B);}
+    .flow-name{font-size:14px;font-weight:600;letter-spacing:-.2px;color:#0E0E0E;line-height:1.25;}
+    .flow-note{font-size:12.5px;color:var(--mid,#3A3A3A);line-height:1.5;}
+    .flow-tag{display:inline-block;align-self:flex-start;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#FFE9E9;color:#0E0E0E;}
+    @media(max-width:1100px){.flow-strip{grid-template-columns:repeat(4,1fr);}.flow-rail{display:none;}}
+    @media(max-width:700px){.flow-strip{grid-template-columns:repeat(2,1fr);gap:14px;}}
     .screen-card{display:flex;flex-direction:column;gap:12px;}
     .screen-card img{width:100%;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);display:block;}
     .screen-label{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--merqueo);}
@@ -225,8 +243,6 @@
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
 
 <nav>
   <a href="index.html" class="nav-logo">AO.</a>
@@ -421,62 +437,78 @@
 </div>
 
 <!-- DESIGN SYSTEM -->
+
+<!-- FULL JOURNEY -->
 <div class="content wide">
   <div class="reveal">
-    <span class="section-tag is-decision">Design System · 7 States</span>
-    <h2>Every state,<br><em>designed with intent</em></h2>
-    <p class="body" style="max-width:640px">I defined all seven states, each with illustration, title, description and optional alerts, built to hold any combination of payment method and order type.</p>
+    <span class="section-tag is-decision">Final design · End to end</span>
+    <h2>The whole journey,<br><em>not just the good screens</em></h2>
+    <p class="body" style="max-width:640px">Seven states, including the two nobody designs: the order still being verified, and the dispatch with no driver on the map yet. Those were the moments people called about.</p>
   </div>
-  <div class="feature-block reveal d1">
-    <span class="section-tag is-decision">The 7 tracker states</span>
-    <h2>From <em>verification</em><br>to delivery</h2>
-    <div class="feature-list">
-      <div class="feature-item"><div class="feature-dot"></div><div><h4>Verificando el pedido</h4><p>Order received, data being verified. Service may reach out if there's an issue.</p></div></div>
-      <div class="feature-item"><div class="feature-dot"></div><div><h4>Programado completado</h4><p>Order confirmed. User can still make changes. Payment timing explained per payment method.</p></div></div>
-      <div class="feature-item"><div class="feature-dot"></div><div><h4>Alistamiento en progreso</h4><p>Picker is assembling the order. Out-of-stock items communicated inline with price adjustment.</p></div></div>
-      <div class="feature-item"><div class="feature-dot"></div><div><h4>Alistamiento completado · Pago exitoso</h4><p>All items picked, payment confirmed. Order ready to ship.</p></div></div>
-      <div class="feature-item"><div class="feature-dot"></div><div><h4>Pedido despachado</h4><p>Delivery driver assigned. Static map preview shown. ETA updated.</p></div></div>
-      <div class="feature-item"><div class="feature-dot"></div><div><h4>Tu pedido va en camino</h4><p>Real-time interactive map with driver location. "N orders before yours" context.</p></div></div>
-      <div class="feature-item"><div class="feature-dot"></div><div><h4>Entregado · ¿Salió todo bien?</h4><p>Delivery confirmed. Inline satisfaction prompt with quick yes/no, no redirect required.</p></div></div>
+  <div class="flow reveal d1">
+    <div class="flow-rail">
+    <div class="flow-step is-edge"><div class="flow-dot"></div><span class="flow-cap">Verificando</span></div>
+    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">Editar pedido</span></div>
+    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">Alistamiento</span></div>
+    <div class="flow-step is-edge"><div class="flow-dot"></div><span class="flow-cap">Despachado</span></div>
+    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">En camino</span></div>
+    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">En cola</span></div>
+    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">Entregado</span></div>
+    </div>
+    <div class="flow-strip">
+    <div class="flow-card">
+      <div class="flow-shot"><img src="estadoenvalidacion.png" alt="Merqueo order tracking, Verificando state"/></div>
+      <span class="flow-n">01</span>
+      <span class="flow-name">Verificando</span>
+      <span class="flow-tag">Edge state</span>
+      <p class="flow-note">Payment is still pending, so I said it out loud instead of letting the charge surprise them.</p>
+    </div>
+    <div class="flow-card">
+      <div class="flow-shot"><img src="escenario3.png" alt="Merqueo order tracking, Editar pedido state"/></div>
+      <span class="flow-n">02</span>
+      <span class="flow-name">Editar pedido</span>
+      
+      <p class="flow-note">Changes are still possible here. The entry point sits where people look for it.</p>
+    </div>
+    <div class="flow-card">
+      <div class="flow-shot"><img src="Inprogress.png" alt="Merqueo order tracking, Alistamiento state"/></div>
+      <span class="flow-n">03</span>
+      <span class="flow-name">Alistamiento</span>
+      
+      <p class="flow-note">A picker is assembling the order. The charge happens at the end, and the copy says so.</p>
+    </div>
+    <div class="flow-card">
+      <div class="flow-shot"><img src="dispatchedsinmapa.png" alt="Merqueo order tracking, Despachado state"/></div>
+      <span class="flow-n">04</span>
+      <span class="flow-name">Despachado</span>
+      <span class="flow-tag">Empty state</span>
+      <p class="flow-note">No map yet, so the illustration carries the state instead of an empty frame.</p>
+    </div>
+    <div class="flow-card">
+      <div class="flow-shot"><img src="encamino9.png" alt="Merqueo order tracking, En camino state"/></div>
+      <span class="flow-n">05</span>
+      <span class="flow-name">En camino</span>
+      
+      <p class="flow-note">Live map, driver and the delivery pin. The first time Merqueo showed this.</p>
+    </div>
+    <div class="flow-card">
+      <div class="flow-shot"><img src="encamino5.png" alt="Merqueo order tracking, En cola state"/></div>
+      <span class="flow-n">06</span>
+      <span class="flow-name">En cola</span>
+      
+      <p class="flow-note"><em>Hay 2 entregas antes que la tuya.</em> Waiting feels finite when it has a number.</p>
+    </div>
+    <div class="flow-card">
+      <div class="flow-shot"><img src="delivered.png" alt="Merqueo order tracking, Entregado state"/></div>
+      <span class="flow-n">07</span>
+      <span class="flow-name">Entregado</span>
+      
+      <p class="flow-note">Confirmation and the satisfaction prompt inline, with no redirect.</p>
+    </div>
     </div>
   </div>
 </div>
 
-<!-- SCREENS GALLERY -->
-<div class="content wide">
-  <div class="reveal">
-    <span class="section-tag is-decision">Final Design · All states</span>
-    <h2>The experience,<br><em>state by state</em></h2>
-    <p class="body" style="max-width:640px">I designed each screen to say the right thing at the moment people ask for it. That uncertainty was what drove the calls.</p>
-  </div>
-  <div class="screens-grid reveal d1">
-    <div class="screen-card">
-      <img src="estadoenvalidacion.png" alt="Estado: Verificando el pedido"/>
-      <span class="screen-label">Verificando</span>
-      <p class="screen-desc">Order received. Service may reach out. Payment timing explained upfront.</p>
-    </div>
-    <div class="screen-card">
-      <img src="dispatchedsinmapa.png" alt="Estado: Pedido despachado con ilustración del camión"/>
-      <span class="screen-label">Despachado</span>
-      <p class="screen-desc">Driver assigned. Contextual illustration shows the truck en route with delivery stops marked.</p>
-    </div>
-    <div class="screen-card">
-      <img src="encamino9.png" alt="Estado: En camino con mapa en tiempo real"/>
-      <span class="screen-label">En camino · Mapa</span>
-      <p class="screen-desc">Real-time map shows driver location and the user's address pin.</p>
-    </div>
-    <div class="screen-card">
-      <img src="encamino5.png" alt="Estado: En camino con contador de entregas previas"/>
-      <span class="screen-label">En camino · Cola</span>
-      <p class="screen-desc">"Hay 2 entregas antes que la tuya". Queue context, so waiting feels finite.</p>
-    </div>
-    <div class="screen-card">
-      <img src="delivered.png" alt="Estado: Entregado con confirmación y rating"/>
-      <span class="screen-label">Entregado</span>
-      <p class="screen-desc">Delivery confirmed, with the satisfaction prompt inline. No redirect to leave feedback.</p>
-    </div>
-  </div>
-</div>
 
 <!-- PULL QUOTE -->
 <div class="content">
@@ -508,13 +540,9 @@
 </div>
 
 <script>
-  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
   let mx=0,my=0,rx=0,ry=0;
   document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-  (function tick(){cursor.style.left=mx+'px';cursor.style.top=my+'px';rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);})();
   document.querySelectorAll('a').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{cursor.style.width='18px';cursor.style.height='18px';ring.style.width='52px';ring.style.height='52px';});
-    el.addEventListener('mouseleave',()=>{cursor.style.width='10px';cursor.style.height='10px';ring.style.width='38px';ring.style.height='38px';});
   });
   const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.08});
   document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
