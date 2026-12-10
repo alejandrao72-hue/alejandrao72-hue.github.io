@@ -75,13 +75,19 @@
     .hero-m2 { grid-column: 10 / 13; }
     .hero-nums { grid-column: 1 / 13; margin-top: 54px; display: grid; grid-template-columns: repeat(3, 1fr);
       column-gap: 24px; border-top: 1px solid var(--line); opacity: 0; animation: up 1s var(--ease) .45s forwards; }
-    .hn { padding: 24px 26px 0 0; border-right: 1px solid var(--line); }
+    .hn { padding: 24px 26px 4px 0; border-right: 1px solid var(--line); }
     .hn:last-child { border-right: none; padding-right: 0; }
-    .hn-v { font-size: clamp(32px, 3.9vw, 58px); font-weight: 500; letter-spacing: -.045em; line-height: 1;
+    .hn-v { font-size: clamp(30px, 3.6vw, 52px); font-weight: 500; letter-spacing: -.045em; line-height: 1;
       display: flex; align-items: baseline; gap: .22em; flex-wrap: wrap; }
     .hn-v small { font-size: .3em; font-weight: 400; color: var(--gray); letter-spacing: -.01em; }
     .hn-d { font-size: 14px; line-height: 1.5; color: #3A3A3A; margin-top: 12px; max-width: 300px; }
     .hn-w { color: var(--gray); }
+    /* el tercero es una frase, no una cifra: un escalon menos para que no domine */
+    .hn-v.words { font-size: clamp(26px, 3.05vw, 44px); }
+    a.hn { text-decoration: none; color: inherit; display: block; transition: opacity .25s var(--ease); }
+    a.hn:hover { opacity: .62; }
+    .hn-go { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--gray); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+    a.hn:hover .hn-go { color: var(--ink); border-bottom-color: var(--ink); }
     .hero-foot { margin-top: clamp(56px, 9vh, 110px); padding: 26px 0 20px; border-top: 1px solid var(--line);
       display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--gray); }
     .hero-foot strong { color: var(--ink); font-weight: 500; }
@@ -91,9 +97,6 @@
     .meta-value.status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); flex: none; transform: translateY(-2px); animation: pulse 2s infinite; }
 
     /* COMPANIES */
-    .companies { margin: 0 var(--pad); padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
-    .companies-label { font-size: 12px; color: var(--gray); min-width: 110px; }
-    .companies-list { display: flex; gap: 36px; flex-wrap: wrap; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; }
 
     /* WORK */
     .work { padding: 120px var(--pad) 40px; }
@@ -239,9 +242,7 @@
       /* en movil la fila de cifras satura la primera pantalla, no se muestra */
       .hero-nums { display: none; }
       .hero-foot { margin-top: 56px; }
-      .companies { gap: 14px; }
       .hero-who { font-size: 15px; }
-      .companies-list { gap: 10px 22px; font-size: 14px; }
       .work { padding: 80px var(--pad) 20px; }
       .project { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; }
       .project-cover { order: -1; }
@@ -320,30 +321,25 @@
       </div>
 
       <div class="hero-nums">
-        <div class="hn">
+        <a class="hn" href="project-twilio-insights.html">
           <div class="hn-v">35K<small>accounts / quarter</small></div>
           <div class="hn-d">On the Twilio Customer Intelligence suite I designed for.</div>
-        </div>
-        <div class="hn">
+          <span class="hn-go">Messaging Insights &amp; Alerts <span aria-hidden="true">&#8599;</span></span>
+        </a>
+        <a class="hn" href="project-zubale-onboarding.html">
           <div class="hn-v">12.75%<small>conversion</small></div>
           <div class="hn-d">To first task at Zubale, <span class="hn-w">up from 5.13%</span>. Time to first task: 13.1 days to 3.7.</div>
-        </div>
+          <span class="hn-go">Onboarding Revamp <span aria-hidden="true">&#8599;</span></span>
+        </a>
         <div class="hn">
-          <div class="hn-v">Org&#8209;wide<small>design system</small></div>
-          <div class="hn-d">The chart pattern I defined for Messaging Insights was adopted across Twilio's design system, not just my product.</div>
+          <div class="hn-v words">Systems thinking</div>
+          <div class="hn-d">I take complex, technical products and turn them into experiences that feel effortless.</div>
         </div>
       </div>
     </div>
     <div class="hero-foot"><span><strong>01</strong>&nbsp; Twilio &nbsp;&middot;&nbsp; Customer Intelligence</span><span>Selected work</span></div>
   </div>
 </section>
-
-<div class="companies">
-  <span class="companies-label">Experience at</span>
-  <div class="companies-list">
-    <span>Twilio</span><span>Mercado Libre</span><span>Benchmark Email</span><span>Zubale</span><span>Merqueo</span><span>El Tiempo</span>
-  </div>
-</div>
 
 <section class="work" id="work">
   <div class="section-head reveal">
