@@ -162,11 +162,14 @@
     .result-text p{font-size:13px;color:var(--muted);line-height:1.5;margin:0;}
 
     /* IDA SECTION */
-    .ida-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:16px;overflow:hidden;margin-top:40px;}
-    .ida-card{background:var(--white);border:1px solid rgba(0,0,0,0.07);overflow:hidden;}
-    .ida-card-img{overflow:hidden;max-height:300px;}
-    .ida-card-img img{width:100%;display:block;object-fit:cover;object-position:top;transition:transform .5s var(--ease);}
-    .ida-card:hover .ida-card-img img{transform:scale(1.03);}
+    .ida-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:16px;overflow:hidden;margin-top:40px;
+      --idaw:min(1180px, calc(100vw - 96px));
+      width:var(--idaw);margin-left:calc((100% - var(--idaw)) / 2);}
+    .ida-card{background:var(--white);border:1px solid rgba(0,0,0,0.07);overflow:hidden;display:flex;flex-direction:column;}
+    .ida-card-text{margin-top:auto;}
+    .ida-card-img{overflow:hidden;background:var(--white);}
+    .ida-card-img img{width:100%;height:auto;display:block;}
+    
     .ida-card-text{padding:20px 24px 24px;}
     .ida-card-label{font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
     .ida-card-desc{font-size:13px;color:var(--mid);line-height:1.65;margin:0;}
@@ -198,6 +201,7 @@
       .split.reverse{direction:ltr;}
       .stat-row{grid-template-columns:1fr;}
       .phase-grid,.insight-grid,.opp-grid,.results-grid,.ida-grid{grid-template-columns:1fr;}
+      .ida-grid{width:auto;margin-left:0;}
       .next{flex-direction:column;gap:28px;align-items:flex-start;padding:56px 24px;}
       .pull-quote{padding:32px 28px;}
     }
