@@ -62,17 +62,27 @@
        en Inter Tight 500 con este tracking, asi que 100/6.9304 = 14.43cqw lo deja
        justo al ancho de la caja a cualquier viewport. 14.35 deja holgura. */
     .hero-name { grid-column: 1 / 13; font-weight: 500; line-height: 1; letter-spacing: -0.055em;
-      font-size: 12.5cqw; white-space: nowrap; opacity: 0; animation: up 1s var(--ease) .1s forwards; }
+      font-size: 11.2cqw; white-space: nowrap; text-align: center; opacity: 0; animation: up 1s var(--ease) .1s forwards; }
+    /* el degradado se queda entre 7.9:1 y 3.1:1 sobre la crema, no baja de AA grande */
+    /* color solido primero: si background-clip:text no esta soportado el
+       texto seguiria visible en vez de quedar transparente. El degradado va
+       de 7.9:1 a 3.1:1 sobre la crema, no baja de AA para texto grande. */
+    .hn-grey { color: #5A5A5A; }
+    @supports (background-clip: text) or (-webkit-background-clip: text) {
+      .hn-grey { background: linear-gradient(100deg, #454545 0%, #888888 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent; }
+    }
     .hero-name .star { width: .46em; height: .46em; margin-right: .1em; vertical-align: .14em; animation: spin 14s linear infinite; }
-    .hero-under { grid-column: 1 / 13; margin-top: 42px; display: grid; grid-template-columns: repeat(12, 1fr);
+    .hero-under { grid-column: 1 / 13; margin-top: 38px; display: grid; grid-template-columns: repeat(12, 1fr);
       column-gap: 24px; opacity: 0; animation: up 1s var(--ease) .3s forwards; }
-    .hero-who { grid-column: 1 / 6; font-size: 16px; line-height: 1.5; }
+    .hero-who { grid-column: 1 / 13; justify-self: center; text-align: center; max-width: 680px;
+      font-size: clamp(19px, 1.7vw, 25px); line-height: 1.42; letter-spacing: -.012em; }
     .hero-who b { font-weight: 500; }
     .hero-who span { color: #3A3A3A; }
-    .hero-cta { grid-column: 1 / 6; margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-cta { grid-column: 1 / 13; margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
     .hero-cta .btn { margin-top: 0; }
-    .hero-m1 { grid-column: 8 / 10; }
-    .hero-m2 { grid-column: 10 / 13; }
+    .hero-m1 { grid-column: 4 / 7; margin-top: 50px; justify-self: end; }
+    .hero-m2 { grid-column: 7 / 10; margin-top: 50px; justify-self: start; padding-left: 56px; }
     .hero-nums { grid-column: 1 / 13; margin-top: 54px; display: grid; grid-template-columns: repeat(2, 1fr);
       column-gap: 24px; border-top: 1px solid var(--line); opacity: 0; animation: up 1s var(--ease) .45s forwards; }
     .hn { padding: 26px 56px 4px 0; border-right: 1px solid var(--line); }
@@ -86,9 +96,6 @@
     a.hn:hover { opacity: .62; }
     .hn-go { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--gray); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
     a.hn:hover .hn-go { color: var(--ink); border-bottom-color: var(--ink); }
-    .hero-foot { margin-top: clamp(56px, 9vh, 110px); padding: 26px 0 20px; border-top: 1px solid var(--line);
-      display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--gray); }
-    .hero-foot strong { color: var(--ink); font-weight: 500; }
     .meta-label { font-size: 12px; color: var(--gray); margin-bottom: 8px; }
     .meta-value { font-size: 14px; line-height: 1.55; margin-top: 8px; }
     .meta-value.status { display: inline-flex; align-items: baseline; gap: 8px; }
@@ -234,13 +241,15 @@
       .nav-time { display: none; }
       .nav-links { gap: 18px; }
       .hero { padding: 68px var(--pad) 0; }
-      .hero-who, .hero-cta { grid-column: 1 / 13; }
-      .hero-m1 { grid-column: 1 / 7; margin-top: 34px; }
-      .hero-m2 { grid-column: 7 / 13; margin-top: 34px; }
+      /* en movil el bloque deja de estar centrado: a tres lineas o mas,
+         alineado a la izquierda se lee mejor */
+      .hero-who { grid-column: 1 / 13; justify-self: stretch; text-align: left; max-width: none; }
+      .hero-cta { grid-column: 1 / 13; justify-content: flex-start; }
+      .hero-m1 { grid-column: 1 / 7; margin-top: 34px; justify-self: start; }
+      .hero-m2 { grid-column: 7 / 13; margin-top: 34px; justify-self: start; padding-left: 0; }
       /* en movil la fila de cifras satura la primera pantalla, no se muestra */
       .hero-nums { display: none; }
       .hn, .hn:last-child { padding-left: 0; padding-right: 0; }
-      .hero-foot { margin-top: 56px; }
       .hero-who { font-size: 15px; }
       .work { padding: 80px var(--pad) 20px; }
       .project { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; }
@@ -310,7 +319,7 @@
 <section class="hero">
   <div class="hero-wrap">
     <div class="grid12">
-      <h1 class="hero-name"><span class="star" aria-hidden="true"></span>Alejandra Osorio</h1>
+      <h1 class="hero-name"><span class="star" aria-hidden="true"></span>Alejandra <span class="hn-grey">Osorio</span></h1>
 
       <div class="hero-under">
         <p class="hero-who"><b>Senior Product Designer.</b> <span>B2B SaaS, AI and data products. Industry-agnostic on purpose: what transfers between domains is the method.</span></p>
@@ -332,7 +341,6 @@
         </a>
       </div>
     </div>
-    <div class="hero-foot"><span><strong>01</strong>&nbsp; Twilio &nbsp;&middot;&nbsp; Customer Intelligence</span><span>Selected work</span></div>
   </div>
 </section>
 
@@ -568,7 +576,8 @@
       var r = document.createRange();
       r.selectNodeContents(el);
       var w = r.getBoundingClientRect().width;
-      if (w > 0) el.style.fontSize = (100 * box / w * 0.995).toFixed(2) + 'px';
+      // 0.90: centrado y con aire a los lados, no pegado a los margenes
+      if (w > 0) el.style.fontSize = (100 * box / w * 0.90).toFixed(2) + 'px';
     }
     fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
