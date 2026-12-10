@@ -270,7 +270,7 @@
   <div class="cover-left">
     <div class="cover-tag">Mercado Libre · Live Commerce · LATAM</div>
     <div class="cover-title">Shopping<br>as a <em>live</em><br>experience</div>
-    <p class="cover-desc">Designing the interaction model for a brand-new product: real-time live video selling inside one of Latin America's largest e-commerce platforms, creators, products, and buyers all in one stream.</p>
+    <p class="cover-desc">Live video selling inside one of Latin America's largest marketplaces. Creators, products and buyers in one stream.</p>
   </div>
   <div class="cover-right">
     <div class="cover-stat-card">
@@ -293,8 +293,8 @@
   <div class="reveal">
     <span class="section-tag is-problem">The Challenge</span>
     <h2>A new format, zero<br><em>reference</em> in the platform</h2>
-    <p class="body">Mercado Libre wanted to explore <strong>live commerce</strong>, a format already booming in Asia where creators stream live, showcase products in real time, and viewers can buy directly from the feed. The goal was to design what that experience would look like inside the MeLi app, where no live video product had existed before.</p>
-    <p class="body">My job was to define the UX from scratch: how does a live stream look? How do products appear alongside the video? How do viewers interact, ask questions, and buy, without leaving the stream?</p>
+    <p class="body">Live commerce was already big in Asia. Mercado Libre wanted to know what it would look like inside its app, where no live video product existed.</p>
+    <p class="body">I defined the UX from scratch. How the stream looks, where products sit, how someone asks a question and buys without leaving it.</p>
   </div>
 
   <div class="problem-grid reveal d1">
@@ -314,7 +314,7 @@
       <span class="problem-icon">⚡</span>
       <span class="problem-type">Design challenge</span>
       <h4>Real-time interaction design</h4>
-      <p>Products appear, get highlighted, and disappear as the creator talks about them. Designing that dynamism required careful timing and state management.</p>
+      <p>Products appear, get highlighted and disappear as the creator talks. Timing and state, mostly.</p>
     </div>
     <div class="problem-card">
       <span class="problem-icon">🔁</span>
@@ -330,34 +330,7 @@
   <div class="reveal">
     <span class="section-tag is-method">My Approach</span>
     <h2>Explore fast,<br><em>define the model</em></h2>
-    <p class="body">With no prior live commerce reference inside MeLi, I focused on <strong>interaction modeling</strong>: defining the rules of the experience before visual polish. What components exist? When do they appear? How do they behave? I explored multiple options for each decision and worked iteratively across three MVP versions to move the product toward pilot.</p>
-  </div>
-
-  <div class="timeline reveal d1">
-    <div class="timeline-item">
-      <div class="timeline-left"><span class="timeline-num">01</span><span class="timeline-phase">Exploration</span></div>
-      <div class="timeline-right">
-        <h4>Define the screen anatomy</h4>
-        <p>Broke down the live screen into four zones (header, video player, product shelf, and live chat) and defined the rules for each: what appears, when, and how controls behave on tap.</p>
-        <div class="timeline-tags"><span class="ttag">Screen anatomy</span><span class="ttag">Figma</span><span class="ttag">Interaction rules</span></div>
-      </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-left"><span class="timeline-num">02</span><span class="timeline-phase">Interaction</span></div>
-      <div class="timeline-right">
-        <h4>Design product presentation flows</h4>
-        <p>Explored how products get introduced one by one as the creator showcases them, with highlight states, "AHORA" (now) pills, and carousel progression. Tested multiple options per interaction.</p>
-        <div class="timeline-tags"><span class="ttag">Motion design</span><span class="ttag">Product cards</span><span class="ttag">State management</span></div>
-      </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-left"><span class="timeline-num">03</span><span class="timeline-phase">MVP Scoping</span></div>
-      <div class="timeline-right">
-        <h4>Scope 3 iterable MVP versions</h4>
-        <p>Aligned with product and engineering to define three progressive versions: MVP 0.1, 0.2, and Ideal, each representing a bigger leap in fidelity and feature completeness.</p>
-        <div class="timeline-tags"><span class="ttag">MVP planning</span><span class="ttag">Prioritization</span><span class="ttag">Dev handoff</span></div>
-      </div>
-    </div>
+    <p class="body">No reference inside MeLi, so I started with the rules rather than the polish: what exists, when it appears, how it behaves.</p>
   </div>
 </div>
 
@@ -366,7 +339,7 @@
   <div class="reveal">
     <span class="section-tag is-decision">Screen Design · Live View</span>
     <h2>Four zones,<br><em>one screen</em></h2>
-    <p class="body" style="max-width:640px">The live screen needed to work as a unified experience: creator header, video in 16:9, a dynamic product carousel, and a live chat that scrolls behind the products. Every element hides on tap to give full screen to the video.</p>
+    <p class="body" style="max-width:640px">Header, 16:9 video, product carousel and a chat that scrolls behind it. Everything hides on tap so the video can take the screen.</p>
   </div>
   <div class="full-img reveal d1">
     <img src="Pantalla_inicial.png" alt="Live screen anatomy: header, video, product shelf, and chat zones"/>
@@ -382,8 +355,8 @@
   <div class="split-text">
     <span class="cap-badge">Component design · Product cards</span>
     <h3>Cards that<br><em>react in real time</em></h3>
-    <p>Designed three card states: a highlighted card with an "AHORA" pill for the product being actively showcased, a plain highlighted state, and a standard card. As the creator moves to the next product, the highlight transfers and the pill disappears after 2.5 seconds.</p>
-    <p>The carousel follows a defined logic: the product the creator is showing stays first, then favorited items, then products ranked by live likes.</p>
+    <p>Three card states. The product being shown gets an <em>AHORA</em> pill; as the creator moves on, the highlight transfers and the pill clears after 2.5 seconds.</p>
+    <p>Carousel order: the product being shown first, then favourites, then whatever the audience likes most.</p>
   </div>
 </div>
 
@@ -392,7 +365,7 @@
   <div class="reveal">
     <span class="section-tag is-decision">Interaction · Product Presentation</span>
     <h2>Products enter<br><em>one at a time</em></h2>
-    <p class="body" style="max-width:640px">Explored how the product shelf animates as the creator introduces items. Option B shows products starting hidden, then entering one by one, highlighted first, then shifting right as the next product is featured. When the fourth product arrives, the carousel scrolls to reveal it while pushing earlier items left.</p>
+    <p class="body" style="max-width:640px">In option B products start hidden and enter one at a time, shifting right as the next is featured. The carousel scrolls once the fourth arrives.</p>
   </div>
   <div class="full-img reveal d1">
     <img src="Presentacio_n_de_productos_1_a_1_op3.png" alt="Product presentation flow: 4 states showing how products enter and shift in the carousel"/>
@@ -408,7 +381,7 @@
   <div class="split-text">
     <span class="cap-badge">User flow · Purchase during stream</span>
     <h3>Buy without<br><em>leaving the stream</em></h3>
-    <p>Tapping a product card opens a product detail overlay within the live experience, keeping the stream context visible. The user can select size and color, complete checkout, and return directly to the live feed once the purchase is confirmed.</p>
+    <p>Tapping a card opens the product detail over the stream. Pick size and colour, check out, land back in the feed.</p>
     <p>The post-purchase screen shows delivery estimate, Mercado Puntos earned, and loyalty discounts, reinforcing the platform's value loop.</p>
   </div>
 </div>
@@ -421,8 +394,8 @@
   <div class="split-text">
     <span class="cap-badge">Screen state · Stream ended</span>
     <h3>When the stream<br><em>ends gracefully</em></h3>
-    <p>Designed the "Vivo Finalizado" state: what happens when the creator ends the stream. Products shown during the live remain visible and shoppable, the user can follow the creator, and the app surfaces a smart product list ordered by favorites and public engagement during the stream.</p>
-    <p>From this state, users land back on MeLi home with a recommendation strip surfacing the stream's products in their browsing history.</p>
+    <p>When the stream ends, its products stay shoppable, the viewer can follow the creator, and the list reorders by favourites and engagement.</p>
+    <p>Then back to MeLi home, with the stream's products surfaced in their browsing.</p>
   </div>
 </div>
 
@@ -431,7 +404,7 @@
   <div class="reveal">
     <span class="section-tag is-decision">Screen Design · Finished State</span>
     <h2>Three iterations<br>of the <em>end screen</em></h2>
-    <p class="body" style="max-width:640px">Explored three versions of the post-stream screen, from an ideal design with follow prompts and curated product lists to progressively simpler MVP versions that could ship faster while still preserving the shopping opportunity.</p>
+    <p class="body" style="max-width:640px">Three versions of the end screen, from the ideal down to MVPs that could ship sooner without losing the sale.</p>
   </div>
   <div class="full-img reveal d1">
     <img src="Pantalla_vivo_finalizado.png" alt="Vivo finalizado: three versions: ideal, MVP 0.2, and MVP 0.1"/>
@@ -449,17 +422,17 @@
     <div class="decision-card">
       <span class="decision-num">01</span>
       <h4>Controls hide on tap</h4>
-      <p>Mute, video title, share, and overlay controls disappear on a single tap, giving the viewer full screen video when they want it, without a permanent UI footprint.</p>
+      <p>Mute, title, share and overlay controls all vanish on one tap. Full screen video, no permanent UI.</p>
     </div>
     <div class="decision-card">
       <span class="decision-num">02</span>
       <h4>Products first, chat behind</h4>
-      <p>Chat is always visible but scrolls behind the product shelf, reachable by scrolling down, but never competing with purchase intent. The blur softens the transition.</p>
+      <p>Chat stays visible but scrolls behind the shelf. Reachable, never competing with purchase intent.</p>
     </div>
     <div class="decision-card">
       <span class="decision-num">03</span>
       <h4>The "AHORA" pill</h4>
-      <p>A small contextual pill that appears on the currently featured product and auto-dismisses after 2.5 seconds, nudging attention without interrupting the stream experience.</p>
+      <p>A pill on the featured product that clears itself after 2.5 seconds. A nudge, not an interruption.</p>
     </div>
   </div>
 </div>
@@ -469,13 +442,13 @@
   <div class="reveal">
     <span class="section-tag is-decision">MVP Progression</span>
     <h2>Ship small,<br><em>learn fast</em></h2>
-    <p class="body">Worked with product and engineering to define three progressive versions of the experience, each buildable independently, each moving closer to the ideal end state.</p>
+    <p class="body">Three versions with product and engineering, each buildable on its own, each closer to the ideal.</p>
   </div>
   <div class="mvp-strip reveal d1">
     <div class="mvp-card">
       <span class="mvp-label">Version</span>
       <div class="mvp-title">MVP <em>0.1</em></div>
-      <p>Core live view with video, product carousel, and chat. Products shown but not dynamically highlighted. Stream ends with a simple product list.</p>
+      <p>Video, carousel and chat. Products shown but not highlighted. Ends with a simple list.</p>
       <span class="mvp-badge">Ready for devs</span>
     </div>
     <div class="mvp-card">
@@ -487,7 +460,7 @@
     <div class="mvp-card">
       <span class="mvp-label">Version</span>
       <div class="mvp-title"><em>Ideal</em> Design</div>
-      <p>Full product entry animation, follow-creator prompt on stream end, curated product lists with social proof metrics, and full in-stream purchase flow.</p>
+      <p>Full entry animation, follow prompt at the end, curated lists with social proof, full in-stream purchase.</p>
       <span class="mvp-badge">Design exploration</span>
     </div>
   </div>
@@ -555,7 +528,7 @@
       <div class="result-item"><div class="result-icon">🎯</div><div class="result-text"><h4>Full interaction model defined</h4><p>Every screen state, component, and timing rule documented and ready for engineering handoff across 3 MVP versions.</p></div></div>
       <div class="result-item"><div class="result-icon">📐</div><div class="result-text"><h4>New component system</h4><p>Designed a reusable product card system with defined states and rules, a foundation for the live commerce design system.</p></div></div>
       <div class="result-item"><div class="result-icon">🚀</div><div class="result-text"><h4>Pilot-ready specs</h4><p>Two MVP versions marked "Ready for devs": clear, scoped, and buildable without waiting for the ideal design to be complete.</p></div></div>
-      <div class="result-item"><div class="result-icon">🔭</div><div class="result-text"><h4>Ideal vision documented</h4><p>The full ideal design served as the north star for the product team, a clear picture of where the experience should go.</p></div></div>
+      <div class="result-item"><div class="result-icon">🔭</div><div class="result-text"><h4>Ideal vision documented</h4><p>The ideal design stayed as the team's north star for where the experience should go.</p></div></div>
     </div>
   </div>
 </div>
