@@ -161,7 +161,7 @@
     .flow-cap{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted,#6B6B6B);text-align:center;line-height:1.3;}
     .flow-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;}
     .flow-card{display:flex;flex-direction:column;gap:11px;min-width:0;}
-    .flow-shot{border-radius:14px;overflow:hidden;background:#fff;border:1px solid rgba(14,14,14,.1);box-shadow:0 10px 30px rgba(0,0,0,.07);aspect-ratio:1500/2535;}
+    .flow-shot{border-radius:14px;overflow:hidden;background:#fff;border:1px solid rgba(14,14,14,.1);box-shadow:0 10px 30px rgba(0,0,0,.07);aspect-ratio:1500/2668;}
     .flow-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
     .flow-n{font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--muted,#6B6B6B);}
     .flow-name{font-size:14px;font-weight:600;letter-spacing:-.2px;color:#0E0E0E;line-height:1.25;}
@@ -413,7 +413,7 @@
 <!-- SCOPE 1: COPY -->
 <div class="split reveal">
   <div class="split-img">
-    <img src="estadoenvalidacion.png" alt="Nuevo estado 'Estamos verificando tu pedido' con copy claro sobre pago pendiente y botón para editar productos"/>
+    <img src="estadoenvalidacion.png" alt="New verifying state, with the pending payment explained and an entry point to edit the order"/>
   </div>
   <div class="split-text">
     <span class="cap-badge">Scope 1 · Copy redesign</span>
@@ -426,7 +426,7 @@
 <!-- SCOPE 2: VISUAL REDESIGN -->
 <div class="split reverse reveal">
   <div class="split-img">
-    <img src="dispatchedsinmapa.png" alt="Diseño ganador: tracker horizontal con ilustración del camión Merqueo, ETA prominente y estado 'Tu pedido ha sido despachado'"/>
+    <img src="dispatchedsinmapa.png" alt="Final design: horizontal tracker with contextual illustration, prominent ETA and the dispatched state"/>
   </div>
   <div class="split-text">
     <span class="cap-badge">Scope 2 · Visual redesign</span>
@@ -447,61 +447,61 @@
   </div>
   <div class="flow reveal d1">
     <div class="flow-rail">
-    <div class="flow-step is-edge"><div class="flow-dot"></div><span class="flow-cap">Verificando</span></div>
-    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">Editar pedido</span></div>
-    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">Alistamiento</span></div>
-    <div class="flow-step is-edge"><div class="flow-dot"></div><span class="flow-cap">Despachado</span></div>
-    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">En camino</span></div>
-    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">En cola</span></div>
-    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">Entregado</span></div>
+    <div class="flow-step is-edge"><div class="flow-dot"></div><span class="flow-cap">Verifying</span></div>
+    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">Edit order</span></div>
+    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">Picking</span></div>
+    <div class="flow-step is-edge"><div class="flow-dot"></div><span class="flow-cap">Dispatched</span></div>
+    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">On the way</span></div>
+    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">In queue</span></div>
+    <div class="flow-step"><div class="flow-dot"></div><span class="flow-cap">Delivered</span></div>
     </div>
     <div class="flow-strip">
     <div class="flow-card">
-      <div class="flow-shot"><img src="estadoenvalidacion.png" alt="Merqueo order tracking, Verificando state"/></div>
+      <div class="flow-shot"><img src="estadoenvalidacion.png" alt="Merqueo order tracking, verifying state"/></div>
       <span class="flow-n">01</span>
-      <span class="flow-name">Verificando</span>
+      <span class="flow-name">Verifying</span>
       <span class="flow-tag">Edge state</span>
       <p class="flow-note">Payment is still pending, so I said it out loud instead of letting the charge surprise them.</p>
     </div>
     <div class="flow-card">
-      <div class="flow-shot"><img src="escenario3.png" alt="Merqueo order tracking, Editar pedido state"/></div>
+      <div class="flow-shot"><img src="escenario3.png" alt="Merqueo order tracking, edit order state"/></div>
       <span class="flow-n">02</span>
-      <span class="flow-name">Editar pedido</span>
+      <span class="flow-name">Edit order</span>
       
       <p class="flow-note">Changes are still possible here. The entry point sits where people look for it.</p>
     </div>
     <div class="flow-card">
-      <div class="flow-shot"><img src="Inprogress.png" alt="Merqueo order tracking, Alistamiento state"/></div>
+      <div class="flow-shot"><img src="Inprogress.png" alt="Merqueo order tracking, picking state"/></div>
       <span class="flow-n">03</span>
-      <span class="flow-name">Alistamiento</span>
+      <span class="flow-name">Picking</span>
       
       <p class="flow-note">A picker is assembling the order. The charge happens at the end, and the copy says so.</p>
     </div>
     <div class="flow-card">
-      <div class="flow-shot"><img src="dispatchedsinmapa.png" alt="Merqueo order tracking, Despachado state"/></div>
+      <div class="flow-shot"><img src="dispatchedsinmapa.png" alt="Merqueo order tracking, dispatched state"/></div>
       <span class="flow-n">04</span>
-      <span class="flow-name">Despachado</span>
+      <span class="flow-name">Dispatched</span>
       <span class="flow-tag">Empty state</span>
       <p class="flow-note">No map yet, so the illustration carries the state instead of an empty frame.</p>
     </div>
     <div class="flow-card">
-      <div class="flow-shot"><img src="encamino9.png" alt="Merqueo order tracking, En camino state"/></div>
+      <div class="flow-shot"><img src="encamino9.png" alt="Merqueo order tracking, on the way state"/></div>
       <span class="flow-n">05</span>
-      <span class="flow-name">En camino</span>
+      <span class="flow-name">On the way</span>
       
       <p class="flow-note">Live map, driver and the delivery pin. The first time Merqueo showed this.</p>
     </div>
     <div class="flow-card">
-      <div class="flow-shot"><img src="encamino5.png" alt="Merqueo order tracking, En cola state"/></div>
+      <div class="flow-shot"><img src="encamino5.png" alt="Merqueo order tracking, in queue state"/></div>
       <span class="flow-n">06</span>
-      <span class="flow-name">En cola</span>
+      <span class="flow-name">In queue</span>
       
       <p class="flow-note"><em>Hay 2 entregas antes que la tuya.</em> Waiting feels finite when it has a number.</p>
     </div>
     <div class="flow-card">
-      <div class="flow-shot"><img src="delivered.png" alt="Merqueo order tracking, Entregado state"/></div>
+      <div class="flow-shot"><img src="delivered.png" alt="Merqueo order tracking, delivered state"/></div>
       <span class="flow-n">07</span>
-      <span class="flow-name">Entregado</span>
+      <span class="flow-name">Delivered</span>
       
       <p class="flow-note">Confirmation and the satisfaction prompt inline, with no redirect.</p>
     </div>
