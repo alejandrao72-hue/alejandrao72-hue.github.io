@@ -260,7 +260,7 @@
     <span class="badge-year">2024 – 2026</span>
   </div>
   <h1 class="hero-title">Customer<br><em>Intelligence</em><br>Strategy</h1>
-  <p class="hero-summary">How I helped define the strategic vision for Twilio's observability suite, mapping the full troubleshooting journey, leading cross-functional discovery, and aligning design, product, and engineering around a system that shifts users from reactive firefighting to proactive control.</p>
+  <p class="hero-summary">How I defined the strategic vision for Twilio's observability suite: the full troubleshooting journey, and the products that sit on it.</p>
   <div class="meta-grid">
     <div class="meta-item"><span class="meta-label">My role</span><span class="meta-value">Product Designer L3, research, strategy & systems thinking</span></div>
     <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">Staff PD · PM · Engineering · Data Science · UXR</span></div>
@@ -274,9 +274,9 @@
   <div class="reveal">
     <span class="section-tag is-problem">The Situation</span>
     <h2>Twilio customers were<br><em>flying blind</em></h2>
-    <p class="body">Twilio's messaging infrastructure powers billions of messages across SMS, email, and WhatsApp. When something breaks: a carrier filtering spike, a sudden drop in deliverability, a fraud wave, every minute without visibility translates into failed OTPs, missed alerts, and lost revenue for their customers.</p>
-    <p class="body">Before this initiative, <strong>troubleshooting was entirely reactive</strong>: no proactive detection, no guided diagnosis, no clear path from "something's wrong" to "here's what to do." Users cobbled together answers from disconnected logs, manual CSV exports, and Twilio support tickets.</p>
-    <p class="body">My work here was not about designing screens. It was about <strong>defining what the system should be</strong>: which products to build, how they connect, and what role each one plays in the user's troubleshooting journey.</p>
+    <p class="body">Billions of messages a month across SMS, email and WhatsApp. When a carrier starts filtering, every blind minute is failed OTPs and lost revenue.</p>
+    <p class="body">Troubleshooting was entirely reactive. No detection, no guided diagnosis, no path from <em>something is wrong</em> to <em>here is what to do</em>.</p>
+    <p class="body">This was not screen work. It was deciding what the system should be: which products to build, and what each one does on the journey.</p>
   </div>
 
   <div class="full-img reveal">
@@ -304,7 +304,7 @@
   <div class="reveal">
     <span class="section-tag is-method">Research · What we heard</span>
     <h2>The same pain,<br><em>across every persona</em></h2>
-    <p class="body">We ran interviews across 6 customer persona types, from on-call engineers to marketing leads to ISV platform owners. The core frustration was consistent: <strong>no one could tell what was happening until it was already a problem.</strong></p>
+    <p class="body">Six persona types, from on-call engineers to ISV platform owners. Same frustration every time: nobody knew until it was already a problem.</p>
   </div>
 
   <div class="insight-grid reveal">
@@ -336,22 +336,22 @@
   <div class="reveal">
     <span class="section-tag is-decision">Strategic Framework</span>
     <h2>Defining the<br><em>troubleshooting journey</em></h2>
-    <p class="body">The core output of this strategy work was a <strong>7-step observability journey</strong>: a shared framework that aligned design, product, and engineering around what users actually need at each stage of monitoring and troubleshooting. This journey became the north star for every product decision that followed.</p>
-    <p class="body">Each step maps to a specific product or feature. The question was no longer "what should we build?" but "which step of the journey is broken, and what's the right intervention?"</p>
+    <p class="body">I built a seven-step observability journey. One framework for design, product and engineering, and the north star for everything shipped after it.</p>
+    <p class="body">I mapped each step to a product or a feature. The question stopped being <em>what should we build</em> and became <em>which step is broken</em>.</p>
   </div>
 
   <div class="reveal">
     <span class="section-tag is-decision">The decision behind it</span>
     <h2>Why a journey<br>and not a <em>product map</em></h2>
-    <p class="body">The hardest part of designing for Twilio was the spread of customers. The same surface serves an on-call engineer chasing a delivery drop and a marketing lead watching a campaign, and what each one needs to see is different. <strong>Organizing the suite by product would have mirrored our org chart. Organizing it by journey mirrored what the customer is actually doing</strong>, which is trying to find out what is happening.</p>
-    <p class="body">So the approach was to find the common ground first, the one mission every customer shares regardless of their use case, and then let each account shape the rest. The journey sets the context; filters and configuration let customers build the dashboard that matters to them. Finding that common denominator across a very wide customer base, and then designing for personalization on top of it, was the real problem to solve.</p>
+    <p class="body">The same surface serves an on-call engineer chasing a delivery drop and a marketing lead watching a campaign. <strong>By product would have mirrored our org chart. By journey mirrored what the customer is actually doing.</strong></p>
+    <p class="body">So I found the common ground first, then let each account shape the rest. The journey sets the context; filters let customers build the dashboard they need.</p>
   </div>
 
   <div class="reveal">
     <span class="section-tag is-constraint">What I had to work with</span>
     <h2>Three months,<br>inside a <em>platform migration</em></h2>
-    <p class="body">This work did not get a clean runway. The company-wide priority was <strong>One Twilio</strong>, the migration of every product onto a single platform, and Insights had to lift and ship into it. The journey and the redesign had to happen inside that, in under three months.</p>
-    <p class="body">That constraint shaped the plan more than any design preference. Instead of holding everything for one launch, I prioritized the quick wins that could ship with the migration and sequenced the heavier pieces into later milestones, so the suite kept improving release after release rather than waiting for a perfect version.</p>
+    <p class="body">No clean runway. One Twilio was the company priority, and Insights had to lift and ship into it in under three months.</p>
+    <p class="body">That shaped the plan more than any design preference. Quick wins went with the migration, heavier pieces into later milestones, so the suite kept improving.</p>
   </div>
 </div>
 
@@ -384,8 +384,8 @@
   <div style="margin-top:80px;" class="reveal">
     <span class="section-tag is-decision">AI in the Journey · Intelligent Discovery Assistant</span>
     <h2>Designing for<br><em>AI-first</em> troubleshooting</h2>
-    <p class="body" style="max-width:680px;">One of the most consequential products in the strategy was the <strong>Intelligent Discovery Assistant (IDA)</strong>, an AI layer embedded directly inside the troubleshooting journey. Rather than routing users to documentation or support tickets, IDA surfaces root-cause analysis, error explanations and next steps in context, right where the investigation is already happening.</p>
-    <p class="body" style="max-width:680px;">IDA was defined as a team. My part was the surfaces it lives on: how it appears inside Messaging Insights and Message Details, how it coexists with the data already on the screen, and how it stays an assist to the investigation instead of a separate place to go. The screenshots below show four moments across those two surfaces.</p>
+    <p class="body" style="max-width:680px;">An AI layer inside the troubleshooting journey. Instead of docs or a support ticket, root cause and next steps right where the investigation already is.</p>
+    <p class="body" style="max-width:680px;">IDA was defined as a team. My part was the surfaces it lives on, and keeping it an assist rather than another place to go.</p>
   </div>
 
   <div class="ida-grid reveal d1">
@@ -396,7 +396,7 @@
       </div>
       <div class="ida-card-text">
         <div class="ida-card-label">Messaging Insights · AI panel open</div>
-        <p class="ida-card-desc">IDA opens alongside the Insights dashboard and immediately identifies the impacted phone number, the carrier, and the error pattern — without the user typing a single query. It also surfaces a recommended product action to resolve the issue.</p>
+        <p class="ida-card-desc">IDA identifies the impacted number, carrier and error pattern without the user typing a query, and recommends the product that resolves it.</p>
       </div>
     </div>
 
@@ -406,7 +406,7 @@
       </div>
       <div class="ida-card-text">
         <div class="ida-card-label">Message Details · Before AI</div>
-        <p class="ida-card-desc">The Message Details view shows the raw data: SID, delivery status, tags, and event history. The "Troubleshoot with AI" entry point lives in the top right — present but never intrusive. Users reach for it when the data alone isn't enough.</p>
+        <p class="ida-card-desc">Raw data: SID, delivery status, tags, event history. I put <em>Troubleshoot with AI</em> top right, present but never in the way.</p>
       </div>
     </div>
 
@@ -416,7 +416,7 @@
       </div>
       <div class="ida-card-text">
         <div class="ida-card-label">Message Details · AI panel open</div>
-        <p class="ida-card-desc">Once triggered, IDA explains the specific error — in this case error 30007, carrier-filtered — with context pulled from Help Center articles. It shows data sources and a "Recommended product" section, closing the loop between diagnosis and action.</p>
+        <p class="ida-card-desc">IDA explains the error, here 30007 carrier-filtered, with Help Center context, its data sources, and the product that fixes it.</p>
       </div>
     </div>
 
@@ -426,7 +426,7 @@
       </div>
       <div class="ida-card-text">
         <div class="ida-card-label">Message Logs · Filtered list view</div>
-        <p class="ida-card-desc">In the log table, "Troubleshoot with AI" appears inline per row — users can trigger IDA directly from a filtered list of undelivered messages without navigating away. This collapses the distance between detection and investigation.</p>
+        <p class="ida-card-desc">I added it inline per row, so IDA triggers straight from a filtered list of undelivered messages.</p>
       </div>
     </div>
 
@@ -436,7 +436,7 @@
     <div class="ida-principle-dot"></div>
     <div>
       <div class="ida-principle-title">Design principle: AI as a layer, not a destination</div>
-      <p class="ida-principle-desc">IDA was designed to live inside existing workflows — not as a standalone page or separate tool. Every entry point is contextual: the AI already knows which message, which error, which account you're looking at. The result is an assistant that feels less like a chatbot and more like a colleague who read the logs before you walked over.</p>
+      <p class="ida-principle-desc">I made every entry point contextual: it already knows which message, which error, which account. Less a chatbot, more a colleague who read the logs before you walked over.</p>
     </div>
   </div>
 
@@ -446,8 +446,8 @@
   <div class="reveal">
     <span class="section-tag is-decision">A decision I pushed for</span>
     <h2>Putting the product<br>where the <em>problem shows up</em></h2>
-    <p class="body">In research I kept hearing the same thing from a different angle: customers had a problem that one of Twilio's add-ons already solved, and no idea the add-on existed. Discovery of those capabilities was left to sales conversations, so most accounts never found them.</p>
-    <p class="body">This one started with me. <strong>I placed the relevant product next to the subscore that exposes the need</strong>, so a customer looking at an engagement problem sees Engagement Suite right there, and the same logic applies across the other dashboards. The point was to connect the need to the solution at the moment the need appears, instead of leaving it to a separate sales motion.</p>
+    <p class="body">Customers had a problem one of Twilio's add-ons already solved, and no idea it existed. Discovery was left to sales calls.</p>
+    <p class="body">This one started with me. I put the product next to the subscore that exposes the need. <strong>The need and the fix in the same place</strong>, instead of waiting on a sales call.</p>
   </div>
 </div>
 
@@ -456,26 +456,26 @@
   <div class="reveal">
     <span class="section-tag is-method">My Contribution</span>
     <h2>Strategy, alignment,<br><em>and a shared language</em></h2>
-    <p class="body">My role in this project was to bring structure to a complex, multi-team problem. I led the design strategy work, not just the screens, but the thinking that shaped what got built.</p>
+    <p class="body">My role was to bring structure to a complex, multi-team problem. I led the design strategy, not just the screens.</p>
   </div>
 
   <div class="phase-grid reveal">
     <div class="phase-card">
       <span class="phase-num">01</span>
       <span class="phase-name">Discovery & Research</span>
-      <p class="phase-desc">Conducted and synthesized customer interviews across 6 persona types. Mapped pain points, jobs-to-be-done, and opportunity areas for the full observability space.</p>
+      <p class="phase-desc">I ran and synthesised interviews across 6 persona types, into pain points, jobs to be done and opportunity areas.</p>
       <div class="phase-tools"><span class="phase-tool">User interviews</span><span class="phase-tool">JTBD</span><span class="phase-tool">Marvin</span><span class="phase-tool">Amplitude</span></div>
     </div>
     <div class="phase-card">
       <span class="phase-num">02</span>
       <span class="phase-name">Journey Mapping & Workshops</span>
-      <p class="phase-desc">Ran 10+ cross-functional workshops to map the troubleshooting journey and align Messaging, Email, Voice, Workbench, and Sierra teams around a unified IA and product vision.</p>
+      <p class="phase-desc">I ran 10+ workshops that aligned Messaging, Email, Voice, Workbench and Sierra around one product IA.</p>
       <div class="phase-tools"><span class="phase-tool">Smaply</span><span class="phase-tool">FigJam</span><span class="phase-tool">10+ workshops</span></div>
     </div>
     <div class="phase-card">
       <span class="phase-num">03</span>
       <span class="phase-name">Product Definition</span>
-      <p class="phase-desc">Translated the journey into a prioritized product roadmap: what each product does, how they connect, and which step of the journey each one addresses. This became the foundation for the CDE suite.</p>
+      <p class="phase-desc">I turned the journey into a prioritised roadmap: what each product does and which step it addresses.</p>
       <div class="phase-tools"><span class="phase-tool">Figma</span><span class="phase-tool">Product strategy</span><span class="phase-tool">Design system</span></div>
     </div>
   </div>
