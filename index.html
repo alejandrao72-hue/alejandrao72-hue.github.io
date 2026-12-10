@@ -49,21 +49,46 @@
     .nav-time .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); margin: 0 6px 2px; }
 
     /* HERO */
-    .hero { padding: 120px var(--pad) 72px; }
-    .hero-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-    .hero-name { font-size: clamp(64px, 11.5vw, 184px); font-weight: 500; line-height: 1.02; letter-spacing: -0.055em; opacity: 0; animation: up 1s var(--ease) .1s forwards; }
-    .hero-role { max-width: 220px; font-size: 14px; line-height: 1.4; padding-bottom: 14px; opacity: 0; animation: up 1s var(--ease) .25s forwards; }
-    .hero-bottom { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; margin-top: 64px; opacity: 0; animation: up 1s var(--ease) .4s forwards; }
-    .hero-bio { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; letter-spacing: -0.015em; max-width: 560px; }
-    .btn { display: inline-flex; align-items: center; gap: 14px; margin-top: 28px; background: var(--ink); color: var(--white); padding: 12px 14px 12px 22px; border-radius: 100px; font-size: 14px; font-weight: 500; transition: transform .25s var(--ease); cursor: pointer; border: none; font-family: var(--font); }
+    .hero { padding: 86px var(--pad) 0; }
+    .hero-wrap { container-type: inline-size; }
+    .grid12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+    .btn { display: inline-flex; align-items: center; gap: 14px; background: var(--ink); color: var(--white); padding: 12px 14px 12px 22px; border-radius: 100px; font-size: 14px; font-weight: 500; transition: transform .25s var(--ease); cursor: pointer; border: none; font-family: var(--font); text-decoration: none; }
     .btn::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--white); margin-right: 6px; transition: transform .25s var(--ease); }
     .btn:hover { transform: translateY(-2px); }
     .btn:hover::after { transform: scale(1.6); }
-    .hero-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-content: start; justify-self: end; width: 100%; max-width: 420px; }
+    .btn.ghost { background: none; color: var(--ink); border: 1px solid var(--line); padding: 11px 20px; }
+    .btn.ghost::after { display: none; }
+    /* El ancho del texto "Alejandra Osorio" es 6.9304 veces el tamano de fuente
+       en Inter Tight 500 con este tracking, asi que 100/6.9304 = 14.43cqw lo deja
+       justo al ancho de la caja a cualquier viewport. 14.35 deja holgura. */
+    .hero-name { grid-column: 1 / 13; font-weight: 500; line-height: 1; letter-spacing: -0.055em;
+      font-size: 12.5cqw; white-space: nowrap; opacity: 0; animation: up 1s var(--ease) .1s forwards; }
+    .hero-name .star { width: .46em; height: .46em; margin-right: .1em; vertical-align: .14em; animation: spin 14s linear infinite; }
+    .hero-under { grid-column: 1 / 13; margin-top: 42px; display: grid; grid-template-columns: repeat(12, 1fr);
+      column-gap: 24px; opacity: 0; animation: up 1s var(--ease) .3s forwards; }
+    .hero-who { grid-column: 1 / 6; font-size: 16px; line-height: 1.5; }
+    .hero-who b { font-weight: 500; }
+    .hero-who span { color: #3A3A3A; }
+    .hero-cta { grid-column: 1 / 6; margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-cta .btn { margin-top: 0; }
+    .hero-m1 { grid-column: 8 / 10; }
+    .hero-m2 { grid-column: 10 / 13; }
+    .hero-nums { grid-column: 1 / 13; margin-top: 54px; display: grid; grid-template-columns: repeat(3, 1fr);
+      column-gap: 24px; border-top: 1px solid var(--line); opacity: 0; animation: up 1s var(--ease) .45s forwards; }
+    .hn { padding: 24px 26px 0 0; border-right: 1px solid var(--line); }
+    .hn:last-child { border-right: none; padding-right: 0; }
+    .hn-v { font-size: clamp(32px, 3.9vw, 58px); font-weight: 500; letter-spacing: -.045em; line-height: 1;
+      display: flex; align-items: baseline; gap: .22em; flex-wrap: wrap; }
+    .hn-v small { font-size: .3em; font-weight: 400; color: var(--gray); letter-spacing: -.01em; }
+    .hn-d { font-size: 14px; line-height: 1.5; color: #3A3A3A; margin-top: 12px; max-width: 300px; }
+    .hn-w { color: var(--gray); }
+    .hero-foot { margin-top: clamp(56px, 9vh, 110px); padding: 26px 0 20px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--gray); }
+    .hero-foot strong { color: var(--ink); font-weight: 500; }
     .meta-label { font-size: 12px; color: var(--gray); margin-bottom: 8px; }
-    .meta-value { font-size: 14px; line-height: 1.5; }
-    .meta-value.status { display: inline-flex; align-items: center; gap: 8px; }
-    .meta-value.status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); animation: pulse 2s infinite; flex-shrink: 0; }
+    .meta-value { font-size: 14px; line-height: 1.55; margin-top: 8px; }
+    .meta-value.status { display: inline-flex; align-items: baseline; gap: 8px; }
+    .meta-value.status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); flex: none; transform: translateY(-2px); animation: pulse 2s infinite; }
 
     /* COMPANIES */
     .companies { margin: 0 var(--pad); padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
@@ -145,7 +170,7 @@
     .about .btn { background: var(--white); color: var(--ink); }
     .about .btn::after { background: var(--ink); }
     .skills { list-style: none; border-top: 1px solid rgba(255,255,255,0.25); }
-    .skills li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .skills li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.15); }
     .skills .n { font-size: 13px; color:rgba(255,255,255,0.62); padding-top: 3px; }
     .skills .t { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
     .skills .d { font-size: 13px; color:rgba(255,255,255,0.62); margin-top: 4px; }
@@ -207,12 +232,15 @@
       .nav-inner { grid-template-columns: 1fr auto; }
       .nav-time { display: none; }
       .nav-links { gap: 18px; }
-      .hero { padding: 100px var(--pad) 56px; }
-      .hero-top { flex-direction: column; align-items: flex-start; gap: 20px; }
-      .hero-role { padding-bottom: 0; }
-      .hero-bottom { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
-      .hero-meta { justify-self: start; }
+      .hero { padding: 68px var(--pad) 0; }
+      .hero-who, .hero-cta { grid-column: 1 / 13; }
+      .hero-m1 { grid-column: 1 / 7; margin-top: 34px; }
+      .hero-m2 { grid-column: 7 / 13; margin-top: 34px; }
+      /* en movil la fila de cifras satura la primera pantalla, no se muestra */
+      .hero-nums { display: none; }
+      .hero-foot { margin-top: 56px; }
       .companies { gap: 14px; }
+      .hero-who { font-size: 15px; }
       .companies-list { gap: 10px 22px; font-size: 14px; }
       .work { padding: 80px var(--pad) 20px; }
       .project { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; }
@@ -280,25 +308,33 @@
 </nav>
 
 <section class="hero">
-  <div class="hero-top">
-    <h1 class="hero-name"><span class="star" aria-hidden="true"></span>Alejandra<br>Osorio</h1>
-    <p class="hero-role">Senior Product Designer · B2B SaaS, AI &amp; data products.</p>
-  </div>
-  <div class="hero-bottom">
-    <div>
-      <p class="hero-bio">Senior Product Designer with 8+ years shipping products across B2B SaaS, e-commerce and digital media. I'm industry-agnostic on purpose: what transfers between domains is the method. Frame the problem, find the real constraint, pick the trade-off, ship it, measure it. I like working close to the decision, and close to the code.</p>
-      <button class="btn" onclick="openModal()">Let's talk</button>
-    </div>
-    <div class="hero-meta">
-      <div>
-        <div class="meta-label">Previously</div>
-        <div class="meta-value">Twilio<br>Mercado Libre<br>Zubale</div>
+  <div class="hero-wrap">
+    <div class="grid12">
+      <h1 class="hero-name"><span class="star" aria-hidden="true"></span>Alejandra Osorio</h1>
+
+      <div class="hero-under">
+        <p class="hero-who"><b>Senior Product Designer.</b> <span>B2B SaaS, AI and data products. Industry-agnostic on purpose: what transfers between domains is the method.</span></p>
+        <div class="hero-cta"><button class="btn" onclick="openModal()">Let's talk</button><a class="btn ghost" href="#work">See the work</a></div>
+        <div class="hero-m1"><div class="meta-label">Previously</div><div class="meta-value">Twilio<br>Mercado Libre<br>Zubale</div></div>
+        <div class="hero-m2"><div class="meta-label">Currently</div><div class="meta-value status">Consulting independently.<br>Open to new roles.</div></div>
       </div>
-      <div>
-        <div class="meta-label">Currently</div>
-        <div class="meta-value status">Consulting independently<br>Open to new opportunities</div>
+
+      <div class="hero-nums">
+        <div class="hn">
+          <div class="hn-v">35K<small>accounts / quarter</small></div>
+          <div class="hn-d">On the Twilio Customer Intelligence suite I designed for.</div>
+        </div>
+        <div class="hn">
+          <div class="hn-v">12.75%<small>conversion</small></div>
+          <div class="hn-d">To first task at Zubale, <span class="hn-w">up from 5.13%</span>. Time to first task: 13.1 days to 3.7.</div>
+        </div>
+        <div class="hn">
+          <div class="hn-v">Org&#8209;wide<small>design system</small></div>
+          <div class="hn-d">The chart pattern I defined for Messaging Insights was adopted across Twilio's design system, not just my product.</div>
+        </div>
       </div>
     </div>
+    <div class="hero-foot"><span><strong>01</strong>&nbsp; Twilio &nbsp;&middot;&nbsp; Customer Intelligence</span><span>Selected work</span></div>
   </div>
 </section>
 
@@ -485,9 +521,10 @@
     <a href="AlejandraOsorio_CV.pdf" class="btn" download>Download CV</a>
   </div>
   <ul class="skills reveal">
-    <li><span class="n"></span><div><div class="t">35K+ accounts per quarter</div><div class="d">Twilio Customer Intelligence, the suite I designed for</div></div></li>
-    <li><span class="n"></span><div><div class="t">6 countries, 100+ clients</div><div class="d">Zubale onboarding, configurable without engineering</div></div></li>
-    <li><span class="n"></span><div><div class="t">Adopted org-wide</div><div class="d">The chart pattern I defined, now across Twilio's design system</div></div></li>
+    <li><span class="n">Now</span><div><div class="t">Consulting independently</div><div class="d">Product design for B2B SaaS and data products</div></div></li>
+    <li><span class="n">2024</span><div><div class="t">Senior Product Designer, Twilio</div><div class="d">Customer Intelligence for Messaging and Email</div></div></li>
+    <li><span class="n">2021</span><div><div class="t">Product Designer, Zubale and Mercado Libre</div><div class="d">Growth, onboarding and live commerce across LatAm</div></div></li>
+    <li><span class="n">2018</span><div><div class="t">Benchmark Email, Merqueo, El Tiempo</div><div class="d">Where I learned to ship without a PM in the room</div></div></li>
   </ul>
 </section>
 
@@ -527,6 +564,25 @@
   const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
   document.querySelectorAll('.cover img').forEach(img => img.addEventListener('error', () => { img.closest('.shot, .phone, .fill').style.visibility='hidden'; }));
+
+  // El nombre llena el ancho exacto de su caja. Se mide con la fuente ya
+  // cargada, porque si Inter Tight no carga la metrica cambia y se desborda.
+  (function () {
+    var el = document.querySelector('.hero-name');
+    if (!el) return;
+    function fit() {
+      var box = el.parentElement.getBoundingClientRect().width;
+      if (!box) return;
+      el.style.fontSize = '100px';
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      var w = r.getBoundingClientRect().width;
+      if (w > 0) el.style.fontSize = (100 * box / w * 0.995).toFixed(2) + 'px';
+    }
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 120); });
+  })();
 </script>
 </body>
 </html>
