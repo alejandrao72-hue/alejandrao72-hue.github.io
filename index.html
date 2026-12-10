@@ -95,6 +95,20 @@
 
     /* COVERS */
 
+
+    .cover-split { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 0.86fr; align-items: center; }
+    .cs-left { padding-left: 9%; padding-right: 4%; }
+    .cs-phones { position: relative; height: 100%; overflow: hidden; }
+    .cs-one { position: absolute; left: 52%; top: 50%; transform: translate(-50%,-50%); width: 70%; border-radius: 18px; overflow: hidden; box-shadow: 0 34px 60px -18px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.09); }
+    .cs-one img { width: 100%; display: block; border-radius: 18px; }
+    .cs-ph { position: absolute; width: 47%; border-radius: 16px; overflow: hidden; box-shadow: 0 26px 50px -16px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.09); }
+    .cs-ph img { width: 100%; display: block; border-radius: 16px; }
+    .cs-ph.a { left: 2%; top: 14%; transform: rotate(-3deg); }
+    .cs-ph.b { left: 42%; top: 22%; transform: rotate(2.5deg); }
+    .project:hover .cs-ph.a { transform: rotate(-3deg) translateY(-3%); }
+    .project:hover .cs-ph.b { transform: rotate(2.5deg) translateY(-3%); }
+    .cs-ph { transition: transform .8s var(--ease); }
+    @media (max-width: 760px) { .cover-split { grid-template-columns: 1fr; } .cs-phones { display: none; } }
     .cover-stat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 9%; gap: 4px; }
     .cs-k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.45); margin-bottom: 10px; }
     .cs-row { display: flex; align-items: baseline; gap: 14px; }
@@ -116,14 +130,14 @@
     .shot-bar { height: 22px; background: #F7F7F5; border-bottom: 1px solid rgba(0,0,0,0.06); display: flex; align-items: center; gap: 5px; padding: 0 10px; }
     .shot-bar i { width: 7px; height: 7px; border-radius: 50%; background: #D6D6D2; }
     .project:hover .shot { transform: translate(-2%, -3%); }
-    .phones { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 5%; }
-    .phone { width: 29%; border-radius: 22px; overflow: hidden; border: 5px solid var(--ink); background: var(--ink); box-shadow: 0 30px 50px -20px rgba(0,0,0,0.45); transition: transform .8s var(--ease); }
-    .cover.dark .phone { border-color: #2a2a2a; }
-    .phone img { width: 100%; height: auto; }
-    .phone:nth-child(1) { transform: translateY(8%); }
-    .phone:nth-child(2) { transform: translateY(-6%); }
-    .project:hover .phone:nth-child(1) { transform: translateY(4%); }
-    .project:hover .phone:nth-child(2) { transform: translateY(-10%); }
+    .phones { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6%; }
+    .phone { width: 27%; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 24px 48px -18px rgba(0,0,0,.34), 0 0 0 1px rgba(0,0,0,.07); transition: transform .8s var(--ease); }
+    .cover.dark .phone { box-shadow: 0 24px 48px -18px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
+    .phone img { width: 100%; height: auto; display: block; border-radius: 16px; }
+    .phone:nth-child(1) { transform: translateY(4%); }
+    .phone:nth-child(2) { transform: translateY(-4%); }
+    .project:hover .phone:nth-child(1) { transform: translateY(1%); }
+    .project:hover .phone:nth-child(2) { transform: translateY(-7%); }
     .fill { position: absolute; inset: 8%; display: flex; align-items: center; justify-content: center; transition: transform .8s var(--ease); }
     .fill img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .project:hover .fill { transform: scale(1.03); }
@@ -371,15 +385,24 @@
     <div class="project-cover">
       <div class="cover dark">
         <span class="cover-tag">Growth</span>
-        <div class="cover-stat">
-          <span class="cs-k">Conversion to first task</span>
-          <div class="cs-row">
-            <span class="cs-was">5.13%</span>
-            <span class="cs-arrow">&#8594;</span>
-            <span class="cs-now">12.75%</span>
+        <div class="cover-split">
+          <div class="cs-left">
+            <span class="cs-k">Conversion to first task</span>
+            <div class="cs-row">
+              <span class="cs-was">5.13%</span>
+              <span class="cs-arrow">&#8594;</span>
+              <span class="cs-now">12.75%</span>
+            </div>
+            <div class="cs-rule"></div>
+            <div class="cs-sub">
+              <span class="a">13.1 days</span><span class="cs-arrow">&#8594;</span><span class="b">3.7 days</span>
+            </div>
           </div>
-          <span class="cs-lab">500+ weekly leads, 6 countries</span>
-          <div class="cs-rule"></div>
+          <div class="cs-phones">
+            <div class="cs-ph a"><img src="zubale-onb-1.png" alt="Zubale onboarding, welcome screen" loading="lazy"></div>
+            <div class="cs-ph b"><img src="zubale-onb-2.png" alt="Zubale onboarding, phone and email registration step" loading="lazy"></div>
+          </div>
+        </div>
           <div class="cs-sub">
             <span class="a">13.1 days</span><span class="cs-arrow">&#8594;</span><span class="b">3.7 days</span><span class="c">to first task</span>
           </div>
@@ -429,10 +452,21 @@
     </div>
     <div class="project-cover">
       <div class="cover dark">
-        <span class="cover-tag">E-commerce</span>
-        <div class="phones">
-          <div class="phone"><img src="Pantalla_inicial.png" alt="Live commerce start screen" loading="lazy"></div>
-          <div class="phone"><img src="Pantalla_vivo_finalizado.png" alt="Mercado Libre live shopping screen: video stream with product shelf, chat and in-stream checkout" loading="lazy"></div>
+        <span class="cover-tag">0 to 1</span>
+        <div class="cover-split">
+          <div class="cs-left">
+            <span class="cs-k">New format, no internal reference</span>
+            <div class="cs-row">
+              <span class="cs-now" style="color:var(--white)">0 &#8594; pilot</span>
+            </div>
+            <div class="cs-rule"></div>
+            <div class="cs-sub">
+              <span class="b">3 MVP versions</span><span class="c">two reached dev-ready</span>
+            </div>
+          </div>
+          <div class="cs-phones">
+            <div class="cs-one"><img src="meli-live-screen.png" alt="Mercado Libre live commerce screen: creator video, product carousel and live chat in one view" loading="lazy"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -453,15 +487,15 @@
 
 <section class="about" id="about">
   <div class="reveal">
-    <h2 class="about-title">Designing from strategy to pixel.<span class="star" aria-hidden="true"></span></h2>
-    <p class="about-bio">I bridge user-centered design with strategic thinking and cross-functional leadership. I do my best work in complex environments where design, data and business goals meet.</p>
+    <h2 class="about-title">I work close to the decision,<br>and close to the code.</h2>
+    <p class="about-bio">Eight years across B2B SaaS, e-commerce and digital media. I'm industry-agnostic on purpose: what transfers between domains is the method. Frame the problem, find the real constraint, pick the trade-off, ship it, measure it.</p>
+    <p class="about-bio">At Benchmark Email there was no PM on my product, so I wrote the requirements myself and decided with the tech lead what shipped each cycle. That is the part of the job I like most.</p>
     <a href="AlejandraOsorio_CV.pdf" class="btn" download>Download CV</a>
   </div>
   <ul class="skills reveal">
-    <li><span class="n">01.</span><div><div class="t">UX Research</div><div class="d">Qual &amp; quant, interviews, journey mapping</div></div></li>
-    <li><span class="n">02.</span><div><div class="t">Product Strategy</div><div class="d">Discovery, roadmap, stakeholder alignment</div></div></li>
-    <li><span class="n">03.</span><div><div class="t">Visual &amp; Interaction Design</div><div class="d">Pixel-perfect UI, design systems, prototyping</div></div></li>
-    <li><span class="n">04.</span><div><div class="t">Leadership</div><div class="d">Cross-functional collaboration, workshops</div></div></li>
+    <li><span class="n"></span><div><div class="t">35K+ accounts per quarter</div><div class="d">Twilio Customer Intelligence, the suite I designed for</div></div></li>
+    <li><span class="n"></span><div><div class="t">6 countries, 100+ clients</div><div class="d">Zubale onboarding, configurable without engineering</div></div></li>
+    <li><span class="n"></span><div><div class="t">Adopted org-wide</div><div class="d">The chart pattern I defined, now across Twilio's design system</div></div></li>
   </ul>
 </section>
 
