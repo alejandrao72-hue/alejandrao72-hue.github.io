@@ -312,7 +312,7 @@
     .sysmap-legend i.a,.band.a{background:#0E0E0E;color:#fff;}
     .sysmap-legend i.b,.band.b{background:#E4E4E0;color:#0E0E0E;}
     .sysmap-bands{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:8px;}
-    .band{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:6px;}
+    .band{background:#E4E4E0;color:#0E0E0E;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:6px;}
     .sysmap-steps{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
     .sysmap-steps li{border:1px solid rgba(14,14,14,.12);border-radius:10px;padding:14px 12px;display:flex;flex-direction:column;gap:4px;}
     .sysmap-steps li.a{border-color:#0E0E0E;border-width:1.5px;}
@@ -454,17 +454,16 @@
   <div class="sysmap reveal d1">
     <div class="sysmap-head">
       <div><div class="sysmap-k">The system</div><div class="sysmap-h">One journey, seven steps, a product for each</div></div>
-      <div class="sysmap-legend"><span><i class="a"></i>Intelligent Alerts</span><span><i class="b"></i>Messaging Insights</span></div>
     </div>
-    <div class="sysmap-bands"><span class="band a" style="grid-column:1 / 2">Real time</span><span class="band b" style="grid-column:2 / 8">Last 7 days</span></div>
+    <div class="sysmap-bands"><span class="band" style="grid-column:1 / 2">Real time</span><span class="band" style="grid-column:2 / 8">Last 7 days</span></div>
     <ol class="sysmap-steps">
-      <li class="a"><b>01</b><span class="n">Detect</span><span class="p">Intelligent Alerts</span><span class="d">Flags anomalies as they happen</span></li>
-      <li class="b"><b>02</b><span class="n">Monitor</span><span class="p">Six dashboards</span><span class="d">Trends by delivery, engagement, risk</span></li>
-      <li class="b"><b>03</b><span class="n">Investigate</span><span class="p">AI assistant</span><span class="d">Explains the error in context</span></li>
-      <li class="b"><b>04</b><span class="n">Diagnose</span><span class="p">Health Score</span><span class="d">Status per account at a glance</span></li>
-      <li class="b"><b>05</b><span class="n">Fix</span><span class="p">Recommendations</span><span class="d">The next step, and the add-on that solves it</span></li>
-      <li class="b"><b>06</b><span class="n">Validate</span><span class="p">Logs</span><span class="d">Confirm the fix worked</span></li>
-      <li class="b"><b>07</b><span class="n">Optimize</span><span class="p">Engagement Suite</span><span class="d">Improve over time</span></li>
+      <li><b>01</b><span class="n">Detect</span><span class="p">Intelligent Alerts</span><span class="d">Flags anomalies as they happen</span></li>
+      <li><b>02</b><span class="n">Monitor</span><span class="p">Six dashboards</span><span class="d">Trends by delivery, engagement, risk</span></li>
+      <li><b>03</b><span class="n">Investigate</span><span class="p">AI assistant</span><span class="d">Explains the error in context</span></li>
+      <li><b>04</b><span class="n">Diagnose</span><span class="p">Health Score</span><span class="d">Status per account at a glance</span></li>
+      <li><b>05</b><span class="n">Fix</span><span class="p">Recommendations</span><span class="d">The next step, and the add-on that solves it</span></li>
+      <li><b>06</b><span class="n">Validate</span><span class="p">Logs</span><span class="d">Confirm the fix worked</span></li>
+      <li><b>07</b><span class="n">Optimize</span><span class="p">Engagement Suite</span><span class="d">Improve over time</span></li>
     </ol>
     <p class="sysmap-note">Mapped with another designer across six persona types and three channels (Messaging, Email, Voice), and aligned in 10+ workshops with the Messaging, Email, Voice and Workbench teams. Every product decision after that started from <b>which step is broken</b>.</p>
   </div>

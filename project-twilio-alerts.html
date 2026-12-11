@@ -215,6 +215,32 @@
     .show-main{margin:8px 0 16px;}
     .show-main img{width:100%;display:block;border-radius:12px;border:1px solid rgba(14,14,14,0.1);box-shadow:0 24px 60px -24px rgba(0,0,0,0.25);background:#fff;}
     .show-main figcaption{font-size:13px;color:var(--muted);margin-top:10px;}
+    .sysmap{border:1px solid rgba(14,14,14,.12);border-radius:16px;background:var(--white);padding:30px 28px 24px;margin:40px 0 0;
+      --smw:min(1180px, calc(100vw - 96px));width:var(--smw);margin-left:calc((100% - var(--smw)) / 2);}
+    .sysmap-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px;}
+    .sysmap-k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+    .sysmap-h{font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.5px;margin-top:6px;}
+    .sysmap-legend{display:flex;gap:18px;font-size:13px;color:var(--mid);}
+    .sysmap-legend span{display:inline-flex;align-items:center;gap:7px;}
+    .sysmap-legend i{width:10px;height:10px;border-radius:2px;display:inline-block;}
+    .sysmap-legend i.a,.band.a{background:#0E0E0E;color:#fff;}
+    .sysmap-legend i.b,.band.b{background:#E4E4E0;color:#0E0E0E;}
+    .sysmap-bands{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:8px;}
+    .band{background:#E4E4E0;color:#0E0E0E;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:6px;}
+    .sysmap-steps{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+    .sysmap-steps li{border:1px solid rgba(14,14,14,.12);border-radius:10px;padding:14px 12px;display:flex;flex-direction:column;gap:4px;}
+    .sysmap-steps li.a{border-color:#0E0E0E;border-width:1.5px;}
+    .sysmap-steps b{font-size:11px;color:var(--muted);font-weight:500;}
+    .sysmap-steps .n{font-size:15px;font-weight:600;}
+    .sysmap-steps .p{font-size:13px;font-weight:500;color:var(--dark);}
+    .sysmap-steps .d{font-size:12px;color:var(--muted);line-height:1.4;}
+    .sysmap-note{margin-top:18px;font-size:14px;line-height:1.55;color:var(--mid);max-width:760px;}
+    .sysmap-note b{color:var(--dark);font-weight:600;}
+    @media(max-width:900px){.sysmap{width:auto;margin-left:0;padding:20px 16px;}.sysmap-bands{display:none;}.sysmap-steps{grid-template-columns:1fr 1fr;}}
+    .sysmap-steps li.dim{opacity:.45;}
+    .sysmap-steps li.a{background:#0E0E0E;}
+    .sysmap-steps li.a b,.sysmap-steps li.a .n,.sysmap-steps li.a .p,.sysmap-steps li.a .d{color:#fff;}
+    .aj{margin-top:24px;}
   </style>
   <script type="application/ld+json">
 {
@@ -314,6 +340,22 @@
     <span class="section-tag is-method">02 · Process</span>
     <h2>Designing from<br>the <em>whole journey</em></h2>
     <p class="body">This was an upgrade of what we had, as part of the move to One Console. Before touching the screens, I mapped the customer journey that starts with an alert, so every screen had a clear job in it.</p>
+  </div>
+  <div class="sysmap reveal d1">
+    <div class="sysmap-head">
+      <div><div class="sysmap-k">Where it sits</div><div class="sysmap-h">The first step of the troubleshooting journey</div></div>
+    </div>
+    <div class="sysmap-bands"><span class="band a" style="grid-column:1 / 2">Real time</span><span class="band" style="grid-column:2 / 8">Last 7 days · Messaging Insights</span></div>
+    <ol class="sysmap-steps">
+      <li class="a"><b>01</b><span class="n">Detect</span><span class="p">Intelligent Alerts</span><span class="d">Flags anomalies as they happen</span></li>
+      <li class="dim"><b>02</b><span class="n">Monitor</span><span class="p">Six dashboards</span><span class="d">Trends by delivery, engagement, risk</span></li>
+      <li class="dim"><b>03</b><span class="n">Investigate</span><span class="p">AI assistant</span><span class="d">Explains the error in context</span></li>
+      <li class="dim"><b>04</b><span class="n">Diagnose</span><span class="p">Health Score</span><span class="d">Status per account at a glance</span></li>
+      <li class="dim"><b>05</b><span class="n">Fix</span><span class="p">Recommendations</span><span class="d">The next step, and the add-on that solves it</span></li>
+      <li class="dim"><b>06</b><span class="n">Validate</span><span class="p">Logs</span><span class="d">Confirm the fix worked</span></li>
+      <li class="dim"><b>07</b><span class="n">Optimize</span><span class="p">Engagement Suite</span><span class="d">Improve over time</span></li>
+    </ol>
+    <p class="sysmap-note">Intelligent Alerts is the only step that runs in real time. Everything else in the suite starts from <b>the signal it sends</b>.</p>
   </div>
   <div class="aj reveal d1">
     <div class="aj-step"><span class="aj-n">01 · Awareness</span><p>The customer gets an alert by email, sees it from the overview, or spots it while monitoring the alerts console.</p></div>
