@@ -334,13 +334,6 @@
     .before-shot img{width:100%;display:block;border-radius:12px;border:1px solid rgba(14,14,14,0.1);background:#fff;}
     .before-shot figcaption{font-size:13px;color:var(--muted);margin-top:10px;}
     .ba-tag{display:inline-block;margin-bottom:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#E4E4E0;color:#0E0E0E;padding:5px 10px;border-radius:100px;}
-    .dv-main{margin:28px 0 0;}
-    .dv-main img{width:100%;display:block;border-radius:12px;border:1px solid rgba(14,14,14,0.1);background:#fff;padding:32px;box-sizing:border-box;}
-    .dv-main figcaption,.dv-row figcaption{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.45;}
-    .dv-row{display:grid;grid-template-columns:1.2fr 1fr .7fr;gap:16px;margin-top:16px;align-items:start;}
-    .dv-tile{background:#fff;border:1px solid rgba(14,14,14,0.1);border-radius:12px;padding:32px;display:flex;align-items:center;justify-content:center;min-height:240px;}
-    .dv-tile img{max-width:100%;max-height:420px;display:block;}
-    @media(max-width:900px){.dv-row{grid-template-columns:1fr;}}
     .shipped{margin-top:40px;border-top:1px solid rgba(14,14,14,.14);padding-top:24px;}
     .shipped-k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
     .shipped p.note{font-size:14px;color:var(--mid);margin-bottom:14px;line-height:1.5;}
@@ -350,6 +343,13 @@
     .shipped a{color:var(--dark);text-decoration:underline;text-underline-offset:3px;}
     .shipped a:hover{opacity:.7;}
     @media(max-width:700px){.shipped li{grid-template-columns:1fr;gap:2px;}}
+    .dv-h{font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.6px;margin:6px 0 12px;}
+    .dv-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:28px;align-items:start;}
+    .dv-col{display:flex;flex-direction:column;gap:16px;}
+    .dv-frame{background:#fff;border:1px solid rgba(14,14,14,0.1);border-radius:12px;padding:28px;}
+    .dv-frame img{width:100%;display:block;}
+    .dv-grid figcaption{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.45;}
+    @media(max-width:900px){.dv-grid{grid-template-columns:1fr;}.dv-frame{padding:16px;}}
   </style>
   <script type="application/ld+json">
 {
@@ -607,22 +607,6 @@
   </div>
 </div>
 
-<!-- DATA VIZ PATTERN -->
-<div class="content wide">
-  <div class="reveal">
-    <span class="section-tag is-decision">Component work · Data viz pattern</span>
-    <h2 style="max-width:680px">One chart pattern,<br><em>reused across teams</em></h2>
-    <p class="body" style="max-width:680px;">The pattern I proposed and designed with the design system team advising and approving: one anatomy for every chart, with clear rules for headers, actions, legends and callouts, so any team could build a chart without starting from zero.</p>
-  </div>
-  <figure class="dv-main reveal d1"><img src="dataviz-anatomy.png" alt="Chart anatomy: header with title and metadata, filter dropdowns and a button group, a vertical legend of up to ten series, the chart slot and an optional recommendation callout"/><figcaption>Anatomy · header, actions, legend (up to 10 series, then Show more), chart slot and an optional callout for recommendations</figcaption></figure>
-  <figure class="dv-main reveal d1"><img src="dataviz-usecase.png" alt="The pattern in use: a stacked bar chart of opt-out, opt-in and help keyword responses over 14 days"/><figcaption>In use · keyword responses over 14 days</figcaption></figure>
-  <div class="dv-row reveal d1">
-    <figure><div class="dv-tile"><img src="dataviz-kpi.png" alt="KPI summary cards with value, trend and a link to the messages"/></div><figcaption>KPI summary cards, only outside chart cards</figcaption></figure>
-    <figure><div class="dv-tile"><img src="dataviz-legend.png" alt="Horizontal legend with Select all, checkbox per series and Show less"/></div><figcaption>Legends as checkboxes, so every series can be switched off</figcaption></figure>
-    <figure><div class="dv-tile"><img src="dataviz-menu.png" alt="Three dot menu grouping export, chart type, axis scale and other actions"/></div><figcaption>One menu for export, chart type, axis scale and expand</figcaption></figure>
-  </div>
-</div>
-
 <!-- 4. WHAT I DESIGNED -->
 <div class="content">
   <div class="reveal">
@@ -685,6 +669,21 @@
     <span class="section-tag is-constraint">09 · What I learned</span>
     <h2>Set the patterns<br><em>early</em></h2>
     <p class="body">This project taught me the importance of establishing reusable design patterns early. Six dashboards built on one filter model and one chart pattern meant less design debt, less rework and lower implementation cost, and the pattern kept paying off after it left Insights and was adopted across the design org.</p>
+  </div>
+</div>
+
+<div class="content wide" style="padding-top:8px;">
+  <div class="reveal">
+    <span class="section-tag is-decision">The patterns I made</span>
+    <h3 class="dv-h">One chart pattern, reused across teams</h3>
+    <p class="body" style="max-width:680px;">Proposed and designed with the design system team advising and approving: one anatomy for every chart and a page template any team could start from.</p>
+  </div>
+  <div class="dv-grid reveal d1">
+    <div class="dv-col">
+      <figure><div class="dv-frame"><img src="dataviz-anatomy.jpg" alt="Chart anatomy: header with title and metadata, filter dropdowns and a button group, a vertical legend of up to ten series, the chart slot and an optional recommendation callout"/></div><figcaption>Anatomy · header, actions, legend (up to 10 series, then Show more), chart slot and an optional callout</figcaption></figure>
+      <figure><div class="dv-frame"><img src="dataviz-usecase.jpg" alt="The pattern in use: a stacked bar chart of opt-out, opt-in and help keyword responses over 14 days"/></div><figcaption>In use · keyword responses over 14 days</figcaption></figure>
+    </div>
+    <figure class="dv-side"><div class="dv-frame"><img src="dataviz-page.jpg" alt="Data viz page template: page header, tabs, global filters, a grid of half width charts and a full width chart with legend and callout"/></div><figcaption>Page template · half and full width charts on one grid</figcaption></figure>
   </div>
 </div>
 
