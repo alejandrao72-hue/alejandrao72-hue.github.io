@@ -266,6 +266,7 @@
     .opp4-text p.was{background:var(--coral-soft,#FFE4E4);color:var(--mid);}
     .opp4-text p.now{background:var(--green-soft,#EFFBEF);color:var(--dark);}
     .opp4-img{display:flex;flex-direction:column;gap:12px;align-items:flex-end;}
+    .opp4-img video{width:100%;display:block;border-radius:10px;border:1px solid rgba(14,14,14,0.1);background:#fff;}
     .opp4-img img.sub{width:46%;}
     .opp4-img img{width:100%;display:block;border-radius:10px;border:1px solid rgba(14,14,14,0.1);background:#fff;}
     .opp4-ctx{font-size:15px;line-height:1.55;color:var(--mid);font-style:italic;margin:-6px 0 16px;}
@@ -333,6 +334,22 @@
     .before-shot img{width:100%;display:block;border-radius:12px;border:1px solid rgba(14,14,14,0.1);background:#fff;}
     .before-shot figcaption{font-size:13px;color:var(--muted);margin-top:10px;}
     .ba-tag{display:inline-block;margin-bottom:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#E4E4E0;color:#0E0E0E;padding:5px 10px;border-radius:100px;}
+    .dv-main{margin:28px 0 0;}
+    .dv-main img{width:100%;display:block;border-radius:12px;border:1px solid rgba(14,14,14,0.1);background:#fff;}
+    .dv-main figcaption,.dv-row figcaption{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.45;}
+    .dv-row{display:grid;grid-template-columns:1.2fr 1fr .7fr;gap:16px;margin-top:16px;align-items:start;}
+    .dv-tile{background:#fff;border:1px solid rgba(14,14,14,0.1);border-radius:12px;padding:24px;display:flex;align-items:center;justify-content:center;min-height:240px;}
+    .dv-tile img{max-width:100%;max-height:420px;display:block;}
+    @media(max-width:900px){.dv-row{grid-template-columns:1fr;}}
+    .shipped{margin-top:40px;border-top:1px solid rgba(14,14,14,.14);padding-top:24px;}
+    .shipped-k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+    .shipped p.note{font-size:14px;color:var(--mid);margin-bottom:14px;line-height:1.5;}
+    .shipped ul{list-style:none;}
+    .shipped li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid rgba(14,14,14,.08);font-size:15px;}
+    .shipped li span{color:var(--muted);font-size:14px;}
+    .shipped a{color:var(--dark);text-decoration:underline;text-underline-offset:3px;}
+    .shipped a:hover{opacity:.7;}
+    @media(max-width:700px){.shipped li{grid-template-columns:1fr;gap:2px;}}
   </style>
   <script type="application/ld+json">
 {
@@ -547,7 +564,7 @@
       <p class="opp4-ctx">James, a technical support engineer, investigates delivery issues across carriers, for inbound and outbound messages.</p>
       <p class="was"><b>Before.</b> 18 different visuals on the Deliverability tab, many of them redundant. Clicking into a message log sent him to a new page and broke his flow.</p>
       <p class="now"><b>Now.</b> A smaller, more purposeful set of charts with side by side comparisons, and the message list opens in context, so he can move between patterns and log details without losing his place.</p>
-    </div><div class="opp4-img"><img src="insights-now-charts.png" alt="Consolidated charts comparing incoming and outgoing messages with a breakdown selector and summary rates"/></div></div>
+    </div><div class="opp4-img"><video class="opp4-video" autoplay muted loop playsinline preload="auto" poster="insights-charts-flow.jpg" aria-label="Hovering a point on the chart and opening the list of messages in context"><source src="insights-charts-flow.mp4" type="video/mp4"></video></div></div>
     <div class="opp4-item"><div class="opp4-text">
       <div class="opp4-k">Add-on awareness</div>
       <h3>The fix, where<br>the need shows up</h3>
@@ -587,6 +604,22 @@
       <p>Every team was solving charts on its own. The design system team had not prioritized these components, and the way we were doing it was expensive and not the best experience. I first worked with what existed. In a later phase I proposed and created the full data viz pattern, with the design system team advising and approving along the way, and then shared it with the rest of the design team.</p>
       <div class="tradeoff"><b>Trade-off:</b> more work on my side than designing one more set of charts for Insights, in exchange for one pattern every team could reuse instead of rebuilding it.</div>
     </div></div>
+  </div>
+</div>
+
+<!-- DATA VIZ PATTERN -->
+<div class="content wide">
+  <div class="reveal">
+    <span class="section-tag is-decision">Component work · Data viz pattern</span>
+    <h2 style="max-width:680px">One chart pattern,<br><em>reused across teams</em></h2>
+    <p class="body" style="max-width:680px;">The pattern I proposed and designed with the design system team advising and approving: one anatomy for every chart, with clear rules for headers, actions, legends and callouts, so any team could build a chart without starting from zero.</p>
+  </div>
+  <figure class="dv-main reveal d1"><img src="dataviz-anatomy.png" alt="Chart anatomy: header with title and metadata, filter dropdowns and a button group, a vertical legend of up to ten series, the chart slot and an optional recommendation callout"/><figcaption>Anatomy · header, actions, legend (up to 10 series, then Show more), chart slot and an optional callout for recommendations</figcaption></figure>
+  <figure class="dv-main reveal d1"><img src="dataviz-usecase.png" alt="The pattern in use: a stacked bar chart of opt-out, opt-in and help keyword responses over 14 days"/><figcaption>In use · keyword responses over 14 days</figcaption></figure>
+  <div class="dv-row reveal d1">
+    <figure><div class="dv-tile"><img src="dataviz-kpi.png" alt="KPI summary cards with value, trend and a link to the messages"/></div><figcaption>KPI summary cards, only outside chart cards</figcaption></figure>
+    <figure><div class="dv-tile"><img src="dataviz-legend.png" alt="Horizontal legend with Select all, checkbox per series and Show less"/></div><figcaption>Legends as checkboxes, so every series can be switched off</figcaption></figure>
+    <figure><div class="dv-tile"><img src="dataviz-menu.png" alt="Three dot menu grouping export, chart type, axis scale and other actions"/></div><figcaption>One menu for export, chart type, axis scale and expand</figcaption></figure>
   </div>
 </div>
 
@@ -630,7 +663,17 @@
       <div class="result-item"><div class="result-text"><h4>A data viz pattern for the org</h4><p>Built with the design system team and adopted across Twilio's design team.</p></div></div>
       <div class="result-item"><div class="result-text"><h4>An upsell pattern</h4><p>In-context add-on banners, aligned across the design team.</p></div></div>
     </div>
+    <div class="shipped reveal">
+    <div class="shipped-k">Shipped · public Twilio announcements</div>
+    <p class="note">So the work can be checked. Dates are Twilio's own.</p>
+    <ul>
+      <li><span>Nov 17, 2025</span><a href="https://www.twilio.com/en-us/changelog/health-score-messaging-ga" target="_blank" rel="noopener">Twilio Health Score for Messaging, generally available ↗</a></li>
+      <li><span>Dec 9, 2025</span><a href="https://www.twilio.com/en-us/changelog/now-live-in-ga--personalized-recommendations-in-messaging-insigh" target="_blank" rel="noopener">Personalized Recommendations in Messaging Insights, generally available ↗</a></li>
+      <li><span>Dec 2025</span><a href="https://www.twilio.com/en-us/blog/products/launches/health-score-recommendations-generally-available" target="_blank" rel="noopener">Launch blog: Health Score and Personalized Recommendations ↗</a></li>
+      <li><span>May 6, 2026</span><a href="https://www.twilio.com/en-us/blog/products/launches/new-twilio-console" target="_blank" rel="noopener">The new Twilio Console, where the redesigned Insights lives ↗</a></li>
+    </ul>
   </div>
+</div>
   <div class="pull-quote reveal">
     <p>"Every week once we get the Score email, I forward it to leadership as a KPI. The simplicity of the score makes it easy, our goal is to be above 80%."</p>
     <cite>Enterprise customer · Media company</cite>
