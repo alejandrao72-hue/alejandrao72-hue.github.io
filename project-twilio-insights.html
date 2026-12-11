@@ -270,6 +270,11 @@
     .opp4-img img{width:100%;display:block;border-radius:10px;border:1px solid rgba(14,14,14,0.1);background:#fff;}
     .opp4-ctx{font-size:15px;line-height:1.55;color:var(--mid);font-style:italic;margin:-6px 0 16px;}
     @media(max-width:900px){.opp4-item{grid-template-columns:1fr;padding:22px;gap:20px;}}
+    .show-main{margin:36px 0 16px;}
+    .show-main img,.show-pair img{width:100%;display:block;border-radius:12px;border:1px solid rgba(14,14,14,0.1);box-shadow:0 24px 60px -24px rgba(0,0,0,0.25);background:#fff;}
+    .show-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
+    .show-main figcaption,.show-pair figcaption{font-size:13px;color:var(--muted);margin-top:10px;}
+    @media(max-width:900px){.show-pair{grid-template-columns:1fr;}}
     /* STORY RESTRUCTURE */
     .decisions{margin:36px 0 0;border-top:1px solid rgba(14,14,14,0.14);}
     .decision{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:32px 0;border-bottom:1px solid rgba(14,14,14,0.14);}
@@ -424,6 +429,20 @@
     <h2>Audit first,<br>then <em>test the hierarchy</em></h2>
     <p class="body">I started with an audit based on user anecdotes and recurring pain points that had never been prioritized. The goal was to map what had to be fixed before moving to One Console, so the team would not inherit those problems and could treat the migration as an opportunity. A workshop with the team turned that audit into four opportunity areas.</p>
     <p class="body">Then I tested with customers, especially on information hierarchy, because I was simplifying the dashboards a lot. Where should each chart live? Testing moved several charts around, and it led me to align the Health Score on the overview with the tabs of Insights, so each subscore points to the tab that explains it.</p>
+  </div>
+</div>
+
+<!-- SHOWCASE -->
+<div class="content wide">
+  <div class="reveal">
+    <span class="section-tag is-decision">The redesign</span>
+    <h2 style="max-width:620px">Messaging Insights<br><em>in One Console</em></h2>
+    <p class="body" style="max-width:680px;">Six dashboards on one interaction model, with the Health Score as the entry point.</p>
+  </div>
+  <figure class="show-main reveal d1"><img src="insights-showcase-overview.jpg" alt="Messaging Insights overview: Health Score with subscores for sent rate, compliance, fraud, latency and engagement, and top issues with recommended actions"/><figcaption>Overview · Health Score, subscores and top issues with a recommended action for each</figcaption></figure>
+  <div class="show-pair reveal d1">
+    <figure><img src="insights-showcase-engagement.jpg" alt="Engagement dashboard with a Sankey of delivered messages, link shortening and OTP conversion"/><figcaption>Engagement · from delivered to converted</figcaption></figure>
+    <figure><img src="insights-showcase-risk.jpg" alt="Risk and Fraud dashboard with SMS Pumping Protection savings and blocked attempts"/><figcaption>Risk and Fraud · protection shown as money saved</figcaption></figure>
   </div>
 </div>
 
