@@ -264,6 +264,8 @@
     .shipped a{color:var(--dark);text-decoration:underline;text-underline-offset:3px;}
     .shipped a:hover{opacity:.7;}
     @media(max-width:700px){.shipped li{grid-template-columns:1fr;gap:2px;}}
+    .quiet-link{font-size:13px!important;color:var(--muted)!important;margin-top:4px;}
+    .quiet-link a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
   </style>
   <script type="application/ld+json">
 {
@@ -446,6 +448,16 @@
     <span class="cap-badge">Iteration · A feedback loop</span>
     <h3>Letting customers<br><em>correct the model</em></h3>
     <p>Every alert detail asks "Is this alert helpful?". If not, customers can say why: too minor, not an anomaly, expected activity, no longer actionable, or more critical than labeled. That gives the team a direct signal to improve the model.</p>
+  </div>
+</div>
+
+<div class="split reveal">
+  <div class="split-img"><img src="alerts-empty.jpg" alt="Intelligent Alerts with no results for the current filters: empty states in the summary and in the alerts log, each with a Clear filters action"/></div>
+  <div class="split-text">
+    <span class="cap-badge">Edge case · Nothing to show</span>
+    <h3>Empty, but<br><em>never a dead end</em></h3>
+    <p>When a filter returns nothing, the summary and the log both say so in plain words and offer the same way out. No blank tables, no zeros that look like a healthy account.</p>
+    <p class="quiet-link">More states in the <a href="https://www.figma.com/design/Ea7dEGXJGkHXp2ulXbsddu/Intelligent-Alerts-For-1-Console?node-id=149-29612" target="_blank" rel="noopener">Figma file &#8599;</a></p>
   </div>
 </div>
 
