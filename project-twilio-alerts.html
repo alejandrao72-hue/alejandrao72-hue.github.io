@@ -196,6 +196,22 @@
     .zoom-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
     .zoom-pair .zoom-fig{margin-bottom:0;display:flex;flex-direction:column;}
     @media (max-width:860px){ .zoom{width:auto;margin-left:0;} .zoom-pair{grid-template-columns:1fr;} .zoom-img{padding:12px;} .zoom-fig figcaption{padding:14px 16px;font-size:14px;} }
+    .aj{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px;}
+    .aj-step{background:var(--white);border:1px solid rgba(14,14,14,0.08);border-radius:14px;padding:22px;}
+    .aj-n{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+    .aj-step p{font-size:14px;line-height:1.55;color:var(--dark);}
+    .ba-table{border-top:1px solid rgba(14,14,14,.14);margin:8px 0 36px;}
+    .ba-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:16px 0 10px;}
+    .ba-head span{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+    .ba-head span.aft{color:#0E0E0E;}
+    .ba-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:16px 0;border-top:1px solid rgba(14,14,14,.09);align-items:start;}
+    .ba-row p{font-size:15px;line-height:1.5;margin:0;}
+    .ba-row .was{color:var(--muted);}
+    .ba-row .now{color:#0E0E0E;position:relative;padding-left:20px;}
+    .ba-row .now::before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:#B6FBB8;border:1px solid rgba(14,14,14,.25);}
+    @media(max-width:760px){.ba-row,.ba-head{grid-template-columns:1fr;gap:6px;}}
+    @media(max-width:900px){.aj{grid-template-columns:1fr 1fr;}}
+    .results-box{background:var(--white);border:1px solid rgba(14,14,14,0.08);border-radius:20px;padding:56px;margin:40px 0;}
   </style>
   <script type="application/ld+json">
 {
@@ -257,10 +273,10 @@
   <h1 class="hero-title">Intelligent <em>Alerts</em></h1>
   <p class="hero-summary">Real-time anomaly detection that tells customers something is wrong before their own users notice.</p>
   <div class="meta-grid">
-    <div class="meta-item"><span class="meta-label">The problem</span><span class="meta-value">Troubleshooting was reactive. Customers learned about failures after they had already happened</span></div>
-    <div class="meta-item"><span class="meta-label">My role</span><span class="meta-value">Senior Product Designer. The alert experience, from the email to the console detail</span></div>
+    <div class="meta-item"><span class="meta-label">The problem</span><span class="meta-value">Alerts existed, but customers could not tell at a glance which issues needed attention right now</span></div>
+    <div class="meta-item"><span class="meta-label">My role</span><span class="meta-value">Senior Product Designer. I redesigned the alerts experience for One Console, from the email to the alert detail</span></div>
     <div class="meta-item"><span class="meta-label">Where it sits</span><span class="meta-value">Detect, the first step of the troubleshooting journey</span></div>
-    <div class="meta-item"><span class="meta-label">How it works</span><span class="meta-value">ML models watch traffic in real time and flag anomalies per account</span></div>
+    <div class="meta-item"><span class="meta-label">How it works</span><span class="meta-value">ML models set a dynamic threshold per account and flag anomalies in real time</span></div>
   </div>
 </section>
 
@@ -275,26 +291,32 @@
   </div>
 </div>
 
-<div class="content reveal">
-  <span class="section-tag is-method">The idea</span>
-  <h2>The product that tells you<br><em>there is a fire</em></h2>
-  <p class="body">Intelligent Alerts runs in real time. It is a different moment from <a href="project-twilio-insights.html" style="text-decoration:underline">Messaging Insights</a>, which looks back over the last seven days to understand what happened and what to improve.</p>
-  <p class="body">My job was to make an anomaly understandable fast, wherever the customer first sees it, and to make the handoff into Insights obvious when they need to dig deeper.</p>
+<!-- 1. PROBLEM -->
+<div class="content">
+  <div class="reveal">
+    <span class="section-tag is-problem">01 · The problem</span>
+    <h2>An alert nobody<br><em>noticed first</em></h2>
+    <p class="body">Intelligent Alerts already existed inside Messaging Insights, but the latest and most urgent alerts did not stand out. Nothing told customers directly which issues needed their attention right now, so the product could not do its main job: be the first signal that something is going wrong.</p>
+    <p class="body">Customers told us what they wanted: <strong>to see the errors, their root cause and their scale at a glance, as soon as it starts to happen.</strong> For Twilio, the faster a customer catches a problem, the less it affects their campaigns.</p>
+  </div>
+  <div class="full-img reveal" style="max-width:520px;margin:32px auto 0;">
+    <img src="alerts-before.png" alt="The previous Intelligent Alerts view inside Messaging Intelligence: a flat list of anomalies with small counters at the top"/>
+    <p class="img-caption">Before · a flat list, with no sense of what matters first</p>
+  </div>
 </div>
 
-<!-- ======================== -->
-<!-- PART 1: INTELLIGENT ALERTS -->
-<!-- ======================== -->
-
-<div class="product-header">
-  <span class="ph-tag">Real-time anomaly detection</span>
-  <div class="ph-title">Intelligent <em>Alerts</em></div>
-  <p class="ph-desc">I set thresholds from each account's own traffic history, so an anomaly is anomalous for that customer, not in general.</p>
-  <div class="ph-pills">
-    <span class="ph-pill">Real-time</span>
-    <span class="ph-pill">Machine learning</span>
-    <span class="ph-pill">Proactive · Not reactive</span>
-    <span class="ph-pill">Email + in-console</span>
+<!-- 2. PROCESS -->
+<div class="content">
+  <div class="reveal">
+    <span class="section-tag is-method">02 · Process</span>
+    <h2>Designing from<br>the <em>whole journey</em></h2>
+    <p class="body">This was an upgrade of what we had, as part of the move to One Console. Before touching the screens, I mapped the customer journey that starts with an alert, so every screen had a clear job in it.</p>
+  </div>
+  <div class="aj reveal d1">
+    <div class="aj-step"><span class="aj-n">01 · Awareness</span><p>The customer gets an alert by email, sees it from the overview, or spots it while monitoring the alerts console.</p></div>
+    <div class="aj-step"><span class="aj-n">02 · Investigate</span><p>They open the alert detail to understand impact and cause, with the AI assistant for that specific error.</p></div>
+    <div class="aj-step"><span class="aj-n">03 · Act</span><p>They get personalized recommendations and act on them.</p></div>
+    <div class="aj-step"><span class="aj-n">04 · Review</span><p>They come back to confirm the alerts are going down and the issue is not repeating.</p></div>
   </div>
 </div>
 
@@ -307,37 +329,64 @@
   </div>
 </div>
 
-<div class="content wide reveal">
-  <div class="full-img">
-    <img src="insights-intelligent-alerts.png" alt="Intelligent Alerts dashboard: 329 total anomalies categorized by urgency, top impacted accounts, and ML-powered recommendations"/>
+<!-- 3. DECISIONS AND ITERATIONS -->
+<div class="content">
+  <div class="reveal">
+    <span class="section-tag is-decision">03 · Decisions and iterations</span>
+    <h2>How the feature<br><em>got better</em></h2>
   </div>
-  <p class="img-caption">Intelligent Alerts overview: anomalies categorized by impact level, with recommended reviews surfaced by the ML model</p>
 </div>
 
 <div class="split reveal">
-  <div class="split-img">
-    <img src="img-alert-email.png" alt="Intelligent Alert email notification: fully contextual, direct link to console"/>
-  </div>
+  <div class="split-img"><img src="alerts-summary.png" alt="Alerts summary: total anomalies by urgency, top impacted accounts, top incidents by error code, carriers involved, and a Recommended to Review panel"/></div>
   <div class="split-text">
-    <span class="cap-badge">Notification design · Email</span>
-    <h3>The alert that<br><em>starts the investigation</em></h3>
-    <p>I made the email step zero. It works without opening the console: error code, severity, carrier, threshold breach, timestamp.</p>
-    <p>By the time users click into the console they already know what they are dealing with. The click is to investigate, not to find out.</p>
+    <span class="cap-badge">Iteration · Summary first</span>
+    <h3>What matters,<br><em>before the list</em></h3>
+    <p>Instead of a flat list, the page now opens with a summary: total anomalies by urgency, the most impacted accounts, the top incidents and the carriers involved, plus a short list of what to review first.</p>
+    <p>I iterated the summary for different account sizes. Big accounts with many anomalies and small accounts with just a few need different amounts of detail, and accounts without subaccounts need a simpler version.</p>
   </div>
 </div>
 
 <div class="split reverse reveal">
-  <div class="split-img">
-    <img src="img-alert-details.png" alt="Alert detail: anomaly timeline, threshold model, possible causes, resolution steps"/>
-  </div>
+  <div class="split-img"><img src="img-alert-email.png" alt="Intelligent Alert email notification with error code, severity, carrier, threshold and timestamp"/></div>
   <div class="split-text">
-    <span class="cap-badge">In-console · Alert detail view</span>
-    <h3>From anomaly<br>to <em>root cause in one screen</em></h3>
-    <p>The console view picks up where the email stopped: anomaly timeline, the threshold that triggered it, ranked causes, resolution steps.</p>
-    <p>The hierarchy was my decision: what happened, why it matters, what to do.</p>
+    <span class="cap-badge">Decision · Email as step zero</span>
+    <h3>The alert that<br><em>starts the investigation</em></h3>
+    <p>The email works without opening the console: error code, severity, carrier, threshold breach and time. When customers click in, it is to investigate, not to find out what happened.</p>
   </div>
 </div>
 
+<div class="split reveal">
+  <div class="split-img"><img src="img-alert-details.png" alt="Alert detail with properties, error volume chart against the dynamic threshold, error description, possible causes and solutions"/></div>
+  <div class="split-text">
+    <span class="cap-badge">Decision · One screen to root cause</span>
+    <h3>What happened, why,<br><em>what to do</em></h3>
+    <p>The alert detail picks up where the email stopped: properties, the error volume against the dynamic threshold, a plain explanation of how that threshold works, possible causes and possible solutions, in that order.</p>
+  </div>
+</div>
+
+<div class="split reverse reveal">
+  <div class="split-img"><img src="alerts-feedback.png" alt="Feedback modal asking why an alert was not helpful, with options like not an anomaly, activity was expected, or more critical than labeled"/></div>
+  <div class="split-text">
+    <span class="cap-badge">Iteration · A feedback loop</span>
+    <h3>Letting customers<br><em>correct the model</em></h3>
+    <p>Every alert detail asks "Is this alert helpful?". If not, customers can say why: too minor, not an anomaly, expected activity, no longer actionable, or more critical than labeled. That gives the team a direct signal to improve the model.</p>
+  </div>
+</div>
+
+<!-- 4. IMPACT -->
+<div class="content">
+  <div class="results-box reveal">
+    <span class="section-tag is-outcome">04 · Impact</span>
+    <h2>From a list<br>to a <em>first signal</em></h2>
+    <div class="ba-table">
+      <div class="ba-head"><span>Before</span><span class="aft">After</span></div>
+      <div class="ba-row"><p class="was">Urgent alerts lost in a flat list</p><p class="now">A summary that shows what to look at first</p></div>
+      <div class="ba-row"><p class="was">Finding out what happened meant opening the console</p><p class="now">An email that explains the issue on its own</p></div>
+      <div class="ba-row"><p class="was">No way to tell Twilio an alert was wrong</p><p class="now">Feedback built into every alert</p></div>
+    </div>
+  </div>
+</div>
 
 <!-- NEXT -->
 <div class="next reveal">

@@ -265,7 +265,8 @@
     .opp4-text p{font-size:15px;line-height:1.6;margin-bottom:12px;padding:12px 14px;border-radius:8px;}
     .opp4-text p.was{background:var(--coral-soft,#FFE4E4);color:var(--mid);}
     .opp4-text p.now{background:var(--green-soft,#EFFBEF);color:var(--dark);}
-    .opp4-img img{width:100%;display:block;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,0.12);}
+    .opp4-img img{width:100%;display:block;border-radius:10px;border:1px solid rgba(14,14,14,0.1);background:#fff;}
+    .opp4-ctx{font-size:15px;line-height:1.55;color:var(--mid);font-style:italic;margin:-6px 0 16px;}
     @media(max-width:900px){.opp4-item{grid-template-columns:1fr;padding:22px;gap:20px;}}
     /* STORY RESTRUCTURE */
     .decisions{margin:36px 0 0;border-top:1px solid rgba(14,14,14,0.14);}
@@ -281,6 +282,18 @@
     .role-card ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
     .role-card li{font-size:14px;line-height:1.5;color:var(--dark);}
     @media(max-width:900px){.role-grid{grid-template-columns:1fr;}.decision{grid-template-columns:1fr;gap:6px;}}
+    .ba-table{border-top:1px solid rgba(14,14,14,.14);margin:8px 0 36px;}
+    .ba-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:16px 0 10px;}
+    .ba-head span{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+    .ba-head span.aft{color:#0E0E0E;}
+    .ba-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:16px 0;border-top:1px solid rgba(14,14,14,.09);align-items:start;}
+    .ba-row p{font-size:15px;line-height:1.5;margin:0;}
+    .ba-row .was{color:var(--muted);}
+    .ba-row .now{color:#0E0E0E;position:relative;padding-left:20px;}
+    .ba-row .now::before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:#B6FBB8;border:1px solid rgba(14,14,14,.25);}
+    @media(max-width:760px){.ba-row,.ba-head{grid-template-columns:1fr;gap:6px;}}
+    .results-box{background:var(--white);border:1px solid rgba(14,14,14,0.08);border-radius:20px;padding:56px;margin:40px 0;}
+    @media(max-width:900px){.results-box{padding:28px 20px;}}
   </style>
   <script type="application/ld+json">
 {
@@ -421,26 +434,30 @@
   </div>
   <div class="opp4 reveal d1">
     <div class="opp4-item"><div class="opp4-text">
-      <div class="opp4-k">Tabs IA · Marco, marketing specialist</div>
+      <div class="opp4-k">Tabs IA</div>
       <h3>One tab per question,<br>not per feature</h3>
+      <p class="opp4-ctx">Marco, a marketing specialist, wants to see quickly how his latest campaigns are doing: OTP conversion and link click-through.</p>
       <p class="was"><b>Before.</b> Too many tabs, each built for a small function. Engagement data was spread across several of them, forcing extra navigation just to check how a campaign performed.</p>
       <p class="now"><b>Now.</b> Everything related to engagement lives in one Engagement tab. CTR, conversion and interaction data in one place.</p>
     </div><div class="opp4-img"><img src="insights-now-tabs.jpg" alt="New Messaging Insights tabs: Overview, Delivery and Errors, Engagement, Trust and Compliance, Risk and Fraud, Latency and Scale, with the Health Score and subscores"/></div></div>
     <div class="opp4-item"><div class="opp4-text">
-      <div class="opp4-k">Filters · Priya, product manager</div>
+      <div class="opp4-k">Filters</div>
       <h3>Filters that remember<br>and make sense</h3>
+      <p class="opp4-ctx">Priya, a product manager, checks SMS delivery in Brazil for one short code over the last 7 days. She does it every Monday morning.</p>
       <p class="was"><b>Before.</b> Filter options that did not apply to her view, no way to save them, a long form that hid the data, and a reload every time she picked one.</p>
       <p class="now"><b>Now.</b> She saves filter sets and reuses them. Global filters apply everywhere, local filters adapt to each tab, and she only sees options that work for the current tab.</p>
     </div><div class="opp4-img"><img src="insights-now-filters.jpg" alt="New filter row with an applied date range chip and quick filters for error code, messaging service, delivery status and country"/></div></div>
     <div class="opp4-item"><div class="opp4-text">
-      <div class="opp4-k">Charts and navigation · James, support engineer</div>
+      <div class="opp4-k">Charts and navigation</div>
       <h3>Fewer charts,<br>and no lost context</h3>
+      <p class="opp4-ctx">James, a technical support engineer, investigates delivery issues across carriers, for inbound and outbound messages.</p>
       <p class="was"><b>Before.</b> 18 different visuals on the Deliverability tab, many of them redundant. Clicking into a message log sent him to a new page and broke his flow.</p>
       <p class="now"><b>Now.</b> A smaller, more purposeful set of charts with side by side comparisons, and the message list opens in context, so he can move between patterns and log details without losing his place.</p>
     </div><div class="opp4-img"><img src="insights-now-charts.jpg" alt="Consolidated charts comparing incoming and outgoing messages with a breakdown selector and summary rates"/></div></div>
     <div class="opp4-item"><div class="opp4-text">
-      <div class="opp4-k">Add-on awareness · Sophia, marketing manager</div>
+      <div class="opp4-k">Add-on awareness</div>
       <h3>The fix, where<br>the need shows up</h3>
+      <p class="opp4-ctx">Sophia, a marketing manager, is looking for new ways to improve campaign performance.</p>
       <p class="was"><b>Before.</b> She did not know Twilio offered Engagement Suite or Compliance Toolkit. There was no path inside Insights to find them.</p>
       <p class="now"><b>Now.</b> Banners show the relevant add-on in the context of her work: Engagement Suite on the Engagement tab, Compliance Toolkit on Trust and Compliance. Twilio gets an upsell, and the pattern was aligned across the design team.</p>
     </div><div class="opp4-img"><img src="insights-now-addons.jpg" alt="In-context banners for Engagement Suite and Compliance Toolkit"/></div></div>
