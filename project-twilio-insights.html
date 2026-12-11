@@ -323,6 +323,16 @@
     .sysmap-note{margin-top:18px;font-size:14px;line-height:1.55;color:var(--mid);max-width:760px;}
     .sysmap-note b{color:var(--dark);font-weight:600;}
     @media(max-width:900px){.sysmap{width:auto;margin-left:0;padding:20px 16px;}.sysmap-bands{display:none;}.sysmap-steps{grid-template-columns:1fr 1fr;}}
+    .video-head{max-width:1100px;margin:0 auto 24px;}
+    .video-head h2{color:#fff;font-size:clamp(30px,3.6vw,48px);font-weight:600;letter-spacing:-1px;line-height:1.05;margin:6px 0 10px;}
+    .video-head h2 em{color:#fff;}
+    .video-head p{color:rgba(255,255,255,0.65);font-size:16px;line-height:1.55;max-width:640px;}
+    .video-block .video-wrap{max-width:1100px;margin:0 auto;}
+    .video-block{padding:64px 56px 72px;}
+    .before-shot{margin:32px 0 0;}
+    .before-shot img{width:100%;display:block;border-radius:12px;border:1px solid rgba(14,14,14,0.1);background:#fff;}
+    .before-shot figcaption{font-size:13px;color:var(--muted);margin-top:10px;}
+    .ba-tag{display:inline-block;margin-bottom:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#E4E4E0;color:#0E0E0E;padding:5px 10px;border-radius:100px;}
   </style>
   <script type="application/ld+json">
 {
@@ -402,6 +412,34 @@
   </div>
 </div>
 
+<!-- FLOW FIRST -->
+<div class="video-block">
+  <div class="video-head">
+    <span class="video-label">Watch the flow · 30 seconds</span>
+    <h2>The redesign <em>in motion</em></h2>
+    <p>A walk through the six dashboards: the Health Score on the overview, delivery, engagement, trust and compliance, and latency, all on the same filters and chart pattern.</p>
+  </div>
+  <div class="video-wrap">
+    <video autoplay muted loop playsinline controls preload="auto">
+      <source src="insights-prototype.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<!-- SHOWCASE -->
+<div class="content wide">
+  <div class="reveal">
+    <span class="section-tag is-decision">The result</span>
+    <h2 style="max-width:620px">Messaging Insights<br><em>in One Console</em></h2>
+    <p class="body" style="max-width:680px;">Six dashboards on one interaction model, with the Health Score as the entry point.</p>
+  </div>
+  <figure class="show-main reveal d1"><img src="insights-showcase-overview.jpg" alt="Messaging Insights overview: Health Score with subscores for sent rate, compliance, fraud, latency and engagement, and top issues with recommended actions"/><figcaption>Overview · Health Score, subscores and top issues with a recommended action for each</figcaption></figure>
+  <div class="show-pair reveal d1">
+    <figure><img src="insights-showcase-engagement.jpg" alt="Engagement dashboard with a Sankey of delivered messages, link shortening and OTP conversion"/><figcaption>Engagement · from delivered to converted</figcaption></figure>
+    <figure><img src="insights-showcase-risk.jpg" alt="Risk and Fraud dashboard with SMS Pumping Protection savings and blocked attempts"/><figcaption>Risk and Fraud · protection shown as money saved</figcaption></figure>
+  </div>
+</div>
+
 <!-- 1. PROBLEM -->
 <div class="content">
   <div class="reveal">
@@ -431,6 +469,7 @@
   </div>
 
 
+  <figure class="before-shot reveal d1"><span class="ba-tag">Before</span><img src="insights-before-charts.jpg" alt="The previous Delivery and Errors tab: one long chart with a list of error codes as series and a separate filter area"/><figcaption>The previous Delivery & Errors tab. 18 visuals on one tab, and every message log opened on a new page.</figcaption></figure>
 </div>
 
 <!-- 2. INSIGHT -->
@@ -477,20 +516,7 @@
     <p class="body">I started with an audit based on user anecdotes and recurring pain points that had never been prioritized. The goal was to map what had to be fixed before moving to One Console, so the team would not inherit those problems and could treat the migration as an opportunity. A workshop with the team turned that audit into four opportunity areas.</p>
     <p class="body">Then I tested with customers, especially on information hierarchy, because I was simplifying the dashboards a lot. Where should each chart live? Testing moved several charts around, and it led me to align the Health Score on the overview with the tabs of Insights, so each subscore points to the tab that explains it.</p>
   </div>
-</div>
-
-<!-- SHOWCASE -->
-<div class="content wide">
-  <div class="reveal">
-    <span class="section-tag is-decision">The redesign</span>
-    <h2 style="max-width:620px">Messaging Insights<br><em>in One Console</em></h2>
-    <p class="body" style="max-width:680px;">Six dashboards on one interaction model, with the Health Score as the entry point.</p>
-  </div>
-  <figure class="show-main reveal d1"><img src="insights-showcase-overview.jpg" alt="Messaging Insights overview: Health Score with subscores for sent rate, compliance, fraud, latency and engagement, and top issues with recommended actions"/><figcaption>Overview · Health Score, subscores and top issues with a recommended action for each</figcaption></figure>
-  <div class="show-pair reveal d1">
-    <figure><img src="insights-showcase-engagement.jpg" alt="Engagement dashboard with a Sankey of delivered messages, link shortening and OTP conversion"/><figcaption>Engagement · from delivered to converted</figcaption></figure>
-    <figure><img src="insights-showcase-risk.jpg" alt="Risk and Fraud dashboard with SMS Pumping Protection savings and blocked attempts"/><figcaption>Risk and Fraud · protection shown as money saved</figcaption></figure>
-  </div>
+  <figure class="before-shot reveal d1"><img src="insights-workshop.jpg" alt="Workshop board grouping pain points into UI and navigation, tabs information architecture, data viz consistency, filters, overview and the AI assistant"/><figcaption>The audit workshop: pain points grouped into the areas that became the four opportunities.</figcaption></figure>
 </div>
 
 <!-- OPPORTUNITIES -->
@@ -572,19 +598,6 @@
     <p class="body">I redesigned the filtering system across six dashboards, introduced tailored recommendations, and simplified access to alerts. I also worked with several teams to bring the Health Score and alerts directly to Twilio's homepage, so customers see their status the moment they log in.</p>
   </div>
 </div>
-<!-- ======================== -->
-<!-- PART 2: MESSAGING INSIGHTS -->
-<!-- ======================== -->
-
-<div class="video-block">
-  <span class="video-label">Prototype · Messaging Insights, six dashboards</span>
-  <div class="video-wrap">
-    <video autoplay muted loop playsinline controls preload="auto">
-      <source src="insights-prototype.mp4" type="video/mp4">
-    </video>
-  </div>
-</div>
-
 <div class="content wide">
   <div class="reveal">
     <h2 style="max-width:620px">AI as a layer,<br><em>not a destination</em></h2>

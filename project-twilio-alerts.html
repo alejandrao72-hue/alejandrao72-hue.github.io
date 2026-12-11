@@ -249,6 +249,12 @@
     .ba-tag.after{background:#0E0E0E;color:#fff;}
     .ba-shots figcaption{font-size:13px;color:var(--muted);margin-top:10px;}
     @media(max-width:900px){.ba-shots{grid-template-columns:1fr;width:auto;margin-left:0;}}
+    .video-head{max-width:1100px;margin:0 auto 24px;}
+    .video-head h2{color:#fff;font-size:clamp(30px,3.6vw,48px);font-weight:600;letter-spacing:-1px;line-height:1.05;margin:6px 0 10px;}
+    .video-head h2 em{color:#fff;}
+    .video-head p{color:rgba(255,255,255,0.65);font-size:16px;line-height:1.55;max-width:640px;}
+    .video-block .video-wrap{max-width:1100px;margin:0 auto;}
+    .video-block{padding:64px 56px 72px;}
   </style>
   <script type="application/ld+json">
 {
@@ -328,6 +334,20 @@
   </div>
 </div>
 
+<!-- FLOW FIRST -->
+<div class="video-block">
+  <div class="video-head">
+    <span class="video-label">Watch the flow · 20 seconds</span>
+    <h2>From anomaly <em>to root cause</em></h2>
+    <p>The alerts summary, what to review first, and the alert detail with the error against its dynamic threshold.</p>
+  </div>
+  <div class="video-wrap">
+    <video autoplay muted loop playsinline controls preload="auto">
+      <source src="alerts-prototype.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
 <!-- 1. PROBLEM -->
 <div class="content">
   <div class="reveal">
@@ -374,14 +394,6 @@
 </div>
 
 
-<div class="video-block">
-  <span class="video-label">Prototype · Intelligent Alerts, end to end</span>
-  <div class="video-wrap">
-    <video autoplay muted loop playsinline controls preload="auto">
-      <source src="alerts-prototype.mp4" type="video/mp4">
-    </video>
-  </div>
-</div>
 
 <!-- 3. DECISIONS AND ITERATIONS -->
 <div class="content">
