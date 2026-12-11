@@ -212,6 +212,9 @@
     @media(max-width:760px){.ba-row,.ba-head{grid-template-columns:1fr;gap:6px;}}
     @media(max-width:900px){.aj{grid-template-columns:1fr 1fr;}}
     .results-box{background:var(--white);border:1px solid rgba(14,14,14,0.08);border-radius:20px;padding:56px;margin:40px 0;}
+    .show-main{margin:8px 0 16px;}
+    .show-main img{width:100%;display:block;border-radius:12px;border:1px solid rgba(14,14,14,0.1);box-shadow:0 24px 60px -24px rgba(0,0,0,0.25);background:#fff;}
+    .show-main figcaption{font-size:13px;color:var(--muted);margin-top:10px;}
   </style>
   <script type="application/ld+json">
 {
@@ -299,7 +302,7 @@
     <p class="body">Intelligent Alerts already existed inside Messaging Insights, but the latest and most urgent alerts did not stand out. Nothing told customers directly which issues needed their attention right now, so the product could not do its main job: be the first signal that something is going wrong.</p>
     <p class="body">Customers told us what they wanted: <strong>to see the errors, their root cause and their scale at a glance, as soon as it starts to happen.</strong> For Twilio, the faster a customer catches a problem, the less it affects their campaigns.</p>
   </div>
-  <div class="full-img reveal" style="max-width:520px;margin:32px auto 0;">
+  <div class="full-img reveal" style="max-width:420px;margin:32px auto 0;">
     <img src="alerts-before.png" alt="The previous Intelligent Alerts view inside Messaging Intelligence: a flat list of anomalies with small counters at the top"/>
     <p class="img-caption">Before · a flat list, with no sense of what matters first</p>
   </div>
@@ -320,6 +323,10 @@
   </div>
 </div>
 
+<div class="content wide">
+  <figure class="show-main reveal"><img src="alerts-showcase.jpg" alt="Redesigned Intelligent Alerts page: summary of anomalies by urgency, top impacted accounts, top incidents, carriers and Recommended to Review, above the alerts log"/><figcaption>After · Intelligent Alerts in One Console</figcaption></figure>
+</div>
+
 <div class="video-block">
   <span class="video-label">Prototype · Intelligent Alerts, end to end</span>
   <div class="video-wrap">
@@ -338,7 +345,7 @@
 </div>
 
 <div class="split reveal">
-  <div class="split-img"><img src="alerts-summary.png" alt="Alerts summary: total anomalies by urgency, top impacted accounts, top incidents by error code, carriers involved, and a Recommended to Review panel"/></div>
+  <div class="split-img"><img src="alerts-summary.jpg" alt="Alerts summary: total anomalies by urgency, top impacted accounts, top incidents by error code, carriers involved, and a Recommended to Review panel"/></div>
   <div class="split-text">
     <span class="cap-badge">Iteration · Summary first</span>
     <h3>What matters,<br><em>before the list</em></h3>
@@ -357,7 +364,7 @@
 </div>
 
 <div class="split reveal">
-  <div class="split-img"><img src="img-alert-details.png" alt="Alert detail with properties, error volume chart against the dynamic threshold, error description, possible causes and solutions"/></div>
+  <div class="split-img"><img src="alerts-detail.jpg" alt="Alert detail with properties, error volume chart against the dynamic threshold, error description, possible causes and solutions"/></div>
   <div class="split-text">
     <span class="cap-badge">Decision · One screen to root cause</span>
     <h3>What happened, why,<br><em>what to do</em></h3>
@@ -366,7 +373,7 @@
 </div>
 
 <div class="split reverse reveal">
-  <div class="split-img"><img src="alerts-feedback.png" alt="Feedback modal asking why an alert was not helpful, with options like not an anomaly, activity was expected, or more critical than labeled"/></div>
+  <div class="split-img"><img src="alerts-feedback.jpg" alt="Feedback modal asking why an alert was not helpful, with options like not an anomaly, activity was expected, or more critical than labeled"/></div>
   <div class="split-text">
     <span class="cap-badge">Iteration · A feedback loop</span>
     <h3>Letting customers<br><em>correct the model</em></h3>
