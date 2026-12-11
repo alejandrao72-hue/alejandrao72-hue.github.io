@@ -241,6 +241,14 @@
     .sysmap-steps li.a{background:#0E0E0E;}
     .sysmap-steps li.a b,.sysmap-steps li.a .n,.sysmap-steps li.a .p,.sysmap-steps li.a .d{color:#fff;}
     .aj{margin-top:24px;}
+    .ba-shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px;
+      --bw:min(1180px, calc(100vw - 96px));width:var(--bw);margin-left:calc((100% - var(--bw)) / 2);}
+    .ba-shots figure{position:relative;}
+    .ba-shots img{width:100%;display:block;border-radius:12px;border:1px solid rgba(14,14,14,0.1);box-shadow:0 24px 60px -24px rgba(0,0,0,0.25);background:#fff;}
+    .ba-tag{display:inline-block;margin-bottom:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#E4E4E0;color:#0E0E0E;padding:5px 10px;border-radius:100px;}
+    .ba-tag.after{background:#0E0E0E;color:#fff;}
+    .ba-shots figcaption{font-size:13px;color:var(--muted);margin-top:10px;}
+    @media(max-width:900px){.ba-shots{grid-template-columns:1fr;width:auto;margin-left:0;}}
   </style>
   <script type="application/ld+json">
 {
@@ -328,9 +336,9 @@
     <p class="body">Intelligent Alerts already existed inside Messaging Insights, but the latest and most urgent alerts did not stand out. Nothing told customers directly which issues needed their attention right now, so the product could not do its main job: be the first signal that something is going wrong.</p>
     <p class="body">Customers told us what they wanted: <strong>to see the errors, their root cause and their scale at a glance, as soon as it starts to happen.</strong> For Twilio, the faster a customer catches a problem, the less it affects their campaigns.</p>
   </div>
-  <div class="full-img reveal" style="max-width:420px;margin:32px auto 0;">
-    <img src="alerts-before.png" alt="The previous Intelligent Alerts view inside Messaging Intelligence: a flat list of anomalies with small counters at the top"/>
-    <p class="img-caption">Before · a flat list, with no sense of what matters first</p>
+  <div class="ba-shots reveal d1">
+    <figure><span class="ba-tag">Before</span><img src="alerts-before.jpg" alt="The previous Intelligent Alerts view: counters at the top and a flat list of anomalies"/><figcaption>A flat list, with no sense of what matters first</figcaption></figure>
+    <figure><span class="ba-tag after">After</span><img src="alerts-after.jpg" alt="Redesigned Intelligent Alerts: summary of anomalies by urgency, impacted accounts, top incidents and Recommended to Review above the alerts log"/><figcaption>What matters first, then the full log</figcaption></figure>
   </div>
 </div>
 
@@ -365,9 +373,6 @@
   </div>
 </div>
 
-<div class="content wide">
-  <figure class="show-main reveal"><img src="alerts-showcase.jpg" alt="Redesigned Intelligent Alerts page: summary of anomalies by urgency, top impacted accounts, top incidents, carriers and Recommended to Review, above the alerts log"/><figcaption>After · Intelligent Alerts in One Console</figcaption></figure>
-</div>
 
 <div class="video-block">
   <span class="video-label">Prototype · Intelligent Alerts, end to end</span>
