@@ -258,6 +258,15 @@
     .results-box .result-text h4{font-size:16px;font-weight:600;margin-bottom:4px;}
     .results-box .result-text p{font-size:14px;color:var(--mid);line-height:1.5;}
     @media(max-width:900px){.results-box .results-grid{grid-template-columns:1fr;}}
+    .opp4{display:flex;flex-direction:column;gap:20px;margin-top:36px;}
+    .opp4-item{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center;background:var(--white);border:1px solid rgba(14,14,14,0.08);border-radius:16px;padding:36px;}
+    .opp4-k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+    .opp4-text h3{font-size:clamp(22px,2.3vw,30px);font-weight:600;letter-spacing:-.6px;line-height:1.12;margin-bottom:18px;}
+    .opp4-text p{font-size:15px;line-height:1.6;margin-bottom:12px;padding:12px 14px;border-radius:8px;}
+    .opp4-text p.was{background:var(--coral-soft,#FFE4E4);color:var(--mid);}
+    .opp4-text p.now{background:var(--green-soft,#EFFBEF);color:var(--dark);}
+    .opp4-img img{width:100%;display:block;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,0.12);}
+    @media(max-width:900px){.opp4-item{grid-template-columns:1fr;padding:22px;gap:20px;}}
     /* STORY RESTRUCTURE */
     .decisions{margin:36px 0 0;border-top:1px solid rgba(14,14,14,0.14);}
     .decision{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:32px 0;border-bottom:1px solid rgba(14,14,14,0.14);}
@@ -333,7 +342,7 @@
   <h1 class="hero-title">Messaging <em>Insights</em></h1>
   <p class="hero-summary">Helping technical and non-technical customers understand their messaging traffic and fix what is failing, with one platform that adapts to what each business needs to watch.</p>
   <div class="meta-grid">
-    <div class="meta-item"><span class="meta-label">The problem</span><span class="meta-value">Customers found out about failures from their own users, and piecing together why took logs, exports and support tickets</span></div>
+    <div class="meta-item"><span class="meta-label">The problem</span><span class="meta-value">When messages failed, customers needed to find out why fast, before it hurt their campaigns. Insights was hard to read and its add-ons went unnoticed</span></div>
     <div class="meta-item"><span class="meta-label">My role</span><span class="meta-value">Senior Product Designer. I redesigned Insights on top of a first version I inherited, and co-created the journey that framed it</span></div>
     <div class="meta-item"><span class="meta-label">Constraint</span><span class="meta-value">Under three months, inside the One Twilio platform migration, with data limited to the last 7 days</span></div>
     <div class="meta-item"><span class="meta-label">Outcome</span><span class="meta-value">Isolating an error went from 6 interactions to 2. Average troubleshooting time down 30 minutes</span></div>
@@ -357,7 +366,8 @@
     <span class="section-tag is-problem">01 · The problem</span>
     <h2>Twilio customers were<br><em>flying blind</em></h2>
     <p class="body">Twilio carries billions of messages across SMS, email and WhatsApp. When a carrier starts filtering, every minute without visibility means failed OTPs and lost revenue for the customer.</p>
-    <p class="body">The people trying to answer "what happened?" were very different: on-call engineers, engineering managers, marketing leads, ISV platform owners. Some read error codes all day, others just needed to know if their campaign was healthy.</p>
+    <p class="body"><strong>The ask</strong> was to bring Messaging Insights into One Console, Twilio's new unified console, with the same functionality. <strong>The opportunity I saw</strong> was to not just move it, but use the migration to fix the friction customers had been living with.</p>
+    <p class="body">It mattered to Twilio for two reasons. The faster a customer can solve a delivery problem on their own, the less it impacts their campaigns. And Twilio had add-ons like Engagement Suite and Compliance Toolkit that solved many of these problems, but customers did not know they existed, which meant revenue left on the table.</p>
   </div>
   <div class="insight-grid reveal">
     <div class="insight-card">
@@ -387,98 +397,70 @@
     <span class="section-tag is-method">02 · What research showed</span>
     <h2>Different customers,<br><em>different metrics</em></h2>
     <p class="body">Together with another designer, I mapped the journeys of six persona types across Messaging, Email and Voice. They all shared the same first question, <strong>what is happening with my traffic, and why?</strong>, but each one watched different metrics to answer it.</p>
+    <p class="body">Technical users come to troubleshoot with near real-time data by channel, sender, country or account. Non-technical users come to monitor traffic and understand business outcomes. Business users come to evaluate the return of the add-ons they pay for.</p>
     <p class="body">That changed the brief. Rather than building one universal dashboard, we needed a flexible platform that could adapt to different business needs. The journey we defined gave every product its place: Intelligent Alerts detects in real time, and Insights is where customers monitor, investigate, diagnose and improve.</p>
   </div>
-  <div class="ls reveal">
-    <div class="ls-top">
-      <div>
-        <div class="ls-k">The landscape</div>
-        <div class="ls-h">Three layers, six products, three channels</div>
-      </div>
-      <div class="ls-legend">
-        <span><i></i>Parity gap between channels</span>
-        <span><i class="ai"></i>Intelligent Discovery AI assistant</span>
-      </div>
-    </div>
+</div>
 
-    <div class="ls-grid">
-      <div class="ls-head"></div>
-      <div class="ls-head">01 &middot; Detect</div>
-      <div class="ls-head">02 &middot; Monitor</div>
-      <div class="ls-head">03 &middot; Investigate</div>
-
-      <div class="ls-ch">Messaging</div>
-      <div class="ls-detect" data-h="01 · Detect across all channels">
-        <span class="chip solid">Intelligent Alerts</span>
-        <span class="chip">Alarms</span>
-      </div>
-      <div class="ls-cell" data-h="02 · Monitor">
-        <span class="chip"><span class="gap"></span>Health Score</span>
-        <span class="chip">Delivery errors</span>
-        <span class="chip">Engagement</span>
-        <span class="chip">Trust &amp; Compliance</span>
-        <span class="chip">Risk &amp; Fraud</span>
-        <span class="chip">Latency &amp; Scale</span>
-        <span class="chip"><span class="gap"></span>Recommendations</span>
-        <span class="chip"><span class="gap"></span>Add-ons</span>
-        <span class="chip solid"><span class="ai"></span>AI assistant</span>
-      </div>
-      <div class="ls-cell" data-h="03 · Investigate">
-        <span class="chip">Message Logs</span>
-        <span class="chip">Message Details</span>
-        <span class="chip solid"><span class="ai"></span>AI assistant</span>
-      </div>
-
-      <div class="ls-ch">Email</div>
-      <div class="ls-cell" data-h="02 · Monitor">
-        <span class="chip"><span class="gap"></span>Health Score</span>
-        <span class="chip">Delivery errors</span>
-        <span class="chip">Audience Health</span>
-        <span class="chip">Content</span>
-        <span class="chip"><span class="gap"></span>Custom Report</span>
-      </div>
-      <div class="ls-cell" data-h="03 · Investigate">
-        <span class="chip">Email Logs</span>
-        <span class="chip">Email Details</span>
-      </div>
-
-      <div class="ls-ch">Voice</div>
-      <div class="ls-cell" data-h="02 · Monitor">
-        <span class="chip">Call Insights</span>
-        <span class="chip">Conference Insights</span>
-        <span class="chip">Subaccount Insights</span>
-        <span class="chip">Trust and Engagement</span>
-        <span class="chip"><span class="gap"></span>Conversational Replay</span>
-        <span class="chip solid"><span class="ai"></span>AI assistant</span>
-      </div>
-      <div class="ls-cell" data-h="03 · Investigate">
-        <span class="chip">Calls</span>
-        <span class="chip"><span class="gap"></span>Conversational Relay</span>
-        <span class="chip">Conference</span>
-        <span class="chip">Transcriptions</span>
-        <span class="chip">Recording</span>
-      </div>
-    </div>
-
-    <p class="ls-note">The red dots are where a capability existed on one channel and not the others. Mapping it this way is what turned <b>"we need better observability"</b> into a product-by-product decision: what to build, what to port across channels, and what each one does on the journey.</p>
+<!-- PROCESS -->
+<div class="content">
+  <div class="reveal">
+    <span class="section-tag is-method">03 · Process</span>
+    <h2>Audit first,<br>then <em>test the hierarchy</em></h2>
+    <p class="body">I started with an audit based on user anecdotes and recurring pain points that had never been prioritized. The goal was to map what had to be fixed before moving to One Console, so the team would not inherit those problems and could treat the migration as an opportunity. A workshop with the team turned that audit into four opportunity areas.</p>
+    <p class="body">Then I tested with customers, especially on information hierarchy, because I was simplifying the dashboards a lot. Where should each chart live? Testing moved several charts around, and it led me to align the Health Score on the overview with the tabs of Insights, so each subscore points to the tab that explains it.</p>
   </div>
+</div>
 
+<!-- OPPORTUNITIES -->
+<div class="content wide">
+  <div class="reveal">
+    <span class="section-tag is-decision">04 · Four opportunities</span>
+    <h2 style="max-width:620px">Before and after,<br><em>through four customers</em></h2>
+    <p class="body" style="max-width:680px;">Each opportunity is told through an illustrative persona based on research.</p>
+  </div>
+  <div class="opp4 reveal d1">
+    <div class="opp4-item"><div class="opp4-text">
+      <div class="opp4-k">Tabs IA · Marco, marketing specialist</div>
+      <h3>One tab per question,<br>not per feature</h3>
+      <p class="was"><b>Before.</b> Too many tabs, each built for a small function. Engagement data was spread across several of them, forcing extra navigation just to check how a campaign performed.</p>
+      <p class="now"><b>Now.</b> Everything related to engagement lives in one Engagement tab. CTR, conversion and interaction data in one place.</p>
+    </div><div class="opp4-img"><img src="insights-now-tabs.jpg" alt="New Messaging Insights tabs: Overview, Delivery and Errors, Engagement, Trust and Compliance, Risk and Fraud, Latency and Scale, with the Health Score and subscores"/></div></div>
+    <div class="opp4-item"><div class="opp4-text">
+      <div class="opp4-k">Filters · Priya, product manager</div>
+      <h3>Filters that remember<br>and make sense</h3>
+      <p class="was"><b>Before.</b> Filter options that did not apply to her view, no way to save them, a long form that hid the data, and a reload every time she picked one.</p>
+      <p class="now"><b>Now.</b> She saves filter sets and reuses them. Global filters apply everywhere, local filters adapt to each tab, and she only sees options that work for the current tab.</p>
+    </div><div class="opp4-img"><img src="insights-now-filters.jpg" alt="New filter row with an applied date range chip and quick filters for error code, messaging service, delivery status and country"/></div></div>
+    <div class="opp4-item"><div class="opp4-text">
+      <div class="opp4-k">Charts and navigation · James, support engineer</div>
+      <h3>Fewer charts,<br>and no lost context</h3>
+      <p class="was"><b>Before.</b> 18 different visuals on the Deliverability tab, many of them redundant. Clicking into a message log sent him to a new page and broke his flow.</p>
+      <p class="now"><b>Now.</b> A smaller, more purposeful set of charts with side by side comparisons, and the message list opens in context, so he can move between patterns and log details without losing his place.</p>
+    </div><div class="opp4-img"><img src="insights-now-charts.jpg" alt="Consolidated charts comparing incoming and outgoing messages with a breakdown selector and summary rates"/></div></div>
+    <div class="opp4-item"><div class="opp4-text">
+      <div class="opp4-k">Add-on awareness · Sophia, marketing manager</div>
+      <h3>The fix, where<br>the need shows up</h3>
+      <p class="was"><b>Before.</b> She did not know Twilio offered Engagement Suite or Compliance Toolkit. There was no path inside Insights to find them.</p>
+      <p class="now"><b>Now.</b> Banners show the relevant add-on in the context of her work: Engagement Suite on the Engagement tab, Compliance Toolkit on Trust and Compliance. Twilio gets an upsell, and the pattern was aligned across the design team.</p>
+    </div><div class="opp4-img"><img src="insights-now-addons.jpg" alt="In-context banners for Engagement Suite and Compliance Toolkit"/></div></div>
+  </div>
 </div>
 
 <!-- 3. DECISIONS -->
 <div class="content">
   <div class="reveal">
-    <span class="section-tag is-decision">03 · Key decisions</span>
+    <span class="section-tag is-decision">05 · Key decisions</span>
     <h2>The calls that<br><em>shaped the redesign</em></h2>
   </div>
   <div class="decisions reveal d1">
     <div class="decision"><span class="decision-n">01</span><div>
       <h3>A flexible platform, not a universal dashboard</h3>
-      <p>One shared structure for everyone, with filters that let each account build the view that matters to its use case. The journey sets the context; the customer decides what to focus on.</p>
+      <p><b>Alternative:</b> one universal dashboard with the same view for everyone. It would have been simpler to build, but it would have served nobody well. Instead, one shared structure for everyone, with filters that let each account build the view that matters to its use case. The journey sets the context; the customer decides what to focus on.</p>
     </div></div>
     <div class="decision"><span class="decision-n">02</span><div>
       <h3>Organize by journey, not by product</h3>
-      <p>Organizing the suite by product would have mirrored our org chart. Organizing it by journey mirrored what the customer is actually doing, so even the tab order follows how people investigate: Overview, Delivery, Engagement, Risk.</p>
+      <p><b>Alternative:</b> keep one tab per feature, as it was. Organizing the suite by product would have mirrored our org chart. Organizing it by journey mirrored what the customer is actually doing, so even the tab order follows how people investigate: Overview, Delivery, Engagement, Risk.</p>
     </div></div>
     <div class="decision"><span class="decision-n">03</span><div>
       <h3>Ship quick wins inside the migration</h3>
@@ -487,7 +469,12 @@
     </div></div>
     <div class="decision"><span class="decision-n">04</span><div>
       <h3>Put the fix where the problem shows up</h3>
-      <p>Customers kept describing problems that a Twilio add-on already solved, without knowing it existed. I placed tailored recommendations next to the score that exposes the need, so the need and the fix appear together instead of waiting on a sales call.</p>
+      <p><b>Alternative:</b> leave add-on discovery to sales conversations, as it was. Instead I placed the relevant add-on next to the data that exposes the need, so the need and the fix appear together.</p>
+    </div></div>
+    <div class="decision"><span class="decision-n">05</span><div>
+      <h3>Build the data viz pattern myself</h3>
+      <p>Every team was solving charts on its own. The design system team had not prioritized these components, and the way we were doing it was expensive and not the best experience. I first worked with what existed. In a later phase I proposed and created the full data viz pattern, with the design system team advising and approving along the way, and then shared it with the rest of the design team.</p>
+      <div class="tradeoff"><b>Trade-off:</b> more work on my side than designing one more set of charts for Insights, in exchange for one pattern every team could reuse instead of rebuilding it.</div>
     </div></div>
   </div>
 </div>
@@ -495,7 +482,7 @@
 <!-- 4. WHAT I DESIGNED -->
 <div class="content">
   <div class="reveal">
-    <span class="section-tag is-decision">04 · What I designed</span>
+    <span class="section-tag is-decision">06 · What I designed</span>
     <h2>Six dashboards,<br><em>one interaction model</em></h2>
     <p class="body">I redesigned the filtering system across six dashboards, introduced tailored recommendations, and simplified access to alerts. I also worked with several teams to bring the Health Score and alerts directly to Twilio's homepage, so customers see their status the moment they log in.</p>
   </div>
@@ -503,17 +490,6 @@
 <!-- ======================== -->
 <!-- PART 2: MESSAGING INSIGHTS -->
 <!-- ======================== -->
-
-<div class="product-header" style="margin-top:2px;">
-  <span class="ph-tag">7-day retrospective investigation</span>
-  <div class="ph-title">Messaging <em>Insights</em></div>
-  <p class="ph-desc">I redesigned six dashboards for monitoring and investigating, whether an alert fired or not.</p>
-  <div class="ph-pills">
-    <span class="ph-pill">Last 7 days</span>
-    <span class="ph-pill">6 dashboards</span>
-    <span class="ph-pill">Delivery · Engagement · Fraud · OTP · Scheduling · Links</span>
-  </div>
-</div>
 
 <div class="video-block">
   <span class="video-label">Prototype · Messaging Insights, six dashboards</span>
@@ -524,67 +500,8 @@
   </div>
 </div>
 
-<div class="split reveal">
-  <div class="split-img">
-    <img src="img-health-score.png" alt="Health Score: 5 subscores, weekly snapshot, with product recommendations in context"/>
-  </div>
-  <div class="split-text">
-    <span class="cap-badge">Overview · Health Score · Weekly retrospective</span>
-    <h3>A weekly diagnostic,<br><em>not a live monitor</em></h3>
-    <p>The Health Score is a retrospective, not a live monitor. Weekly, across five dimensions. I kept it separate from Intelligent Alerts on purpose.</p>
-    <p>Recommendations sit under each subscore, so <em>your fraud score is low</em> connects straight to the product that fixes it.</p>
-  </div>
-</div>
-
-<div class="split reverse reveal">
-  <div class="split-img">
-    <img src="insights-engagement.png" alt="Engagement dashboard: Sankey diagram, OTP conversion rates by country, Link Shortening CTR"/>
-  </div>
-  <div class="split-text">
-    <span class="cap-badge">Dashboard · Engagement</span>
-    <h3>Engagement data<br><em>that drives decisions</em></h3>
-    <p>OTP conversion, click-through and a Sankey of how delivered messages become outcomes. I rebuilt the hierarchy so the critical KPIs read first.</p>
-    <p>The Engagement Suite add-on shows up inline with real account data, so its value is visible without a sales call.</p>
-  </div>
-</div>
-
-<div class="split reveal">
-  <div class="split-img">
-    <img src="insights-risk-fraud.png" alt="Risk and Fraud dashboard: SMS Pumping Protection blocked attempts and estimated cost savings"/>
-  </div>
-  <div class="split-text">
-    <span class="cap-badge">Dashboard · Risk & Fraud</span>
-    <h3>Making protection<br><em>financially visible</em></h3>
-    <p>SMS Pumping Protection: attempts, savings, traffic. My call was to make the money explicit. <em>Your protection prevented $21,400 in SMS pumping spend</em> turns an invisible layer into a number someone can report upward.</p>
-  </div>
-</div>
-
 <!-- CRAFT SECTION -->
-<div class="content reveal">
-  <span class="section-tag is-decision">Design decisions that scaled</span>
-  <h2>Patterns built for<br><em>the whole org</em></h2>
-  <p class="body">Beyond the individual features, the Insights redesign produced design decisions that became standards across Twilio's broader design organization.</p>
-</div>
-
 <div class="content wide">
-  <div class="decisions-grid reveal">
-    <div class="decision-card">
-      <span class="decision-num">01</span>
-      <h4>Reusable chart interaction pattern</h4>
-      <p>I defined a chart component with hover tooltips, click to drill down and toggleable series. It was adopted across Twilio's design system, not just Insights.</p>
-    </div>
-    <div class="decision-card">
-      <span class="decision-num">02</span>
-      <h4>Filter system rebuild</h4>
-      <p>I rebuilt filtering across all six dashboards. Isolating a specific error went from six interactions to two, and filter state now survives tab navigation.</p>
-    </div>
-    <div class="decision-card">
-      <span class="decision-num">03</span>
-      <h4>Journey-aware tab order</h4>
-      <p>I reordered the tabs to match how engineers investigate: Overview, Delivery, Engagement, Risk. An order, not a product list.</p>
-    </div>
-  </div>
-
   <div class="zoom reveal">
   <div class="zoom-head">
     <span class="zoom-k">Up close</span>
@@ -614,7 +531,7 @@
 <div class="content wide">
   <div class="reveal">
     <h2 style="max-width:620px">AI as a layer,<br><em>not a destination</em></h2>
-    <p class="body" style="max-width:680px;">The AI assistant was defined as a team. My part was the surfaces it lives on: it opens next to the data the customer is already looking at, explains the error, and points to the product that fixes it.</p>
+    <p class="body" style="max-width:680px;">In a later phase, the AI assistant came into Insights. It was defined as a team, and my part was the surfaces it lives on: it opens next to the data the customer is already looking at, explains the error, and points to the product that fixes it.</p>
   </div>
   <div class="ida-grid reveal d1">
     <div class="ida-card">
@@ -626,21 +543,12 @@
       <div class="ida-card-text"><div class="ida-card-label">Message Details · AI panel open</div><p class="ida-card-desc">It explains the error, here 30007 carrier filtered, with its sources and the product that solves it.</p></div>
     </div>
   </div>
-  <div class="ida-principle reveal d1">
-    <div class="ida-principle-dot"></div>
-    <div>
-      <div class="ida-principle-title">Design principle: AI as a layer, not a destination</div>
-      <p class="ida-principle-desc">I made every entry point contextual: it already knows which message, which error, which account. Less a chatbot, more a colleague who read the logs before you walked over.</p>
-    </div>
-  </div>
-
-
 </div>
 
 <!-- 5. OUTCOMES -->
 <div class="content">
   <div class="results-box reveal">
-    <span class="section-tag is-outcome">05 · Outcomes</span>
+    <span class="section-tag is-outcome">07 · Outcomes</span>
     <h2>Less digging,<br><em>faster answers</em></h2>
     <div class="results-row" style="margin:28px 0 28px;">
       <div class="result-card"><span class="result-num">6 → 2</span><span class="result-label">Interactions to isolate an error</span></div>
@@ -649,7 +557,8 @@
     </div>
     <div class="results-grid">
       <div class="result-item"><div class="result-text"><h4>A shared journey</h4><p>Messaging, Email, Voice and Workbench used the same steps to plan what to build next.</p></div></div>
-      <div class="result-item"><div class="result-text"><h4>A chart pattern for the org</h4><p>The chart interaction pattern I defined was adopted across Twilio's design system.</p></div></div>
+      <div class="result-item"><div class="result-text"><h4>A data viz pattern for the org</h4><p>Built with the design system team and adopted across Twilio's design team.</p></div></div>
+      <div class="result-item"><div class="result-text"><h4>An upsell pattern</h4><p>In-context add-on banners, aligned across the design team.</p></div></div>
     </div>
   </div>
   <div class="pull-quote reveal">
@@ -661,7 +570,7 @@
 <!-- 6. LEARNING -->
 <div class="content">
   <div class="reveal">
-    <span class="section-tag is-constraint">06 · What I learned</span>
+    <span class="section-tag is-constraint">08 · What I learned</span>
     <h2>Set the patterns<br><em>early</em></h2>
     <p class="body">This project taught me the importance of establishing reusable design patterns early. Six dashboards built on one filter model and one chart pattern meant less design debt, less rework and lower implementation cost, and the pattern kept paying off after it left Insights and was adopted across the design org.</p>
   </div>
