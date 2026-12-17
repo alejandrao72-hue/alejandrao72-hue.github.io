@@ -16,10 +16,11 @@
   <meta name="twitter:title" content="Messaging Insights · Twilio · Alejandra Osorio"/>
   <meta name="twitter:description" content="A flexible observability platform used by 35K+ Twilio accounts every quarter. Isolating an error went from six interactions to two, and average troubleshooting time dropped by 30 minutes."/>
   <meta name="twitter:image" content="https://aleosoriodesign.com/IDA.png"/>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2');}
+@font-face{font-family:'Inter Tight';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-italic.woff2) format('woff2');}
+</style>
   <style>
     :root {
       --gold:#0E0E0E; --gold-dark:#000000; --gold-light:#E7E7E2;
@@ -444,8 +445,8 @@
     <p>A walk through the six dashboards: the Health Score on the overview, delivery, engagement, trust and compliance, and latency, all on the same filters and chart pattern.</p>
   </div>
   <div class="video-wrap">
-    <video autoplay muted loop playsinline controls preload="auto">
-      <source src="insights-prototype.mp4" type="video/mp4">
+    <video autoplay muted loop playsinline controls preload="metadata" poster="insights-prototype-poster.webp">
+      <source src="insights-prototype.mp4?v=4" type="video/mp4">
     </video>
   </div>
 </div>
@@ -457,10 +458,10 @@
     <h2 style="max-width:620px">Messaging Insights<br><em>in One Console</em></h2>
     <p class="body" style="max-width:680px;">Six dashboards on one interaction model, with the Health Score as the entry point.</p>
   </div>
-  <figure class="show-main reveal d1"><img src="insights-showcase-overview.jpg?v=3" alt="Messaging Insights overview: Health Score with subscores for sent rate, compliance, fraud, latency and engagement, and top issues with recommended actions"/><figcaption>Overview · Health Score, subscores and top issues with a recommended action for each</figcaption></figure>
+  <figure class="show-main reveal d1"><img decoding="async" loading="lazy" src="insights-showcase-overview.webp" alt="Messaging Insights overview: Health Score with subscores for sent rate, compliance, fraud, latency and engagement, and top issues with recommended actions"/><figcaption>Overview · Health Score, subscores and top issues with a recommended action for each</figcaption></figure>
   <div class="show-pair reveal d1">
-    <figure><img src="insights-showcase-engagement.jpg?v=3" alt="Engagement dashboard with a Sankey of delivered messages, link shortening and OTP conversion"/><figcaption>Engagement · from delivered to converted</figcaption></figure>
-    <figure><img src="insights-showcase-risk.jpg?v=3" alt="Risk and Fraud dashboard with SMS Pumping Protection savings and blocked attempts"/><figcaption>Risk and Fraud · protection shown as money saved</figcaption></figure>
+    <figure><img decoding="async" loading="lazy" src="insights-showcase-engagement.webp" alt="Engagement dashboard with a Sankey of delivered messages, link shortening and OTP conversion"/><figcaption>Engagement · from delivered to converted</figcaption></figure>
+    <figure><img decoding="async" loading="lazy" src="insights-showcase-risk.webp" alt="Risk and Fraud dashboard with SMS Pumping Protection savings and blocked attempts"/><figcaption>Risk and Fraud · protection shown as money saved</figcaption></figure>
   </div>
 </div>
 
@@ -493,7 +494,7 @@
   </div>
 
 
-  <figure class="before-shot reveal d1"><span class="ba-tag">Before</span><img src="insights-before-charts.jpg" alt="The previous Delivery and Errors tab: one long chart with a list of error codes as series and a separate filter area"/><figcaption>The previous Delivery & Errors tab. 18 visuals on one tab, and every message log opened on a new page.</figcaption></figure>
+  <figure class="before-shot reveal d1"><span class="ba-tag">Before</span><img decoding="async" loading="lazy" src="insights-before-charts.webp" alt="The previous Delivery and Errors tab: one long chart with a list of error codes as series and a separate filter area"/><figcaption>The previous Delivery & Errors tab. 18 visuals on one tab, and every message log opened on a new page.</figcaption></figure>
 </div>
 
 <!-- 2. INSIGHT -->
@@ -540,7 +541,7 @@
     <p class="body">I started with an audit based on user anecdotes and recurring pain points that had never been prioritized. The goal was to map what had to be fixed before moving to One Console, so the team would not inherit those problems and could treat the migration as an opportunity. A workshop with the team turned that audit into four opportunity areas.</p>
     <p class="body">Then I tested with customers, especially on information hierarchy, because I was simplifying the dashboards a lot. Where should each chart live? Testing moved several charts around, and it led me to align the Health Score on the overview with the tabs of Insights, so each subscore points to the tab that explains it.</p>
   </div>
-  <figure class="before-shot reveal d1"><img src="insights-workshop.jpg" alt="Workshop board grouping pain points into UI and navigation, tabs information architecture, data viz consistency, filters, overview and the AI assistant"/><figcaption>The audit workshop: pain points grouped into the areas that became the four opportunities.</figcaption></figure>
+  <figure class="before-shot reveal d1"><img decoding="async" loading="lazy" src="insights-workshop.webp" alt="Workshop board grouping pain points into UI and navigation, tabs information architecture, data viz consistency, filters, overview and the AI assistant"/><figcaption>The audit workshop: pain points grouped into the areas that became the four opportunities.</figcaption></figure>
 </div>
 
 <!-- OPPORTUNITIES -->
@@ -557,28 +558,28 @@
       <p class="opp4-ctx">Marco, a marketing specialist, wants to see quickly how his latest campaigns are doing: OTP conversion and link click-through.</p>
       <p class="was"><b>Before.</b> Too many tabs, each built for a small function. Engagement data was spread across several of them, forcing extra navigation just to check how a campaign performed.</p>
       <p class="now"><b>Now.</b> Everything related to engagement lives in one Engagement tab. CTR, conversion and interaction data in one place.</p>
-    </div><div class="opp4-img"><img src="insights-now-tabs.png?v=3" alt="New Messaging Insights tabs: Overview, Delivery and Errors, Engagement, Trust and Compliance, Risk and Fraud, Latency and Scale, with the Health Score and subscores"/></div></div>
+    </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-now-tabs.webp" alt="New Messaging Insights tabs: Overview, Delivery and Errors, Engagement, Trust and Compliance, Risk and Fraud, Latency and Scale, with the Health Score and subscores"/></div></div>
     <div class="opp4-item"><div class="opp4-text">
       <div class="opp4-k">Filters</div>
       <h3>Filters that remember<br>and make sense</h3>
       <p class="opp4-ctx">Priya, a product manager, checks SMS delivery in Brazil for one short code over the last 7 days. She does it every Monday morning.</p>
       <p class="was"><b>Before.</b> Filter options that did not apply to her view, no way to save them, a long form that hid the data, and a reload every time she picked one.</p>
       <p class="now"><b>Now.</b> She saves filter sets and reuses them. Global filters apply everywhere, local filters adapt to each tab, and she only sees options that work for the current tab.</p>
-    </div><div class="opp4-img"><img src="insights-now-filters.png?v=3" alt="New filter row with an applied date range chip, quick filters and the delivery status popover"/><img class="sub" src="insights-now-filterset.png?v=3" alt="Save Filter Set dialog with name, description and set as default"/></div></div>
+    </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-now-filters.webp" alt="New filter row with an applied date range chip, quick filters and the delivery status popover"/><img decoding="async" loading="lazy" class="sub" src="insights-now-filterset.webp" alt="Save Filter Set dialog with name, description and set as default"/></div></div>
     <div class="opp4-item"><div class="opp4-text">
       <div class="opp4-k">Charts and navigation</div>
       <h3>Fewer charts,<br>and no lost context</h3>
       <p class="opp4-ctx">James, a technical support engineer, investigates delivery issues across carriers, for inbound and outbound messages.</p>
       <p class="was"><b>Before.</b> 18 different visuals on the Deliverability tab, many of them redundant. Clicking into a message log sent him to a new page and broke his flow.</p>
       <p class="now"><b>Now.</b> A smaller, more purposeful set of charts with side by side comparisons, and the message list opens in context, so he can move between patterns and log details without losing his place.</p>
-    </div><div class="opp4-img"><video class="opp4-video" autoplay muted loop playsinline preload="auto" poster="insights-charts-flow.jpg?v=3" aria-label="Hovering a point on the chart and opening the list of messages in context"><source src="insights-charts-flow.mp4?v=3" type="video/mp4"></video></div></div>
+    </div><div class="opp4-img"><video class="opp4-video" data-autoplay muted loop playsinline preload="none" poster="insights-charts-flow.webp" aria-label="Hovering a point on the chart and opening the list of messages in context"><source src="insights-charts-flow.mp4?v=3" type="video/mp4"></video></div></div>
     <div class="opp4-item"><div class="opp4-text">
       <div class="opp4-k">Add-on awareness</div>
       <h3>The fix, where<br>the need shows up</h3>
       <p class="opp4-ctx">Sophia, a marketing manager, is looking for new ways to improve campaign performance.</p>
       <p class="was"><b>Before.</b> She did not know Twilio offered Engagement Suite or Compliance Toolkit. There was no path inside Insights to find them.</p>
       <p class="now"><b>Now.</b> Banners show the relevant add-on in the context of her work: Engagement Suite on the Engagement tab, Compliance Toolkit on Trust and Compliance. Twilio gets an upsell, and the pattern was aligned across the design team.</p>
-    </div><div class="opp4-img"><img src="insights-now-engagement-suite.png" alt="In-context banner for Engagement Suite on the Engagement tab"/><img src="insights-now-compliance-toolkit.png?v=3" alt="In-context banner for Compliance Toolkit on the Trust and Compliance tab"/></div></div>
+    </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-now-engagement-suite.webp" alt="In-context banner for Engagement Suite on the Engagement tab"/><img decoding="async" loading="lazy" src="insights-now-compliance-toolkit.webp" alt="In-context banner for Compliance Toolkit on the Trust and Compliance tab"/></div></div>
   </div>
 </div>
 
@@ -629,11 +630,11 @@
   </div>
   <div class="ida-grid reveal d1">
     <div class="ida-card">
-      <div class="ida-card-img"><img src="IDA.png?v=3" alt="Messaging Insights dashboard with the AI assistant panel open"/></div>
+      <div class="ida-card-img"><img decoding="async" loading="lazy" src="IDA.webp" alt="Messaging Insights dashboard with the AI assistant panel open"/></div>
       <div class="ida-card-text"><div class="ida-card-label">Messaging Insights · AI panel open</div><p class="ida-card-desc">It identifies the impacted number, carrier and error pattern without the customer typing a query.</p></div>
     </div>
     <div class="ida-card">
-      <div class="ida-card-img"><img src="Message Details2.png?v=3" alt="Message Details with the AI assistant explaining error 30007"/></div>
+      <div class="ida-card-img"><img decoding="async" loading="lazy" src="Message-Details2.webp" alt="Message Details with the AI assistant explaining error 30007"/></div>
       <div class="ida-card-text"><div class="ida-card-label">Message Details · AI panel open</div><p class="ida-card-desc">It explains the error, here 30007 carrier filtered, with its sources and the product that solves it.</p></div>
     </div>
   </div>
@@ -687,10 +688,10 @@
   </div>
   <div class="dv-grid reveal d1">
     <div class="dv-col">
-      <figure><div class="dv-frame"><img src="dataviz-anatomy.jpg" alt="Chart anatomy: header with title and metadata, filter dropdowns and a button group, a vertical legend of up to ten series, the chart slot and an optional recommendation callout"/></div><figcaption>Anatomy · header, actions, legend (up to 10 series, then Show more), chart slot and an optional callout</figcaption></figure>
-      <figure><div class="dv-frame"><img src="dataviz-usecase.jpg" alt="The pattern in use: a stacked bar chart of opt-out, opt-in and help keyword responses over 14 days"/></div><figcaption>In use · keyword responses over 14 days</figcaption></figure>
+      <figure><div class="dv-frame"><img decoding="async" loading="lazy" src="dataviz-anatomy.webp" alt="Chart anatomy: header with title and metadata, filter dropdowns and a button group, a vertical legend of up to ten series, the chart slot and an optional recommendation callout"/></div><figcaption>Anatomy · header, actions, legend (up to 10 series, then Show more), chart slot and an optional callout</figcaption></figure>
+      <figure><div class="dv-frame"><img decoding="async" loading="lazy" src="dataviz-usecase.webp" alt="The pattern in use: a stacked bar chart of opt-out, opt-in and help keyword responses over 14 days"/></div><figcaption>In use · keyword responses over 14 days</figcaption></figure>
     </div>
-    <figure class="dv-side"><div class="dv-frame"><img src="dataviz-page.jpg" alt="Data viz page template: page header, tabs, global filters, a grid of half width charts and a full width chart with legend and callout"/></div><figcaption>Page template · half and full width charts on one grid</figcaption></figure>
+    <figure class="dv-side"><div class="dv-frame"><img decoding="async" loading="lazy" src="dataviz-page.webp" alt="Data viz page template: page header, tabs, global filters, a grid of half width charts and a full width chart with legend and callout"/></div><figcaption>Page template · half and full width charts on one grid</figcaption></figure>
   </div>
 </div>
 
@@ -710,6 +711,10 @@
   });
   const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.08});
   document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+<script>
+(function(){var v=document.querySelectorAll('video[data-autoplay]');if(!('IntersectionObserver' in window)){v.forEach(function(e){e.play()});return}
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play().catch(function(){})}else{e.target.pause()}})},{rootMargin:'200px'});v.forEach(function(e){o.observe(e)})})();
 </script>
 </body>
 </html>

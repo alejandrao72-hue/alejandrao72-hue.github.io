@@ -16,10 +16,11 @@
   <meta name="twitter:title" content="Live Commerce, zero to pilot · Mercado Libre · Alejandra Osorio"/>
   <meta name="twitter:description" content="Live video shopping for Latin America's largest marketplace: interaction rules for stream, product shelf, chat and checkout on one screen, scoped into three MVP versions so engineering could ship incrementally."/>
   <meta name="twitter:image" content="https://aleosoriodesign.com/Pantalla_inicial.png"/>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2');}
+@font-face{font-family:'Inter Tight';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-italic.woff2) format('woff2');}
+</style>
   <style>
     :root {
       --gold:#0E0E0E; --gold-dark:#000000; --gold-light:#E7E7E2;
@@ -344,7 +345,7 @@
     <p class="body" style="max-width:640px">I split the screen into four zones: header, 16:9 video, product carousel and a chat that scrolls behind it. Everything hides on tap so the video can take the screen.</p>
   </div>
   <div class="full-img reveal d1">
-    <img src="Pantalla_inicial.png" alt="Live screen anatomy: header, video, product shelf, and chat zones"/>
+    <img decoding="async" loading="lazy" src="Pantalla_inicial.webp" alt="Live screen anatomy: header, video, product shelf, and chat zones"/>
     <p class="img-caption">Live screen · Initial state: 4 interaction zones with on-tap hide behavior</p>
   </div>
 </div>
@@ -352,7 +353,7 @@
 <!-- PRODUCT CARDS SPLIT -->
 <div class="split reveal">
   <div class="split-img">
-    <img src="Product_cards.png" alt="Product card states: highlighted pill, highlighted, and plain variants"/>
+    <img decoding="async" loading="lazy" src="Product_cards.webp" alt="Product card states: highlighted pill, highlighted, and plain variants"/>
   </div>
   <div class="split-text">
     <span class="cap-badge">Component design · Product cards</span>
@@ -370,7 +371,7 @@
     <p class="body" style="max-width:640px">I explored two entry models and recommended B: products start hidden and enter one at a time, shifting right as the next is featured.</p>
   </div>
   <div class="full-img reveal d1">
-    <img src="Presentacio_n_de_productos_1_a_1_op3.png" alt="Product presentation flow: 4 states showing how products enter and shift in the carousel"/>
+    <img decoding="async" loading="lazy" src="Presentacio_n_de_productos_1_a_1_op3.webp" alt="Product presentation flow: 4 states showing how products enter and shift in the carousel"/>
     <p class="img-caption">Product presentation · Option B: 4 stages of product entry and carousel progression</p>
   </div>
 </div>
@@ -378,7 +379,7 @@
 <!-- PURCHASE FLOW SPLIT -->
 <div class="split reverse reveal">
   <div class="split-img">
-    <img src="Flow_1.png" alt="Purchase flow 0.5: from live stream to product detail to checkout confirmation"/>
+    <img decoding="async" loading="lazy" src="Flow_1.webp" alt="Purchase flow 0.5: from live stream to product detail to checkout confirmation"/>
   </div>
   <div class="split-text">
     <span class="cap-badge">User flow · Purchase during stream</span>
@@ -391,7 +392,7 @@
 <!-- STREAM END STATE SPLIT -->
 <div class="split reveal">
   <div class="split-img">
-    <img src="Flow_4.png" alt="Stream ended flow: vivo finalizado screen with product shelf and navigation to home"/>
+    <img decoding="async" loading="lazy" src="Flow_4.webp" alt="Stream ended flow: vivo finalizado screen with product shelf and navigation to home"/>
   </div>
   <div class="split-text">
     <span class="cap-badge">Screen state · Stream ended</span>
@@ -409,7 +410,7 @@
     <p class="body" style="max-width:640px">I drew three versions of the end screen, from the ideal down to MVPs that could ship sooner without losing the sale.</p>
   </div>
   <div class="full-img reveal d1">
-    <img src="Pantalla_vivo_finalizado.png" alt="Vivo finalizado: three versions: ideal, MVP 0.2, and MVP 0.1"/>
+    <img decoding="async" loading="lazy" src="Pantalla_vivo_finalizado.webp" alt="Vivo finalizado: three versions: ideal, MVP 0.2, and MVP 0.1"/>
     <p class="img-caption">Post-stream screen · Ideal design → MVP 0.2 → MVP 0.1</p>
   </div>
 </div>

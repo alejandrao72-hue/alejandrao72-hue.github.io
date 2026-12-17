@@ -12,9 +12,11 @@
   <meta property="og:description" content="Redesigning the Zubale wallet so gig workers could understand what they were paid and trace it back to their work. Discovery, four releases and validation with 10 workers in Colombia and Mexico."/>
   <meta property="og:image" content="https://aleosoriodesign.com/wallet-prototypes.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2');}
+@font-face{font-family:'Inter Tight';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-italic.woff2) format('woff2');}
+</style>
   <style>
     :root {
       --gold:#0E0E0E; --gold-dark:#000000; --gold-light:#E7E7E2;
@@ -272,7 +274,7 @@
 </div>
 
 <div class="split reveal">
-  <div class="split-img contain"><img src="wallet-before.jpg" alt="A worker's handwritten notebook tracking orders next to the original Zubale wallet screen"/></div>
+  <div class="split-img contain"><img decoding="async" loading="lazy" src="wallet-before.webp" alt="A worker's handwritten notebook tracking orders next to the original Zubale wallet screen"/></div>
   <div class="split-text">
     <span class="cap-badge">Before · Expert review</span>
     <h3>The real wallet<br>was <em>on paper</em></h3>
@@ -313,7 +315,7 @@
     <p class="body" style="max-width:680px">Not every story needed the same effort. The first two releases were quick wins: earnings grouped by day, a transfer history separate from earnings, clearer hierarchy, and an informative banner for financial tips and support. The heavier work, linking every payment to the task behind it, was planned as its own release.</p>
   </div>
   <div class="full-img reveal d1">
-    <img src="wallet-releases-1-2.jpg?v=3" alt="Releases 1 and 2: wallet home with balance and earnings per day, movements list, daily earnings detail and the informative banner"/>
+    <img decoding="async" loading="lazy" src="wallet-releases-1-2.webp" alt="Releases 1 and 2: wallet home with balance and earnings per day, movements list, daily earnings detail and the informative banner"/>
     <p class="img-caption">Releases 1 and 2 · earnings per day, transfer history and informative banner</p>
   </div>
 </div>
@@ -322,12 +324,12 @@
   <span class="section-tag is-decision">Release 3</span>
   <h2>Every payment, back<br>to <em>its task</em></h2>
   <p class="body">A granular detail per day and per task, with different cards for automatic payments, manual payments, bonuses, refunds and withdrawals, adapted to how each country calculates pay.</p>
-  <img src="wallet-release-3.jpg" alt="Release 3 flow: from daily earnings to task level payment detail, with card types per country"/>
+  <img decoding="async" loading="lazy" src="wallet-release-3.webp" alt="Release 3 flow: from daily earnings to task level payment detail, with card types per country"/>
 </div>
 
 <div class="content wide">
   <div class="full-img reveal">
-    <img src="wallet-release-4.jpg?v=3" alt="Release 4: account history date filter with a calendar picker"/>
+    <img decoding="async" loading="lazy" src="wallet-release-4.webp" alt="Release 4: account history date filter with a calendar picker"/>
     <p class="img-caption">Release 4 · account history date filter</p>
   </div>
 </div>
@@ -352,7 +354,7 @@
 </div>
 
 <div class="split reverse reveal">
-  <div class="split-img contain"><img src="wallet-validation.jpg?v=3" alt="Tested movements screen next to the action items that came out of usability testing"/></div>
+  <div class="split-img contain"><img decoding="async" loading="lazy" src="wallet-validation.webp" alt="Tested movements screen next to the action items that came out of usability testing"/></div>
   <div class="split-text">
     <span class="cap-badge">Iteration · Action items</span>
     <h3>Small fixes,<br><em>straight from testing</em></h3>
