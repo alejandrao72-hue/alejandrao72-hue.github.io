@@ -84,6 +84,21 @@
     .ph-pill{font-size:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.62);padding:4px 14px;border-radius:100px;}
 
     /* VIDEO */
+    .journey-embed{background:#08080a;padding:56px 32px 40px;}
+    .je-head{max-width:1376px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;}
+    .je-head h2{color:#fff;font-size:clamp(30px,3.6vw,48px);font-weight:600;letter-spacing:-1px;line-height:1.05;margin:6px 0 10px;}
+    .je-head h2 em{color:#fff;}
+    .je-head p{color:rgba(255,255,255,.65);font-size:17px;line-height:1.55;max-width:640px;}
+    .je-exp{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:100px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:600 14px/1 var(--sans);cursor:pointer;transition:background .2s;}
+    .je-exp:hover{background:rgba(255,255,255,.1);}
+    .je-exp:focus-visible{outline:3px solid var(--blue);outline-offset:3px;}
+    .je-frame{max-width:1376px;margin:0 auto;height:min(840px,calc(100vh - 96px));min-height:640px;border-radius:16px;overflow:hidden;background:#F2F2EF;box-shadow:0 24px 80px rgba(0,0,0,.6);}
+    .je-frame iframe{display:block;width:100%;height:100%;border:0;}
+    .je-frame:fullscreen{max-width:none;height:100vh;border-radius:0;}
+    .je-mobile{display:none;}
+    .je-mobile img{width:100%;display:block;border-radius:12px;}
+    .je-mobile p{color:rgba(255,255,255,.55);font-size:13px;margin-top:12px;}
+    @media(max-width:900px){.journey-embed{padding:36px 20px;}.je-head{display:block;}.je-exp,.je-frame{display:none;}.je-mobile{display:block;}}
     .video-block{background:#08080a;padding:48px 56px;}
     .video-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F22F46;margin-bottom:12px;display:block;}
     .video-wrap{border-radius:14px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.7);max-width:1000px;}
@@ -353,19 +368,20 @@
   </div>
 </div>
 
-<!-- FLOW FIRST -->
-<div class="video-block">
-  <div class="video-head">
-    <span class="video-label">Watch the flow · 20 seconds</span>
-    <h2>From anomaly <em>to root cause</em></h2>
-    <p>The alerts summary, what to review first, and the alert detail with the error against its dynamic threshold.</p>
+<!-- INTERACTIVE JOURNEY (embedded) -->
+<div class="journey-embed">
+  <div class="je-head">
+    <div>
+      <span class="video-label">Interactive prototype</span>
+      <h2>Follow the alert, <em>step by step</em></h2>
+      <p>Alex, an engineering manager, and Jordan, the engineer on call, go from an alert email to the root cause. Click through it right here.</p>
+    </div>
+    <button class="je-exp" id="jeExp" type="button" aria-label="Open the prototype in full screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Full screen</button>
   </div>
-  <div class="video-wrap">
-    <video autoplay muted loop playsinline controls preload="metadata" poster="alerts-prototype-poster.webp">
-      <source src="alerts-prototype.mp4?v=4" type="video/mp4">
-    </video>
-  </div>
+  <div class="je-frame" id="jeFrame"><iframe src="prototype-alerts.html?embed=1" title="Intelligent Alerts interactive prototype" loading="lazy"></iframe></div>
+  <div class="je-mobile"><img src="alerts-v2-journey.webp" alt="Interactive prototype: the alert email and the Messaging Insights overview" loading="lazy"><p>Open this page on a computer to walk through the journey.</p></div>
 </div>
+
 
 <!-- 1. PROBLEM -->
 <div class="content">
@@ -506,6 +522,11 @@
   });
   const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.08});
   document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+<script>
+(function(){var b=document.getElementById('jeExp'),f=document.getElementById('jeFrame');if(!b||!f) return;
+  window.addEventListener('message',function(e){if(e.data&&e.data.type==='proto-wheel'&&!document.fullscreenElement) window.scrollBy(0,e.data.dy);});
+  b.addEventListener('click',function(){if(f.requestFullscreen) f.requestFullscreen();else if(f.webkitRequestFullscreen) f.webkitRequestFullscreen();});})();
 </script>
 </body>
 </html>

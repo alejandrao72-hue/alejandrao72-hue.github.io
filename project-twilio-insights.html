@@ -375,6 +375,13 @@
     .video-block .video-wrap{max-width:1100px;margin:0 auto;}
     .video-block{padding:64px 56px 72px;}
     .before-shot{margin:32px 0 0;}
+    .content.problem{max-width:1240px;}
+    .prob-grid{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:56px;align-items:center;}
+    .prob-grid .before-shot{margin:0;}
+    .content.problem .insight-grid{margin-top:48px;grid-template-columns:repeat(4,1fr);}
+    @media(max-width:1100px){.content.problem .insight-grid{grid-template-columns:1fr 1fr;}}
+    @media(max-width:640px){.content.problem .insight-grid{grid-template-columns:1fr;}}
+    @media(max-width:900px){.prob-grid{grid-template-columns:1fr;gap:28px;}}
     .before-shot img{width:100%;display:block;border-radius:12px;border:1px solid rgba(14,14,14,0.1);background:#fff;}
     .before-shot figcaption{font-size:13px;color:var(--muted);margin-top:10px;}
     .ba-tag{display:inline-block;margin-bottom:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#E4E4E0;color:#0E0E0E;padding:5px 10px;border-radius:100px;}
@@ -491,10 +498,10 @@
       <p class="proto-note">Screens rebuilt from my final designs, live today in the Twilio Console. The AI assistant keeps its original design. Data is illustrative.</p>
     </div>
     <figure class="proto-fig" data-proto="maya">
-      <img decoding="async" src="insights-v2-email.webp" alt="Maya’s weekly Health Score email: 71, Fair, down 12 points, with Compliance as the biggest change"/>
+      <img decoding="async" src="insights-v2-email.webp" srcset="insights-v2-email-1280.webp 1280w, insights-v2-email.webp 2560w" sizes="(max-width: 900px) 92vw, 940px" alt="Maya’s weekly Health Score email: 71, Fair, down 12 points, with Compliance as the biggest change"/>
       <button class="proto-start" data-proto="maya" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Start the journey</button>
     </figure>
-    <div class="proto-mobile"><img src="insights-v2-email.webp" alt="Maya’s weekly Health Score email: 71, Fair, down 12 points" style="width:100%;border-radius:12px;display:block"><p class="proto-note">Open this page on a computer to try the interactive journeys.</p></div>
+    <div class="proto-mobile"><img src="insights-v2-email.webp" srcset="insights-v2-email-1280.webp 1280w, insights-v2-email.webp 2560w" sizes="(max-width: 900px) 92vw, 940px" alt="Maya’s weekly Health Score email: 71, Fair, down 12 points" style="width:100%;border-radius:12px;display:block"><p class="proto-note">Open this page on a computer to try the interactive journeys.</p></div>
   </div>
 </div>
 
@@ -506,22 +513,25 @@
     <h2>Messaging Insights<br><em>in One Console</em></h2>
     <p class="body">Six dashboards on one interaction model, with the Health Score as the entry point.</p>
   </div>
-  <figure class="show-main reveal d1"><img decoding="async" loading="lazy" src="insights-v2-overview.webp" alt="Messaging Insights overview: Health Score with subscores for sent rate, compliance, fraud, latency and engagement, and top issues with recommended actions"/><figcaption>Overview · Health Score, subscores and top issues with a recommended action for each</figcaption></figure>
+  <figure class="show-main reveal d1"><img decoding="async" loading="lazy" src="insights-v2-overview.webp" srcset="insights-v2-overview-1280.webp 1280w, insights-v2-overview.webp 2560w" sizes="(max-width: 900px) 92vw, 940px" alt="Messaging Insights overview: Health Score with subscores for sent rate, compliance, fraud, latency and engagement, and top issues with recommended actions"/><figcaption>Overview · Health Score, subscores and top issues with a recommended action for each</figcaption></figure>
   </div>
   <div class="show-pair reveal d1">
-    <figure><img decoding="async" loading="lazy" src="insights-v2-engagement.webp" alt="Engagement dashboard with a Sankey of delivered messages, link shortening and OTP conversion"/><figcaption>Engagement · from delivered to converted</figcaption></figure>
-    <figure><img decoding="async" loading="lazy" src="insights-v2-risk.webp" alt="Risk and Fraud dashboard with SMS Pumping Protection savings and blocked messages"/><figcaption>Risk and Fraud · protection shown as money saved</figcaption></figure>
+    <figure><img decoding="async" loading="lazy" src="insights-v2-engagement.webp" srcset="insights-v2-engagement-1280.webp 1280w, insights-v2-engagement.webp 2560w" sizes="(max-width: 900px) 92vw, 680px" alt="Engagement dashboard with a Sankey of delivered messages, link shortening and OTP conversion"/><figcaption>Engagement · from delivered to converted</figcaption></figure>
+    <figure><img decoding="async" loading="lazy" src="insights-v2-risk.webp" srcset="insights-v2-risk-1280.webp 1280w, insights-v2-risk.webp 2560w" sizes="(max-width: 900px) 92vw, 680px" alt="Risk and Fraud dashboard with SMS Pumping Protection savings and blocked messages"/><figcaption>Risk and Fraud · protection shown as money saved</figcaption></figure>
   </div>
 </div>
 
 <!-- 1. PROBLEM -->
-<div class="content">
+<div class="content problem">
+  <div class="prob-grid">
   <div class="reveal">
     <span class="section-tag is-problem">01 · The problem</span>
     <h2>Twilio customers were<br><em>flying blind</em></h2>
     <p class="body">Twilio carries billions of messages across SMS, email and WhatsApp. When a carrier starts filtering, every minute without visibility means failed OTPs and lost revenue for the customer.</p>
     <p class="body"><strong>The ask</strong> was to bring Messaging Insights into One Console, Twilio's new unified console, with the same functionality. <strong>The opportunity I saw</strong> was to not just move it, but use the migration to fix the friction customers had been living with.</p>
     <p class="body">It mattered to Twilio for two reasons. The faster a customer can solve a delivery problem on their own, the less it impacts their campaigns. And Twilio had add-ons like Engagement Suite and Compliance Toolkit that solved many of these problems, but customers did not know they existed, which meant revenue left on the table.</p>
+  </div>
+  <figure class="before-shot reveal d1"><span class="ba-tag">Before</span><img decoding="async" loading="lazy" src="insights-before-charts.webp" alt="The previous Delivery and Errors tab: one long chart with a list of error codes as series and a separate filter area"/><figcaption>The previous Delivery & Errors tab. 18 visuals on one tab, and every message log opened on a new page.</figcaption></figure>
   </div>
   <div class="insight-grid reveal">
     <div class="insight-card">
@@ -541,9 +551,6 @@
       <blockquote>"She must check each market's sub-account individually, which is complex and time-consuming across their numerous markets."</blockquote>
     </div>
   </div>
-
-
-  <figure class="before-shot reveal d1"><span class="ba-tag">Before</span><img decoding="async" loading="lazy" src="insights-before-charts.webp" alt="The previous Delivery and Errors tab: one long chart with a list of error codes as series and a separate filter area"/><figcaption>The previous Delivery & Errors tab. 18 visuals on one tab, and every message log opened on a new page.</figcaption></figure>
 </div>
 
 <!-- 2. INSIGHT -->
@@ -607,28 +614,28 @@
       <div class="opp4-ba"><div class="ba-b"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><small>Before</small>Data split across tabs</span></div><div class="ba-n"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><small>Now</small>One Engagement tab</span></div></div>
       <div class="opp4-k2">One tab per question, not per feature</div>
       <button class="opp4-go" data-proto="marco" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Follow Marco’s journey <small>1 min</small></button>
-    </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-v2-engagement.webp" alt="Engagement tab: Engagement Suite banner and the Engagement performance flow from delivered to links resolved and OTP converted"/></div></div>
+    </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-v2-engagement.webp" srcset="insights-v2-engagement-1280.webp 1280w, insights-v2-engagement.webp 2560w" sizes="(max-width: 900px) 92vw, 680px" alt="Engagement tab: Engagement Suite banner and the Engagement performance flow from delivered to links resolved and OTP converted"/></div></div>
     <div class="opp4-item"><div class="opp4-text">
       <div class="opp4-who"><span class="opp4-ph" style="--c:#316E57"><img src="persona-priya-lg.webp" alt="" onerror="this.remove()">P</span><div><b>Priya</b><span>Product manager</span></div></div>
       <h3 class="opp4-q">“How is Brazil doing today?”</h3>
       <div class="opp4-ba"><div class="ba-b"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><small>Before</small>Filters reset every time</span></div><div class="ba-n"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><small>Now</small>Saved, one click away</span></div></div>
       <div class="opp4-k2">Filters that remember and make sense</div>
       <button class="opp4-go" data-proto="priya" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Follow Priya’s journey <small>1 min</small></button>
-    </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-v2-filters.webp" alt="Delivery and errors with the More filters panel open: To country set to Brazil, sender type short code, Save filter set checked"/><img decoding="async" loading="lazy" class="sub" src="insights-v2-filterset.webp" alt="Save filter set dialog named Brazil short code, set as default"/></div></div>
+    </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-v2-filters.webp" srcset="insights-v2-filters-1280.webp 1280w, insights-v2-filters.webp 2560w" sizes="(max-width: 900px) 92vw, 680px" alt="Delivery and errors with the More filters panel open: To country set to Brazil, sender type short code, Save filter set checked"/><img decoding="async" loading="lazy" class="sub" src="insights-v2-filterset.webp" alt="Save filter set dialog named Brazil short code, set as default"/></div></div>
     <div class="opp4-item"><div class="opp4-text">
       <div class="opp4-who"><span class="opp4-ph" style="--c:#121C2D"><img src="persona-james-lg.webp" alt="" onerror="this.remove()">J</span><div><b>James</b><span>Technical support engineer</span></div></div>
       <h3 class="opp4-q">“Where is it failing?”</h3>
       <div class="opp4-ba"><div class="ba-b"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><small>Before</small>18 charts, logs on a new page</span></div><div class="ba-n"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><small>Now</small>Compare, then open logs in place</span></div></div>
       <div class="opp4-k2">Fewer charts, no lost context</div>
       <button class="opp4-go" data-proto="james" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Follow James’s journey <small>1 min</small></button>
-    </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-v2-carrier.webp" alt="Delivery and errors filtered to Retail US, with the list of undelivered T-Mobile messages open next to the error chart"/></div></div>
+    </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-v2-carrier.webp" srcset="insights-v2-carrier-1280.webp 1280w, insights-v2-carrier.webp 2560w" sizes="(max-width: 900px) 92vw, 680px" alt="Delivery and errors filtered to Retail US, with the list of undelivered T-Mobile messages open next to the error chart"/></div></div>
     <div class="opp4-item"><div class="opp4-text">
       <div class="opp4-who"><span class="opp4-ph" style="--c:#6F2DD1"><img src="persona-sophia-lg.webp" alt="" onerror="this.remove()">S</span><div><b>Sophia</b><span>Marketing manager</span></div></div>
       <h3 class="opp4-q">“How do I improve results?”</h3>
       <div class="opp4-ba"><div class="ba-b"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><small>Before</small>Add-ons nobody found</span></div><div class="ba-n"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><small>Now</small>The fix next to the data</span></div></div>
       <div class="opp4-k2">The fix, where the need shows up</div>
       <button class="opp4-go" data-proto="free-trust" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>See it in the prototype</button>
-    </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-v2-trust.webp" alt="Trust and compliance tab with the Compliance Toolkit banner placed right above the compliance errors"/></div></div>
+    </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-v2-trust.webp" srcset="insights-v2-trust-1280.webp 1280w, insights-v2-trust.webp 2560w" sizes="(max-width: 900px) 92vw, 680px" alt="Trust and compliance tab with the Compliance Toolkit banner placed right above the compliance errors"/></div></div>
   </div>
 </div>
 
@@ -679,7 +686,7 @@
   </div>
   <div class="ida-grid reveal d1">
     <div class="ida-card">
-      <div class="ida-card-img"><img decoding="async" loading="lazy" src="insights-v2-ai.webp" alt="Messaging Insights overview with Intelligent Discovery open, recommending how to register an unregistered number"/></div>
+      <div class="ida-card-img"><img decoding="async" loading="lazy" src="insights-v2-ai.webp" srcset="insights-v2-ai-1280.webp 1280w, insights-v2-ai.webp 2560w" sizes="(max-width: 900px) 92vw, 680px" alt="Messaging Insights overview with Intelligent Discovery open, recommending how to register an unregistered number"/></div>
       <div class="ida-card-text"><div class="ida-card-label">Messaging Insights · AI panel open</div><p class="ida-card-desc">It explains 30034 with the customer’s own numbers and ends in a recommended next step.</p></div>
     </div>
     <div class="ida-card">
