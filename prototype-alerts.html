@@ -374,7 +374,6 @@ mark{background:#FFE7A8;border-radius:3px;padding:0 2px}
 .coach .cn{align-self:flex-start;height:32px;padding:0 12px;border-radius:999px;background:#fff;color:var(--dark);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .coach .cn:hover{background:#F2F2EF}
 @media (max-width:900px){.coach{display:none}}
-.embed a[href*="project-twilio-alerts"]{display:none!important}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -1024,11 +1023,10 @@ function fit(){const st=$('.stage'),fw=$('#fw'),sy=$('#story');if(!st||!fw||getC
 window.addEventListener('resize',fit);
 document.addEventListener('scroll',()=>{placeHotspot();stickShadow();},true);
 /* embedded in the case study: hide links back to the case, the reader is already there */
-if(new URLSearchParams(location.search).get('embed')==='1'){document.documentElement.classList.add('embed');
-  /* the page keeps scrolling when the wheel is not used by a panel inside the prototype */
-  document.addEventListener('wheel',e=>{let el=e.target;const dn=e.deltaY>0;
-    while(el&&el!==document.body){const oy=getComputedStyle(el).overflowY;if((oy==='auto'||oy==='scroll')&&el.scrollHeight>el.clientHeight+1){if(dn?el.scrollTop+el.clientHeight<el.scrollHeight-1:el.scrollTop>0) return;}el=el.parentElement;}
-    parent.postMessage({type:'proto-wheel',dy:e.deltaY},'*');},{passive:true});}
+/* inside the case study the prototype runs in a full-screen modal: links back to the case close it */
+const EMBED=new URLSearchParams(location.search).get('embed')==='1';
+document.addEventListener('click',e=>{const l=e.target.closest('a[href*="project-twilio-alerts"]');if(l&&EMBED){e.preventDefault();parent.postMessage({type:'proto-close'},'*');}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&EMBED) parent.postMessage({type:'proto-close'},'*');});
 fit();go(0);
 window.__S=S;window.__agg=agg;
 </script>
