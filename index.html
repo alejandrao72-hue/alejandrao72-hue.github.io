@@ -419,6 +419,20 @@ html.ff-intro .hero-grid .hero-cta{position:absolute;left:0;top:0;margin:0;z-ind
   .hero-grid .hero-art{grid-column:1;grid-row:5;margin-top:24px;max-width:70%;}
 }
 @media (prefers-reduced-motion:reduce){.hero-grid,.hero-under{animation:none;opacity:1;}}
+
+/* contact modal: label and value never run together, copy email with confirmation */
+.modal{border-radius:0;padding:40px 36px 32px;}
+.modal h3{font-weight:600;}
+.m-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;border-top:1px solid var(--line);}
+.m-row:last-child{border-bottom:1px solid var(--line);}
+.modal .m-row a{display:flex;flex-direction:column;gap:4px;padding:16px 0;border:0;flex:1 1 230px;min-width:0;}
+.m-row .m-copy:last-child{margin:0 0 14px;}
+@media (min-width:480px){.m-row .m-copy:last-child{margin:0;}}
+.modal .m-row a small{display:block;margin:0;font-size:13px;color:var(--gray);}
+.modal .m-row a strong{display:block;font-size:16px;font-weight:600;overflow-wrap:anywhere;}
+@media (hover:hover){.modal .m-row a:hover strong{color:var(--ff-plum);}}
+.m-copy{flex:none;min-height:36px;padding:0 12px;border:1.5px solid var(--ink);background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;border-radius:0;}
+.m-copy.done{background:var(--ff-tag-fill);}
 </style>
 <link rel="stylesheet" href="ff.css">
   <script type="application/ld+json">
@@ -497,7 +511,7 @@ html.ff-intro .hero-grid .hero-cta{position:absolute;left:0;top:0;margin:0;z-ind
     </div>
     <div class="hero-under">
       <p class="hero-m1"><span class="meta-label">Previously</span> Twilio, Mercado Libre, Zubale</p>
-      <p class="hero-m2"><span class="meta-label">Currently</span> <span class="meta-value status">Consulting independently. Open to new roles.</span></p>
+      <p class="hero-m2"><span class="meta-label">Currently</span> <span class="meta-value status">Open to Senior and Staff product design roles, remote or relocating.</span></p>
     </div>
     <div class="grid12">
       <div class="hero-nums">
@@ -689,7 +703,6 @@ html.ff-intro .hero-grid .hero-cta{position:absolute;left:0;top:0;margin:0;z-ind
     <a href="AlejandraOsorio_CV.pdf" class="ff-link about-cv" download>Download CV <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a>
   </div>
   <ul class="skills reveal">
-    <li><span class="n">Now</span><div><div class="t">Consulting independently</div><div class="d">Product design for B2B SaaS and data products</div></div></li>
     <li><span class="n">2024</span><div><div class="t">Senior Product Designer, Twilio</div><div class="d">Customer Intelligence for Messaging and Email</div></div></li>
     <li><span class="n">2021</span><div><div class="t">Product Designer, Zubale and Mercado Libre</div><div class="d">Growth, onboarding and live commerce across LatAm</div></div></li>
     <li><span class="n">2018</span><div><div class="t">Benchmark Email, Merqueo, El Tiempo</div><div class="d">Where I learned to ship without a PM in the room</div></div></li>
@@ -719,12 +732,15 @@ html.ff-intro .hero-grid .hero-cta{position:absolute;left:0;top:0;margin:0;z-ind
 </footer>
 
 <div id="contactModal" onclick="if(event.target===this)closeModal()">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <h3>Let's talk</h3>
-    <a href="mailto:alejandra.o72@gmail.com"><small>Email</small><strong>alejandra.o72@gmail.com</strong></a>
-    <a href="https://wa.me/573115134498" target="_blank"><small>WhatsApp / Phone</small><strong>+57 311 513 4498</strong></a>
-    <a href="https://www.linkedin.com/in/aleosoriodesign/" target="_blank"><small>LinkedIn</small><strong>aleosoriodesign</strong></a>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" type="button" onclick="closeModal()" aria-label="Close">✕</button>
+    <h3 id="modalTitle">Let's talk</h3>
+    <div class="m-row">
+      <a href="mailto:alejandra.o72@gmail.com"><small>Email</small> <strong>alejandra.o72@gmail.com</strong></a>
+      <button class="m-copy" type="button" data-copy="alejandra.o72@gmail.com" aria-live="polite">Copy email</button>
+    </div>
+    <div class="m-row"><a href="https://wa.me/573115134498" target="_blank" rel="noopener"><small>WhatsApp / Phone</small> <strong>+57 311 513 4498</strong></a></div>
+    <div class="m-row"><a href="https://www.linkedin.com/in/aleosoriodesign/" target="_blank" rel="noopener"><small>LinkedIn</small> <strong>aleosoriodesign</strong></a></div>
   </div>
 </div>
 
@@ -743,5 +759,11 @@ html.ff-intro .hero-grid .hero-cta{position:absolute;left:0;top:0;margin:0;z-ind
 
 </script>
 <script src="ff-annotate.js" defer></script>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('.m-copy');if(!b)return;var v=b.getAttribute('data-copy');
+  function ok(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy email';b.classList.remove('done')},1800)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(ok,function(){})}else{var t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(x){}t.remove()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('contactModal').style.display==='flex')closeModal()});
+</script>
 </body>
 </html>
