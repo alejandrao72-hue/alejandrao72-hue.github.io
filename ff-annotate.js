@@ -11,20 +11,32 @@
   // [selector, type, index, dark]
   // Placed on structure and whitespace, never on dense reading areas (summaries, quotes, metrics, body copy).
   // About four moments per page, spread out so only one is ever in view.
+  // Structure and whitespace only. Gap bands carry no numbers; the single value lives in the chip above,
+  // so nothing ever sits on top of text, quotes or metrics.
   var PLAN = [
     // home
+    ['.hero-nums', 'gaps', 0],
     ['.project .cover', 'select', 0],
+    ['.project .project-info', 'gaps', 1],
+    ['.project .cover', 'select', 3],
+    ['.more-thumb', 'select', 0],
+    ['.about', 'gaps', 0, true],
     // case studies (each page uses whichever of these it has)
     ['.section-tag', 'color', 0],
     ['.before-shot', 'select', 0],
     ['.full-img', 'select', 0],
+    ['.insight-grid', 'gaps', 0],
     ['.problem-grid', 'gaps', 0],
     ['.opp4-item', 'padding', 0],
-    ['.dv-frame', 'select', 0]
+    ['.section-tag', 'color', 3],
+    ['.results-row', 'gaps', 0],
+    ['.stat-row', 'gaps', 0],
+    ['.dv-frame', 'select', 0],
+    ['.next', 'padding', 0]
   ];
 
   var NS = 'http://www.w3.org/2000/svg', FONT = 'Schibsted Grotesk, Helvetica, Arial, sans-serif';
-  var HOLD = 2.6, FADE_IN = 0.35, FADE_OUT = 0.5, MAX_ACTIVE = 1;
+  var HOLD = 2.2, FADE_IN = 0.35, FADE_OUT = 0.5, MAX_ACTIVE = 1;
   var active = 0, queue = [];
 
   function el(tag, a, parent) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; }
@@ -143,7 +155,7 @@
     // skip anything that waited too long or scrolled away: annotations belong to what is on screen now
     while (queue.length) {
       var next = queue.shift(), r = next.node.getBoundingClientRect();
-      if (Date.now() - next.queued < 5000 && r.bottom > 0 && r.top < innerHeight) { setTimeout(function () { run(next); }, 200); return; }
+      if (Date.now() - next.queued < 9000 && r.bottom > 0 && r.top < innerHeight) { setTimeout(function () { run(next); }, 200); return; }
     }
   }
 
