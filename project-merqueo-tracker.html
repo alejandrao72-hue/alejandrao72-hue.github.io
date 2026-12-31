@@ -18,8 +18,16 @@
   <meta name="twitter:image" content="https://aleosoriodesign.com/encamino9.png"/>
   <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2');}
-@font-face{font-family:'Inter Tight';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-italic.woff2) format('woff2');}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted.woff2) format('woff2');}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader.woff2) format('woff2');}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-italic.woff2) format('woff2');}
+
+
+/* Type B: Schibsted Grotesk carries the page, Newsreader italic is the voice */
+:root{--sans:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;--serif:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;--font:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;--voice:'Newsreader',Georgia,serif;}
+body{font-weight:400;}
+h1 em,h2 em,h3 em,.hero-title em,.ph-title em,.cover-title em,.pull-quote p,.insight-card blockquote{font-family:var(--voice);font-weight:400;font-style:italic;letter-spacing:-.01em;font-optical-sizing:auto;}
+h1 em,h2 em,.hero-title em,.ph-title em,.cover-title em{font-size:1.06em;}
 </style>
   <style>
     :root {
@@ -33,8 +41,8 @@
       --blue:#B6D6FC;   --blue-soft:#E3EFFD;    /* method, context */
       --yellow:#FCF1B5; --yellow-soft:#FDF8DC;  /* constraint, caution */
       --merqueo:#C0186C;
-      --serif:'Inter Tight','Inter','Helvetica Neue',Arial,sans-serif;
-      --sans:'Inter Tight','Inter','Helvetica Neue',Arial,sans-serif;
+      --serif:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+      --sans:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
       --ease:cubic-bezier(0.16,1,0.3,1);
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -211,7 +219,68 @@
     .hero-dark em,.cover-title em{color:var(--coral);}
     .cover-hero .cover-stat-label,.workshop-visual .wt-name{color:rgba(255,255,255,0.72);}
     .ba-card.after .ba-num{color:var(--green);}
-  </style>
+  
+/* ===== Finding Form, case study layer (components live in ff.css) ===== */
+:root{--bg:#FBF7F4;--dark:#161413;--muted:#5E5753;}
+nav{background:rgba(251,247,244,.94);}
+.nav-back.ff-link{font-size:16px;padding:6px 0;color:var(--dark);}
+.nav-back svg{display:none;}
+/* company and year: an editorial label, not a pill. the Twilio mark keeps its color */
+.company-badge{background:none;border-radius:0;padding:0;gap:10px;}
+.twilio-name,.zubale-name,.merqueo-name,.meli-name{color:var(--dark);font-size:15px;font-weight:600;letter-spacing:0;}
+.badge-sep{width:3px;height:3px;border-radius:50%;background:var(--muted);}
+.badge-year{color:var(--muted);font-size:15px;letter-spacing:0;}
+.meta-label{letter-spacing:0;text-transform:none;font-size:14px;font-weight:600;color:var(--dark);}
+/* square, quiet containers. product screenshots keep their own frames */
+.decisions-grid,.results-row,.insight-card,.results-box,.opp4-item,.role-card,.ida-principle,.sysmap-steps li{border-radius:0;}
+.ba-tag,.cap-badge,.ph-pill{border-radius:2px;letter-spacing:0;text-transform:none;}
+.ba-tag{font-size:13px;background:#F1EEE9;}
+/* research quotes */
+.insight-card.ff-panel{border:0;padding:24px;}
+.insight-tag{background-color:var(--ff-constraint);background-image:url(assets/ff/constraint.webp);background-size:100% 100%;border-radius:0;border-bottom:1px solid var(--dark);
+  color:var(--dark);font-size:13px;font-weight:600;padding:6px 12px;letter-spacing:0;}
+.insight-card cite{letter-spacing:0;text-transform:none;}
+/* before / now: neutral before, pale green now, printed edges, words carry the meaning */
+.opp4-ba>div{border-radius:0;position:relative;padding-left:22px;}
+.opp4-ba>div::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background-size:cover;background-position:center;}
+.ba-b{background:#F1EEE9;}
+.ba-b::before{background-color:var(--ff-problem);background-image:url(assets/ff/problem.webp);}
+.ba-n{background:#EAF6E5;}
+.ba-n::before{background-color:var(--ff-outcome);background-image:url(assets/ff/outcome.webp);}
+.opp4-text p.was{border-radius:0;}
+/* actions */
+.opp4-go.ff-btn{height:auto;min-height:48px;margin-top:16px;padding:0;gap:0;border-radius:0;font-size:15px;font-weight:600;transform:none;background:var(--dark);}
+.opp4-go.ff-btn .ff-btn__a{width:48px;}
+.opp4-go.ff-btn .ff-btn__a svg{width:14px;height:14px;}
+.proto-cta.ff-btn{height:auto;min-height:52px;padding:0;gap:0;border-radius:0;transform:none;}
+.proto-start.ff-btn{height:auto;min-height:56px;padding:0;gap:0;border-radius:0;font-size:17px;}
+.proto-start.ff-btn .ff-btn__a{width:56px;}
+.opp4-go:hover,.proto-cta:hover{transform:none;}
+.opp4-go:focus-visible,.proto-start:focus-visible,.proto-cta:focus-visible{outline:2px solid var(--ff-plum);outline-offset:4px;}
+.proto-inner .proto-cta:focus-visible,.proto-start:focus-visible{outline-color:#fff;}
+/* evidence */
+.results-row{gap:12px;}
+.result-card.ff-metric{padding:28px 26px 28px 32px;}
+.result-card.ff-metric .result-num{color:var(--tone);font-size:clamp(34px,2.8vw,44px);font-weight:600;white-space:nowrap;}
+.result-card.ff-metric .result-label{font-size:14px;color:rgba(255,255,255,.82);}
+.results-box{border-color:#DBD5CE;}
+
+/* one label system: sentence case everywhere, like the kit */
+.meta-label,.js-label,.ph-tag,.video-label,.img-caption,.pull-quote cite,.next-label,.zoom-k,.insight-card cite,.ida-card-label,.ls-k,.ls-head,.opp4-k,.role-k,.ba-head span,.sysmap-k,.band,.ba-tag,.shipped-k{text-transform:none!important;letter-spacing:0!important;}
+.js-label,.ph-tag,.video-label,.zoom-k,.ida-card-label,.ls-k,.opp4-k,.role-k,.sysmap-k,.shipped-k{font-weight:600;font-size:14px;}
+/* journey strip: the steps this case covers read as method tabs, the earlier step is a plain link */
+.js-step{border-left-color:rgba(255,255,255,.12);padding:0 14px;}
+.js-dot{display:none;}
+.js-step.active .js-text{background-color:var(--ff-method);background-image:url(assets/ff/method.webp);background-size:100% 100%;color:var(--ff-ink);font-weight:600;padding:6px 11px;}
+.js-step.done .js-text,.js-step.done .js-text a{color:rgba(255,255,255,.78)!important;}
+/* next project */
+.next{border-top:1px solid #DBD5CE;}
+.next-label{letter-spacing:0;text-transform:none;font-size:14px;font-weight:600;color:var(--muted);}
+.next-end{display:flex;align-items:center;gap:28px;}
+.next-link.ff-btn2{background:transparent;color:var(--dark);padding:12px 18px 12px 20px;border-radius:0;font-size:16px;transform:none;}
+.next-link.ff-btn2:hover{background:var(--ff-tag-fill);transform:none;}
+</style>
+<link rel="stylesheet" href="ff.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -254,7 +323,7 @@
 
 <nav>
   <a href="index.html" class="nav-logo">AO.</a>
-  <a href="index.html" class="nav-back">
+  <a href="index.html" class="nav-back ff-link ff-link--quiet">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     Back to work
   </a>
@@ -544,16 +613,14 @@
     <div class="next-label">Next project</div>
     <h3 class="next-title">Messaging <em>Insights</em> Redesign</h3>
   </div>
-  <a href="project-twilio-insights.html" class="next-link">View case study →</a>
+  <a href="project-twilio-insights.html" class="next-link ff-btn2">View case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a>
 </div>
 
 <script>
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-  document.querySelectorAll('a').forEach(el=>{
-  });
+
   const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.08});
   document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
 </script>
+<script src="ff-annotate.js" defer></script>
 </body>
 </html>

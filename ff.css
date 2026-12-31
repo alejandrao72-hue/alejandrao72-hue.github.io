@@ -1,0 +1,115 @@
+/* Finding Form, shared components. Approved UI Kit v4.
+   One file for the home and every case study. It sits on top of each page's own CSS. */
+:root{
+  --ff-paper:#FBF7F4; --ff-ink:#161413; --ff-muted:#5E5753; --ff-surface:#F1EEE9; --ff-rule:#DBD5CE;
+  --ff-problem:#FFB3B4; --ff-method:#B6D6FC; --ff-decision:#FEB3EA; --ff-outcome:#B6FBB8; --ff-constraint:#FCF1B5;
+  --ff-pink:#E3ABD3; --ff-blue:#91A2CC; --ff-butter:#E4D9A5; --ff-plum:#8D307E; --ff-jade:#3CA08E;
+  --ff-art:url(assets/ff/print-accent.webp);
+  /* the print gradient token: periwinkle to pink. one source for caps, edges and tags */
+  --ff-print:linear-gradient(180deg,#91A2CC 0%,#E3ABD3 100%);
+  --ff-print-diag:linear-gradient(135deg,#91A2CC 0%,#B9A6D2 50%,#E3ABD3 100%);
+  --ff-tag-fill:linear-gradient(90deg,#D5DAE7 0%,#F2DDE9 100%);
+}
+
+/* tones: each semantic role brings its color, its printed texture and a pale tint */
+[data-tone=problem],.is-problem{--tone:var(--ff-problem);--print:url(assets/ff/problem.webp);--tint:#FCEAE8}
+[data-tone=method],.is-method{--tone:var(--ff-method);--print:url(assets/ff/method.webp);--tint:#EEF3FB}
+[data-tone=decision],.is-decision{--tone:var(--ff-decision);--print:url(assets/ff/decision.webp);--tint:#F7EAF2}
+[data-tone=outcome],.is-outcome{--tone:var(--ff-outcome);--print:url(assets/ff/outcome.webp);--tint:#EAF6E5}
+[data-tone=constraint],.is-constraint{--tone:var(--ff-constraint);--print:url(assets/ff/constraint.webp);--tint:#F9F3D8}
+
+/* focus: always visible, plum ring */
+a:focus-visible,button:focus-visible{outline:2px solid var(--ff-plum);outline-offset:4px}
+
+/* primary action: black block plus a printed cap with the arrow, two pieces fitted together */
+.ff-btn{display:inline-flex;align-items:stretch;min-height:52px;padding:0;border:0;border-radius:0;background:var(--ff-ink);color:#fff;
+  font:inherit;font-size:16px;font-weight:600;letter-spacing:-.005em;line-height:1.2;text-decoration:none;cursor:pointer;vertical-align:middle;box-shadow:none}
+.ff-btn__t{display:flex;align-items:center;padding:14px 22px}
+.ff-btn__a{display:grid;place-items:center;flex:none;width:52px;background:var(--ff-print-diag);background-size:150% 150%;background-position:0% 0%;color:var(--ff-ink);transition:background-position .45s ease}
+.ff-btn__a svg{width:18px;height:18px;display:block}
+@media (hover:hover){.ff-btn:hover .ff-btn__a{background-position:100% 100%}}
+.ff-btn--light{background:#fff;color:var(--ff-ink)}
+
+/* secondary button: outlined, same height as the primary. hover fills with the pale print tint */
+.ff-btn2{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:12px 18px 12px 20px;border:1.5px solid var(--ff-ink);border-radius:0;background:transparent;color:var(--ff-ink);
+  font:inherit;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .2s ease}
+.ff-btn2 svg{width:15px;height:15px;flex:none}
+@media (hover:hover){.ff-btn2:hover,a:hover .ff-btn2{background:var(--ff-tag-fill)}}
+a:focus-visible .ff-btn2{background:var(--ff-tag-fill)}
+
+/* tertiary action: dark underlined text link, arrow only where it helps */
+.ff-link{display:inline-flex;align-items:center;gap:8px;background:none;border:0;font:inherit;font-size:16px;font-weight:600;color:inherit;cursor:pointer;
+  text-decoration:none;border-bottom:1.5px solid currentColor;padding:4px 0 3px;transition:color .2s}
+.ff-link svg{width:15px;height:15px;flex:none}
+@media (hover:hover){.ff-link:hover{color:var(--ff-plum)}}
+.ff-link--quiet{border-bottom-color:var(--ff-rule)}
+
+/* section label: flat printed tab, semantic hue, ink rule underneath */
+.section-tag[class]{display:inline-block;max-width:100%;border-radius:0;background-color:var(--tone,var(--ff-surface));background-image:var(--print,none);background-size:100% 100%;
+  color:var(--ff-ink);border-bottom:1px solid var(--ff-ink);padding:8px 14px;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.35}
+
+/* metadata tag: quiet paper chip with a printed edge */
+.ff-tag{display:inline-block;padding:6px 11px;border:0;border-radius:2px;background:var(--ff-tag-fill);color:var(--ff-ink);font-size:13px;font-weight:500;line-height:1.35}
+
+/* figure frame: our neutral frame, product screenshots untouched */
+.ff-frame{position:relative;background:var(--ff-surface);border-radius:0}
+.ff-frame::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--ff-print);z-index:3}
+
+/* registration corner, only on hover or keyboard focus */
+.ff-reg{position:relative}
+.ff-reg::after{content:"";position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-top:2px solid var(--ff-plum);border-right:2px solid var(--ff-plum);opacity:0;transition:opacity .2s;pointer-events:none;z-index:4}
+a:focus-visible .ff-reg::after{opacity:1}
+@media (hover:hover){a:hover .ff-reg::after{opacity:1}}
+
+/* small cropped print marker at the far end of a major header */
+.ff-mark{display:inline-block;flex:none;width:clamp(36px,4.8vw,70px);aspect-ratio:1.85;background:var(--ff-art) 40% 35%/cover;vertical-align:middle}
+
+/* evidence: ink panel, colored number, narrow printed tonal edge */
+.ff-metric{position:relative;background:var(--ff-ink);color:#fff;padding:24px 24px 24px 30px;border-radius:0}
+.ff-metric::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--tone,var(--ff-rule)) var(--print,none) center/cover}
+
+/* reading surface: pale tint only where the content already has a role */
+.ff-panel{position:relative;background:var(--tint,var(--ff-surface));border-radius:0;border:0}
+
+/* proof card on paper */
+.ff-proof{position:relative;background:var(--ff-surface);padding:22px 24px 22px 30px}
+.ff-proof::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--tone) var(--print) center/cover}
+
+/* handle square: the corner point of a selection, used as the small status mark */
+.ff-handle{display:inline-block;width:6px;height:6px;background:var(--ff-pink);box-shadow:0 0 0 1px var(--ff-ink);flex:none}
+
+@media (prefers-reduced-motion:reduce){.ff-btn__a,.ff-link,.ff-reg::after{transition:none}}
+.ff-btn__t small{margin-left:10px;font-size:.82em;font-weight:500;opacity:.7}
+
+/* ===== Case study components (shared by every case) ===== */
+/* one label system: sentence case everywhere */
+.meta-label,.js-label,.ph-tag,.video-label,.img-caption,.pull-quote cite,.next-label,.zoom-k,.aj-n,.ba-head span,.sysmap-k,.band,.ba-tag,.shipped-k,
+.cover-tag,.problem-type,.timeline-phase,.ba-label,.finish-k,.zf-tag,.quote-meta,.flow-cap,.flow-tag,.screen-label,.mvp-label,.insight-card cite,
+.ida-card-label,.ls-k,.ls-head,.opp4-k,.role-k{text-transform:none!important;letter-spacing:0!important}
+/* portfolio containers are square; product screens keep their own frames */
+.aj-step,.decisions-grid,.results-box,.results-row,.sysmap-steps li,.before-after,.cover-stat-card,.problem-grid,.stat-row,.workshop-team,
+.workshop-visual,.feature-block,.research-quotes,.mvp-strip,.insight-card,.opp4-item,.role-card,.ida-principle{border-radius:0!important}
+.ba-tag,.cap-badge,.ph-pill,.ttag,.stag,.mvp-badge,.zf-tag,.flow-tag{border-radius:2px!important}
+/* problem labels: printed tab in the problem tone */
+.problem-type{background-color:var(--ff-problem)!important;background-image:url(assets/ff/problem.webp)!important;background-size:100% 100%!important;
+  border-radius:0!important;border-bottom:1px solid var(--ff-ink);color:var(--ff-ink)!important;font-size:13px!important;font-weight:600!important;padding:5px 10px!important}
+.problem-grid{gap:12px!important;overflow:visible!important}
+/* context numbers: ink panels with the identity print edge (they are context, not outcomes) */
+.stat-row,.mvp-strip,.research-quotes,.decisions-grid,.results-row{gap:12px!important;overflow:visible!important}
+.stat-block{position:relative;padding-left:44px!important}
+.stat-block::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--ff-print)}
+.stat-block .stat-num{color:#fff!important}
+/* before and after: neutral before, pale green after, printed edges, words carry the meaning */
+.before-after{gap:0!important;overflow:visible!important}
+.ba-card{position:relative}
+.ba-card.before{background:#F1EEE9!important}
+.ba-card.after{background:#EAF6E5!important}
+.ba-card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background-size:cover;background-position:center}
+.ba-card.before::before{background-color:var(--ff-problem);background-image:url(assets/ff/problem.webp)}
+.ba-card.after::before{background-color:var(--ff-outcome);background-image:url(assets/ff/outcome.webp)}
+.ba-card .ba-num{color:var(--ff-ink)!important}
+.ba-card .ba-label{color:var(--ff-muted)!important;font-weight:600!important;font-size:14px!important}
+.ba-card .ba-desc{color:#3A3633!important}
+.ba-card .ba-divider{background:rgba(22,20,19,.14)!important}
+/* metadata tags inside cases use the same quiet tag as the home */
+.ttag,.stag{background:var(--ff-tag-fill)!important;color:var(--ff-ink)!important;font-weight:500}

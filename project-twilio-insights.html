@@ -18,8 +18,16 @@
   <meta name="twitter:image" content="https://aleosoriodesign.com/insights-og.jpg"/>
   <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2');}
-@font-face{font-family:'Inter Tight';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-italic.woff2) format('woff2');}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted.woff2) format('woff2');}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader.woff2) format('woff2');}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-italic.woff2) format('woff2');}
+
+
+/* Type B: Schibsted Grotesk carries the page, Newsreader italic is the voice */
+:root{--sans:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;--serif:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;--font:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;--voice:'Newsreader',Georgia,serif;}
+body{font-weight:400;}
+h1 em,h2 em,h3 em,.hero-title em,.ph-title em,.cover-title em,.pull-quote p,.insight-card blockquote{font-family:var(--voice);font-weight:400;font-style:italic;letter-spacing:-.01em;font-optical-sizing:auto;}
+h1 em,h2 em,.hero-title em,.ph-title em,.cover-title em{font-size:1.06em;}
 </style>
   <style>
     :root {
@@ -33,8 +41,8 @@
       --blue:#B6D6FC;   --blue-soft:#E3EFFD;    /* method, context */
       --yellow:#FCF1B5; --yellow-soft:#FDF8DC;  /* constraint, caution */
       --twilio:#F22F46;
-      --serif:'Inter Tight','Inter','Helvetica Neue',Arial,sans-serif;
-      --sans:'Inter Tight','Inter','Helvetica Neue',Arial,sans-serif;
+      --serif:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+      --sans:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
       --ease:cubic-bezier(0.16,1,0.3,1);
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -262,7 +270,7 @@
     .opp4{display:flex;flex-direction:column;gap:20px;margin-top:36px;}
     .opp4-text p.was,.opp4-text p.now{font-size:16px;line-height:1.5;padding:14px 16px;margin-bottom:10px;}
     .opp4-who{display:flex;align-items:center;gap:16px;margin-bottom:22px;}
-    .opp4-ph{position:relative;width:112px;height:112px;border-radius:24px;flex:none;overflow:hidden;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font:600 34px/1 'Inter Tight',sans-serif;box-shadow:0 14px 30px -16px rgba(0,0,0,.45);}
+    .opp4-ph{position:relative;width:112px;height:112px;border-radius:24px;flex:none;overflow:hidden;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font:600 34px/1 var(--sans);box-shadow:0 14px 30px -16px rgba(0,0,0,.45);}
     .opp4-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
     .opp4-who b{display:block;font-size:18px;font-weight:600;letter-spacing:-.2px;}
     .opp4-who span{font-size:15px;color:var(--muted);}
@@ -276,7 +284,7 @@
     .ba-n{background:var(--green-soft);color:var(--dark);}
     .ba-n i{background:#fff;color:#1E7A3C;}
     .opp4-k2{font-size:14px;color:var(--muted);margin-top:18px;}
-    .opp4-go{display:inline-flex;align-items:center;gap:10px;margin-top:14px;height:48px;padding:0 22px;border-radius:100px;background:var(--dark);color:#fff;font:600 15px/1 'Inter Tight',sans-serif;border:0;cursor:pointer;transition:transform .2s,background .2s;}
+    .opp4-go{display:inline-flex;align-items:center;gap:10px;margin-top:14px;height:48px;padding:0 22px;border-radius:100px;background:var(--dark);color:#fff;font:600 15px/1 var(--sans);border:0;cursor:pointer;transition:transform .2s,background .2s;}
     .opp4-go:hover{background:#2a2a2a;transform:translateY(-1px);}
     .opp4-go:focus-visible,.proto-start:focus-visible{outline:3px solid var(--blue);outline-offset:3px;}
     .opp4-go svg{flex:none}
@@ -285,7 +293,7 @@
     .proto-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:56px;align-items:center;}
     .proto-inner .video-head{margin:0;}
     .proto-inner .video-head p{font-size:17px;}
-    .proto-cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;height:52px;padding:0 24px;border-radius:100px;background:#fff;color:var(--dark);font:600 16px/1 'Inter Tight',sans-serif;border:0;cursor:pointer;transition:transform .2s;}
+    .proto-cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;height:52px;padding:0 24px;border-radius:100px;background:#fff;color:var(--dark);font:600 16px/1 var(--sans);border:0;cursor:pointer;transition:transform .2s;}
     .proto-cta:hover{transform:translateY(-1px);}
     .result-grid{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:56px;align-items:center;margin-bottom:24px;}
     .result-grid .show-main{margin:0;}
@@ -295,7 +303,7 @@
     .proto-fig img{display:block;width:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s;}
     .proto-fig:hover img{transform:scale(1.015);filter:brightness(.82);}
     .proto-fig:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,0) 40%,rgba(8,8,10,.55));pointer-events:none;}
-    .proto-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 30px;border-radius:100px;background:#fff;color:var(--dark);font:600 17px/1 'Inter Tight',sans-serif;border:0;cursor:pointer;box-shadow:0 18px 50px -12px rgba(0,0,0,.6);}
+    .proto-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 30px;border-radius:100px;background:#fff;color:var(--dark);font:600 17px/1 var(--sans);border:0;cursor:pointer;box-shadow:0 18px 50px -12px rgba(0,0,0,.6);}
     .proto-note{color:rgba(255,255,255,.55);font-size:13px;line-height:1.5;margin-top:16px;}
     .proto-mobile{display:none}
     @media(max-width:900px){.proto-block{padding:36px 20px;}.proto-fig{display:none}.proto-mobile{display:block}.proto-mobile video{width:100%;border-radius:12px;display:block}.proto-cta,.opp4-go{display:none}}
@@ -401,7 +409,68 @@
     .dv-frame img{width:100%;display:block;}
     .dv-grid figcaption{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.45;}
     @media(max-width:900px){.dv-grid{grid-template-columns:1fr;}.dv-frame{padding:16px;}}
-  </style>
+  
+/* ===== Finding Form, case study layer (components live in ff.css) ===== */
+:root{--bg:#FBF7F4;--dark:#161413;--muted:#5E5753;}
+nav{background:rgba(251,247,244,.94);}
+.nav-back.ff-link{font-size:16px;padding:6px 0;color:var(--dark);}
+.nav-back svg{display:none;}
+/* company and year: an editorial label, not a pill. the Twilio mark keeps its color */
+.company-badge{background:none;border-radius:0;padding:0;gap:10px;}
+.twilio-name{color:var(--dark);font-size:15px;font-weight:600;letter-spacing:0;}
+.badge-sep{width:3px;height:3px;border-radius:50%;background:var(--muted);}
+.badge-year{color:var(--muted);font-size:15px;letter-spacing:0;}
+.meta-label{letter-spacing:0;text-transform:none;font-size:14px;font-weight:600;color:var(--dark);}
+/* square, quiet containers. product screenshots keep their own frames */
+.decisions-grid,.results-row,.insight-card,.results-box,.opp4-item,.role-card,.ida-principle,.sysmap-steps li{border-radius:0;}
+.ba-tag,.cap-badge,.ph-pill{border-radius:2px;letter-spacing:0;text-transform:none;}
+.ba-tag{font-size:13px;background:#F1EEE9;}
+/* research quotes */
+.insight-card.ff-panel{border:0;padding:24px;}
+.insight-tag{background-color:var(--ff-constraint);background-image:url(assets/ff/constraint.webp);background-size:100% 100%;border-radius:0;border-bottom:1px solid var(--dark);
+  color:var(--dark);font-size:13px;font-weight:600;padding:6px 12px;letter-spacing:0;}
+.insight-card cite{letter-spacing:0;text-transform:none;}
+/* before / now: neutral before, pale green now, printed edges, words carry the meaning */
+.opp4-ba>div{border-radius:0;position:relative;padding-left:22px;}
+.opp4-ba>div::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background-size:cover;background-position:center;}
+.ba-b{background:#F1EEE9;}
+.ba-b::before{background-color:var(--ff-problem);background-image:url(assets/ff/problem.webp);}
+.ba-n{background:#EAF6E5;}
+.ba-n::before{background-color:var(--ff-outcome);background-image:url(assets/ff/outcome.webp);}
+.opp4-text p.was{border-radius:0;}
+/* actions */
+.opp4-go.ff-btn{height:auto;min-height:48px;margin-top:16px;padding:0;gap:0;border-radius:0;font-size:15px;font-weight:600;transform:none;background:var(--dark);}
+.opp4-go.ff-btn .ff-btn__a{width:48px;}
+.opp4-go.ff-btn .ff-btn__a svg{width:14px;height:14px;}
+.proto-cta.ff-btn{height:auto;min-height:52px;padding:0;gap:0;border-radius:0;transform:none;}
+.proto-start.ff-btn{height:auto;min-height:56px;padding:0;gap:0;border-radius:0;font-size:17px;}
+.proto-start.ff-btn .ff-btn__a{width:56px;}
+.opp4-go:hover,.proto-cta:hover{transform:none;}
+.opp4-go:focus-visible,.proto-start:focus-visible,.proto-cta:focus-visible{outline:2px solid var(--ff-plum);outline-offset:4px;}
+.proto-inner .proto-cta:focus-visible,.proto-start:focus-visible{outline-color:#fff;}
+/* evidence */
+.results-row{gap:12px;}
+.result-card.ff-metric{padding:28px 26px 28px 32px;}
+.result-card.ff-metric .result-num{color:var(--tone);font-size:clamp(34px,2.8vw,44px);font-weight:600;white-space:nowrap;}
+.result-card.ff-metric .result-label{font-size:14px;color:rgba(255,255,255,.82);}
+.results-box{border-color:#DBD5CE;}
+
+/* one label system: sentence case everywhere, like the kit */
+.meta-label,.js-label,.ph-tag,.video-label,.img-caption,.pull-quote cite,.next-label,.zoom-k,.insight-card cite,.ida-card-label,.ls-k,.ls-head,.opp4-k,.role-k,.ba-head span,.sysmap-k,.band,.ba-tag,.shipped-k{text-transform:none!important;letter-spacing:0!important;}
+.js-label,.ph-tag,.video-label,.zoom-k,.ida-card-label,.ls-k,.opp4-k,.role-k,.sysmap-k,.shipped-k{font-weight:600;font-size:14px;}
+/* journey strip: the steps this case covers read as method tabs, the earlier step is a plain link */
+.js-step{border-left-color:rgba(255,255,255,.12);padding:0 14px;}
+.js-dot{display:none;}
+.js-step.active .js-text{background-color:var(--ff-method);background-image:url(assets/ff/method.webp);background-size:100% 100%;color:var(--ff-ink);font-weight:600;padding:6px 11px;}
+.js-step.done .js-text,.js-step.done .js-text a{color:rgba(255,255,255,.78)!important;}
+/* next project */
+.next{border-top:1px solid #DBD5CE;}
+.next-label{letter-spacing:0;text-transform:none;font-size:14px;font-weight:600;color:var(--muted);}
+.next-end{display:flex;align-items:center;gap:28px;}
+.next-link.ff-btn2{background:transparent;color:var(--dark);padding:12px 18px 12px 20px;border-radius:0;font-size:16px;transform:none;}
+.next-link.ff-btn2:hover{background:var(--ff-tag-fill);transform:none;}
+</style>
+<link rel="stylesheet" href="ff.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -444,7 +513,7 @@
 
 <nav>
   <a href="index.html" class="nav-logo">AO.</a>
-  <a href="index.html" class="nav-back">
+  <a href="index.html" class="nav-back ff-link ff-link--quiet">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     Back to work
   </a>
@@ -494,12 +563,12 @@
       <span class="video-label">Interactive prototype</span>
       <h2>Try it <em>yourself</em></h2>
       <p>Follow Maya, a growth lead, from a Health Score that dropped to the fix. Every screen is clickable.</p>
-      <button class="proto-cta" data-proto="maya" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Start the journey</button>
+      <button class="proto-cta ff-btn ff-btn--light" data-proto="maya" type="button"><span class="ff-btn__t">Start the journey</span><span class="ff-btn__a"><svg  viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span></button>
       <p class="proto-note">Screens rebuilt from my final designs, live today in the Twilio Console. The AI assistant keeps its original design. Data is illustrative.</p>
     </div>
     <figure class="proto-fig" data-proto="maya">
       <img decoding="async" src="insights-v2-email.webp" srcset="insights-v2-email-1280.webp 1280w, insights-v2-email.webp 2560w" sizes="(max-width: 900px) 92vw, 940px" alt="Maya’s weekly Health Score email: 71, Fair, down 12 points, with Compliance as the biggest change"/>
-      <button class="proto-start" data-proto="maya" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Start the journey</button>
+      <button class="proto-start ff-btn ff-btn--light" data-proto="maya" type="button"><span class="ff-btn__t">Start the journey</span><span class="ff-btn__a"><svg  viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span></button>
     </figure>
     <div class="proto-mobile"><img src="insights-v2-email.webp" srcset="insights-v2-email-1280.webp 1280w, insights-v2-email.webp 2560w" sizes="(max-width: 900px) 92vw, 940px" alt="Maya’s weekly Health Score email: 71, Fair, down 12 points" style="width:100%;border-radius:12px;display:block"><p class="proto-note">Open this page on a computer to try the interactive journeys.</p></div>
   </div>
@@ -534,19 +603,19 @@
   <figure class="before-shot reveal d1"><span class="ba-tag">Before</span><img decoding="async" loading="lazy" src="insights-before-charts.webp" alt="The previous Delivery and Errors tab: one long chart with a list of error codes as series and a separate filter area"/><figcaption>The previous Delivery & Errors tab. 18 visuals on one tab, and every message log opened on a new page.</figcaption></figure>
   </div>
   <div class="insight-grid reveal">
-    <div class="insight-card">
+    <div class="insight-card ff-panel" data-tone="constraint">
       <span class="insight-tag">On-call Engineer</span>
       <blockquote>"If the AI bot said it seems like all T-Mobile messages are failing for this reason. That would have saved us 20–30 minutes."</blockquote>
     </div>
-    <div class="insight-card">
+    <div class="insight-card ff-panel" data-tone="constraint">
       <span class="insight-tag">Engineering Manager</span>
       <blockquote>"Determining where that problem started is a big challenge… Maybe it's AT&T, maybe it was our partner. It's really hard to isolate."</blockquote>
     </div>
-    <div class="insight-card">
+    <div class="insight-card ff-panel" data-tone="constraint">
       <span class="insight-tag">High-volume sender</span>
       <blockquote>"We're always every day looking at carrier filtering, opening tickets to understand why it was filtered and if we can appeal it."</blockquote>
     </div>
-    <div class="insight-card">
+    <div class="insight-card ff-panel" data-tone="constraint">
       <span class="insight-tag">ISV Platform Owner</span>
       <blockquote>"She must check each market's sub-account individually, which is complex and time-consuming across their numerous markets."</blockquote>
     </div>
@@ -613,28 +682,28 @@
       <h3 class="opp4-q">“Did my campaigns work?”</h3>
       <div class="opp4-ba"><div class="ba-b"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><small>Before</small>Data split across tabs</span></div><div class="ba-n"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><small>Now</small>One Engagement tab</span></div></div>
       <div class="opp4-k2">One tab per question, not per feature</div>
-      <button class="opp4-go" data-proto="marco" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Follow Marco’s journey <small>1 min</small></button>
+      <button class="opp4-go ff-btn" data-proto="marco" type="button"><span class="ff-btn__t">Follow Marco’s journey <small>1 min</small></span><span class="ff-btn__a"><svg  viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span></button>
     </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-v2-engagement.webp" srcset="insights-v2-engagement-1280.webp 1280w, insights-v2-engagement.webp 2560w" sizes="(max-width: 900px) 92vw, 680px" alt="Engagement tab: Engagement Suite banner and the Engagement performance flow from delivered to links resolved and OTP converted"/></div></div>
     <div class="opp4-item"><div class="opp4-text">
       <div class="opp4-who"><span class="opp4-ph" style="--c:#316E57"><img src="persona-priya-lg.webp" alt="" onerror="this.remove()">P</span><div><b>Priya</b><span>Product manager</span></div></div>
       <h3 class="opp4-q">“How is Brazil doing today?”</h3>
       <div class="opp4-ba"><div class="ba-b"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><small>Before</small>Filters reset every time</span></div><div class="ba-n"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><small>Now</small>Saved, one click away</span></div></div>
       <div class="opp4-k2">Filters that remember and make sense</div>
-      <button class="opp4-go" data-proto="priya" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Follow Priya’s journey <small>1 min</small></button>
+      <button class="opp4-go ff-btn" data-proto="priya" type="button"><span class="ff-btn__t">Follow Priya’s journey <small>1 min</small></span><span class="ff-btn__a"><svg  viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span></button>
     </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-v2-filters.webp" srcset="insights-v2-filters-1280.webp 1280w, insights-v2-filters.webp 2560w" sizes="(max-width: 900px) 92vw, 680px" alt="Delivery and errors with the More filters panel open: To country set to Brazil, sender type short code, Save filter set checked"/><img decoding="async" loading="lazy" class="sub" src="insights-v2-filterset.webp" alt="Save filter set dialog named Brazil short code, set as default"/></div></div>
     <div class="opp4-item"><div class="opp4-text">
       <div class="opp4-who"><span class="opp4-ph" style="--c:#121C2D"><img src="persona-james-lg.webp" alt="" onerror="this.remove()">J</span><div><b>James</b><span>Technical support engineer</span></div></div>
       <h3 class="opp4-q">“Where is it failing?”</h3>
       <div class="opp4-ba"><div class="ba-b"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><small>Before</small>18 charts, logs on a new page</span></div><div class="ba-n"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><small>Now</small>Compare, then open logs in place</span></div></div>
       <div class="opp4-k2">Fewer charts, no lost context</div>
-      <button class="opp4-go" data-proto="james" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Follow James’s journey <small>1 min</small></button>
+      <button class="opp4-go ff-btn" data-proto="james" type="button"><span class="ff-btn__t">Follow James’s journey <small>1 min</small></span><span class="ff-btn__a"><svg  viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span></button>
     </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-v2-carrier.webp" srcset="insights-v2-carrier-1280.webp 1280w, insights-v2-carrier.webp 2560w" sizes="(max-width: 900px) 92vw, 680px" alt="Delivery and errors filtered to Retail US, with the list of undelivered T-Mobile messages open next to the error chart"/></div></div>
     <div class="opp4-item"><div class="opp4-text">
       <div class="opp4-who"><span class="opp4-ph" style="--c:#6F2DD1"><img src="persona-sophia-lg.webp" alt="" onerror="this.remove()">S</span><div><b>Sophia</b><span>Marketing manager</span></div></div>
       <h3 class="opp4-q">“How do I improve results?”</h3>
       <div class="opp4-ba"><div class="ba-b"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><small>Before</small>Add-ons nobody found</span></div><div class="ba-n"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><small>Now</small>The fix next to the data</span></div></div>
       <div class="opp4-k2">The fix, where the need shows up</div>
-      <button class="opp4-go" data-proto="free-trust" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>See it in the prototype</button>
+      <button class="opp4-go ff-btn" data-proto="free-trust" type="button"><span class="ff-btn__t">See it in the prototype</span><span class="ff-btn__a"><svg  viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span></button>
     </div><div class="opp4-img"><img decoding="async" loading="lazy" src="insights-v2-trust.webp" srcset="insights-v2-trust-1280.webp 1280w, insights-v2-trust.webp 2560w" sizes="(max-width: 900px) 92vw, 680px" alt="Trust and compliance tab with the Compliance Toolkit banner placed right above the compliance errors"/></div></div>
   </div>
 </div>
@@ -702,9 +771,9 @@
     <span class="section-tag is-outcome">08 · Outcomes</span>
     <h2>Less digging,<br><em>faster answers</em></h2>
     <div class="results-row" style="margin:28px 0 28px;">
-      <div class="result-card"><span class="result-num">6 → 2</span><span class="result-label">Interactions to isolate an error</span></div>
-      <div class="result-card"><span class="result-num">−30m</span><span class="result-label">Average troubleshooting time, as reported by our PM</span></div>
-      <div class="result-card"><span class="result-num"><span class="confidential-wrap"><span class="confidential">35K+</span></span></span><span class="result-label">Accounts every quarter on Messaging Insights</span></div>
+      <div class="result-card ff-metric" data-tone="problem"><span class="result-num">6 → 2</span><span class="result-label">Interactions to isolate an error</span></div>
+      <div class="result-card ff-metric" data-tone="problem"><span class="result-num">−30m</span><span class="result-label">Average troubleshooting time, as reported by our PM</span></div>
+      <div class="result-card ff-metric" data-tone="outcome"><span class="result-num"><span class="confidential-wrap"><span class="confidential">35K+</span></span></span><span class="result-label">Accounts every quarter on Messaging Insights</span></div>
     </div>
     <div class="results-grid">
       <div class="result-item"><div class="result-text"><h4>A shared journey</h4><p>Messaging, Email, Voice and Workbench used the same steps to plan what to build next.</p></div></div>
@@ -757,14 +826,10 @@
     <div class="next-label">Next project</div>
     <h3 class="next-title">Intelligent <em>Alerts</em></h3>
   </div>
-  <a href="project-twilio-alerts.html" class="next-link">View case study →</a>
+  <a href="project-twilio-alerts.html" class="next-link ff-btn2">View case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a>
 </div>
 
 <script>
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-  document.querySelectorAll('a,button').forEach(el=>{
-  });
   const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.08});
   document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
 </script>
@@ -786,5 +851,6 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInters
   document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
 })();
 </script>
+<script src="ff-annotate.js" defer></script>
 </body>
 </html>
