@@ -75,7 +75,8 @@
 
     var cw = g.w / 4, rows, inset, base, map, cells;
     if (!mobile) {
-      var ch = cw * 222 / 328; rows = [ch, ch, ch];
+      // approved cell proportion, but never taller than the art the screen allows (short laptop screens)
+      var ch = Math.min(cw * 222 / 328, A.h * 666 / 656 / 3); rows = [ch, ch, ch];
       inset = 22 * cw / 328; base = { name: 0.8, role: 0.87, statement: 0.88, actions: 1 };
       map = T.desktopTiles;
       cells = { name: [1, 0, 2], role: [0, 1, 1], statement: [2, 1, 2] };
